@@ -50,6 +50,11 @@ function withPrintitMediaCache(url) {
   const trimmed = String(url).trim();
   if (!trimmed || /^(data:|blob:|#)/i.test(trimmed)) return trimmed;
   const base = trimmed.split('?')[0];
+  let path = base;
+  try { path = decodeURIComponent(base); } catch (_) {}
+  if (/TUNABLE WHITE TECHNICAL VIDEO\.mov$/i.test(path)) {
+    return `${base}?v=20261202tunable`;
+  }
   return `${base}?v=${PRINTIT_MEDIA_CACHE}`;
 }
 
@@ -110,7 +115,7 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-dali-casambi.html': 'media/aplicaciones/luminarias/dimmer-def-def-def.mp4',
   'product-dynamic-rgbw.html': 'media/aplicaciones/luminarias/ACTION%20DYNAMIC%20RGBW%20.mov',
   'product-custom.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
-  'product-luxpanel.html': 'media/aplicaciones/lightbox/LUXPANEL%20DEF%20PLACEMENTS%20dec.mov',
+  'product-luxpanel.html': 'media/aplicaciones/luminarias/LUXPANEL%20DEF%20PLACEMENTS.mov',
   'product-lightbox-pared.html': 'media/aplicaciones/lightbox/p50-placements-update.mov',
   'product-lightbox-pared-cortinas-led.html': 'media/aplicaciones/lightbox/p120-lightboxes-def.mp4',
   'product-pixel-led.html': 'media/aplicaciones/lightbox/PIXEL%20LED%20PLACEMENTS%20DEF.mp4',
@@ -118,11 +123,10 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-dynamic-white.html': 'media/aplicaciones/lightbox/DYNAIMC%20WHITE%20PLACEMENTS%20PRINT%20IT.mov',
   'product-sin-luz.html': 'media/aplicaciones/totems/totem-placements.mov',
   'product-cubos.html': 'media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov',
-  'product-frisos.html': 'media/aplicaciones/aereos/frisos-con-y-sin-luz-placements.mov',
   'product-circulares-sin-luz.html': 'media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4',
   'product-forrado-paredes.html': 'media/aplicaciones/vestimos/viste%20tu%20espacio%20PRINT%20IT.mov',
   'product-voile.html': 'media/aplicaciones/vestimos/voile-top.mov',
-  'product-rigidos.html': 'media/aplicaciones/rigidos/rigidos-nyala-def.mov'
+  'product-rigidos.html': 'media/aplicaciones/rigidos/Nyala%20rectificado%20presenta.mov'
 };
 
 let showcaseLastCleanSrc = '';
