@@ -120,7 +120,7 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-cubos.html': 'media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov',
   'product-frisos.html': 'media/aplicaciones/aereos/frisos-con-y-sin-luz-placements.mov',
   'product-circulares-sin-luz.html': 'media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4',
-  'product-forrado-paredes.html': 'media/aplicaciones/vestimos/vestir-espacio-def-def.mov',
+  'product-forrado-paredes.html': 'media/aplicaciones/vestimos/viste%20tu%20espacio%20PRINT%20IT.mov',
   'product-voile.html': 'media/aplicaciones/vestimos/voile-top.mov',
   'product-rigidos.html': 'media/aplicaciones/rigidos/rigidos-nyala-def.mov'
 };
