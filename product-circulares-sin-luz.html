@@ -17,7 +17,7 @@
     <title>Aéreos Circulares SIN LUZ | Print It</title>
     <meta name="description"
         content="Banners y piezas circulares aéreas Print It: gran formato suspendido y envolventes para ferias, retail y eventos. Aéreos · Aeris.">
-    <link rel="stylesheet" href="styles.css?v=20261113show80">
+    <link rel="stylesheet" href="styles.css?v=20261202resp">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <style>
@@ -166,41 +166,62 @@
             }
         }
 
-        /* P36 / M1614: mismas cajas, tamaño contenido, línea blanca sobre negro */
+        /* El perfil P35 ocupa toda la caja de la sección, no la mitad de 80px */
         #page-product .product-profile-finish-col--profile .sheet-profile-cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            width: 100%;
+            max-width: none;
+            gap: 0;
+        }
+
+        #page-product .product-profile-finish-col--profile .sheet-profile-card {
+            width: 100%;
+            min-width: 0;
         }
 
         #page-product .product-profile-finish-col--profile .sheet-profile-thumb--peek {
-            aspect-ratio: 1 / 1 !important;
+            width: 100% !important;
             height: auto !important;
+            aspect-ratio: 1 / 1 !important;
             min-height: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            overflow: visible;
+            display: block;
+            position: relative;
+            overflow: hidden;
             background: #050505 !important;
-            padding: 0.2cm;
+            padding: 0 !important;
         }
 
         #page-product .product-profile-finish-col--profile .sheet-profile-peek-frame {
-            flex: 1 1 auto;
-            min-height: 0;
-            aspect-ratio: 1 / 1;
+            position: absolute;
+            inset: 0;
             width: 100%;
-            padding: 10px !important;
+            height: 100%;
+            aspect-ratio: auto;
+            padding: 12px 10px 30px !important;
+            box-sizing: border-box;
             background: #050505 !important;
         }
 
         #page-product .product-profile-finish-col--profile .sheet-profile-card:hover .sheet-profile-peek-frame,
         #page-product .product-profile-finish-col--profile .sheet-profile-thumb--peek.is-enlarged .sheet-profile-peek-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 12px 10px 30px !important;
             background: #050505 !important;
         }
 
         #page-product .product-profile-finish-col--profile .sheet-profile-peek-frame img {
-            width: 100%;
-            height: 100%;
+            position: static;
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            inset: auto;
             object-fit: contain;
             object-position: center center;
             background: transparent !important;
@@ -209,12 +230,12 @@
         }
 
         #page-product .product-profile-finish-col--profile .sheet-profile-peek-hint {
-            position: static;
-            inset: auto;
-            left: auto;
-            right: auto;
-            margin-top: 8px;
-            padding: 0 4px;
+            position: absolute;
+            left: 8px;
+            right: 32px;
+            bottom: 6px;
+            margin: 0;
+            padding: 0;
             text-align: center;
         }
 
@@ -415,13 +436,11 @@
                         <span class="catalogue-item-name"><a href="product-dali-casambi.html">Dimmer</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-dynamic-white.html">Dinamic White</a></span>
+                        data-img="__printit_empty__" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-dynamic-rgbw.html">Dynamic RGBW</a></span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-pixel-led.html">Pixel Led</a></span>
-                    </div>
+                    
+                    
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-custom.html">Custom</a></span>
@@ -446,10 +465,7 @@
                         data-img="media/aplicaciones/lightbox/exterior-p50-a-pared.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-lightbox-pared.html">Lightbox a pared</a></span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
-                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-lightbox-doble-cara.html">Lightbox a doble cara</a></span>
-                    </div>
+                    
                     <div class="catalogue-item catalogue-item-detailed" data-category="lightbox"
                         data-img="media/aplicaciones/lightbox/lux-exterior.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
                         <details class="tech-details">
@@ -517,7 +533,7 @@
                                         </svg>
                                         Opciones de perfileria
                                     </span>
-                                    <span class="catalogue-item-ref">P100 - P120</span>
+                                    <span class="catalogue-item-ref">P120</span>
                                 </div>
                                 <div class="tech-spec-line">
                                     <span class="tech-spec-label">
@@ -531,122 +547,66 @@
                             </div>
                         </details>
                     </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="lightbox"
-                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
-                        <details class="tech-details">
-                            <summary class="catalogue-item-name"><a href="product-lightbox-doble-cara.html">Lightbox a doble cara</a></summary>
-                            <div class="tech-pack">
-                                <div class="tech-pack-title">Slim</div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                        </svg>
-                                        Opciones de perfileria
-                                    </span>
-                                    <span class="catalogue-item-ref">P50 - P70</span>
-                                </div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
-                                        </svg>
-                                        Sistema de iluminacion
-                                    </span>
-                                    <span class="catalogue-item-ref">LED S12 / S12R</span>
-                                </div>
-                            </div>
-                            <div class="tech-pack tech-pack-wide">
-                                <div class="tech-pack-title">Wide</div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                        </svg>
-                                        Opciones de perfileria
-                                    </span>
-                                    <span class="catalogue-item-ref">P100 - P120</span>
-                                </div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
-                                        </svg>
-                                        Sistema de iluminacion
-                                    </span>
-                                    <span class="catalogue-item-ref">CORTINAS LED</span>
-                                </div>
-                            </div>
-                        </details>
-                    </div>
+                    
 
                     <!-- ── TÒTEMS / BACKDROPS / PHOTOCALLS ── -->
-                    <div class="catalogue-section-header" id="totems" data-category="totems">
+                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
+                        data-img="media/brand/products/luminaria-p100.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-pixel-led.html">Pixel Led</a></span>
+                    </div><div class="catalogue-section-header" id="totems" data-category="totems">
                         <span class="section-header-title">TÓTEMS / BACKDROPS / PHOTOCALLS</span>
                         <span class="section-header-tags">Ferias · Eventos · Retail · Interiorismo</span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-con-luz.html">Con luz (1/2 caras)</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-sin-luz.html">Sin luz (1/2 caras)</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <details class="tech-details">
-                            <summary class="catalogue-item-name"><a href="product-con-luz.html">Con luz</a></summary>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de perfileria
+                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="totems"
+                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Tótems" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details" open>
+                            <summary class="catalogue-item-name catalogue-item-name--branch">
+                                <span class="catalogue-branch-title">Tótems</span>
+                                <span class="catalogue-branch-meta" aria-hidden="true">
+                                    <span class="catalogue-branch-pills">
+                                        <span class="catalogue-branch-pill">Con luz</span>
+                                        <span class="catalogue-branch-pill">Sin luz</span>
+                                    </span>
                                 </span>
-                                <span class="catalogue-item-ref">P100-P120</span>
-                            </div>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
-                                    </svg>
-                                    Sistema de iluminacion
-                                </span>
-                                <span class="catalogue-item-ref">Cortinas LED</span>
-                            </div>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de cara
-                                </span>
-                                <span class="catalogue-item-ref">1 y 2 caras</span>
-                            </div>
-                        </details>
-                    </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <details class="tech-details">
-                            <summary class="catalogue-item-name"><a href="product-sin-luz.html">Sin luz</a></summary>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de perfileria
-                                </span>
-                                <span class="catalogue-item-ref">1 cara: P36, P100, P120</span>
-                            </div>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de perfileria
-                                </span>
-                                <span class="catalogue-item-ref">2 caras: P35, P100, P120</span>
+                            </summary>
+                            <div class="catalogue-branch-groups">
+                                <div class="catalogue-branch-group">
+                                    <p class="catalogue-branch-group-label">Con luz</p>
+                                    <ul class="catalogue-branch-options" role="list">
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-lightbox-doble-cara.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Lightbox a doble cara</span>
+                                                    <span class="catalogue-branch-link-sub">Dos caras · cortinas LED</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-dynamic-white.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Dynamic White</span>
+                                                    <span class="catalogue-branch-link-sub">Parallel Pixel · P120</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="catalogue-branch-group">
+                                    <p class="catalogue-branch-group-label">Sin luz</p>
+                                    <ul class="catalogue-branch-options" role="list">
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-sin-luz.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Tótems, backdrops y photocalls</span>
+                                                    <span class="catalogue-branch-link-sub">Una o dos caras · sin iluminación</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
                         </details>
                     </div>
@@ -843,7 +803,7 @@
                             </li>
                         </ol>
                     </nav>
-                    <p class="product-gallery-tagline product-gallery-tagline--above-gallery animate-in" style="max-width:100%">Aéreos circulares sin luz con perfil P35: estructura de aluminio curvado y tejido blackout opaco. Medidas y acabados personalizables para ferias, retail e interiorismo.</p>
+                    <p class="product-gallery-tagline product-gallery-tagline--above-gallery animate-in" style="max-width:100%">La misma corona gráfica, opaca y serena: define el techo sin encender una sola luz.</p>
                 </div>
 
                 <div class="sheet-media-gallery sheet-media-gallery--two-equal animate-in" aria-label="Galería de producto">
@@ -862,17 +822,17 @@
                     <div class="product-gallery">
                         <div class="gallery-item">
                             <video class="gallery-video" autoplay muted loop playsinline controls preload="metadata"
-                                src="media/aplicaciones/aereos/aereo-sin-luz-ok-def.mov?v=20261118ok"
+                                src="media/aplicaciones/aereos/AEREO%20SIN%20LUZ%20OK%20DEF.mov"
                                 aria-label="Aéreos — circular técnico sin luz">
-                                <source src="media/aplicaciones/aereos/aereo-sin-luz-ok-def.mov?v=20261118ok" type="video/quicktime">
+                                <source src="media/aplicaciones/aereos/AEREO%20SIN%20LUZ%20OK%20DEF.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item">
                             <video class="gallery-video" autoplay muted loop playsinline controls preload="metadata"
-                                src="media/aplicaciones/aereos/circular-sin-luz-placements-def.mov?v=20261110def"
+                                src="media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4"
                                 aria-label="Aéreos circulares SIN LUZ — placements">
-                                <source src="media/aplicaciones/aereos/circular-sin-luz-placements-def.mov?v=20261110def" type="video/quicktime">
+                                <source src="media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -882,61 +842,51 @@
                 <!-- Ficha técnica — Aéreo P35 Circular (sin luz) -->
                 <div class="technical-sheet animate-in product-spec-sheet">
                     <h3 class="product-doc-h1">Detalles técnicos</h3>
-                    <p class="product-doc-intro"><strong>Aéreo P35 Circular</strong> sin iluminación. Perfilería de aluminio <strong>P35</strong> (35&nbsp;mm), tejido blackout opaco con guía de silicona perimetral y hembrilla cerrada Ø&nbsp;6&nbsp;mm. Producto personalizable en medidas y acabado; detalle de anclajes y cálculo estructural se definen <strong>por proyecto</strong> con oficina técnica Print It.</p>
-
                     <h4 class="product-doc-h2">Estructura</h4>
                     <div class="sheet-table">
                         <div class="sheet-row">
                             <div class="sheet-label">Perfilería</div>
-                            <div class="sheet-value">Aluminio <strong>P35</strong> · 35&nbsp;mm de grosor · sección 3,5 × 4,2&nbsp;cm. Acabado blanco / negro / anodizado / RAL.</div>
+                            <div class="sheet-value">Aluminio <strong>P35</strong> · 35&nbsp;mm de grosor · sección 3,5 × 4,2&nbsp;cm, curvado en forma circular. Acabado blanco / negro / anodizado / RAL. Producto personalizable en medidas y acabado.</div>
                         </div>
                         <div class="sheet-row">
-                            <div class="sheet-label">Marco</div>
-                            <div class="sheet-value">Perfiles P35 curvos perimetrales (forma circular del aéreo).</div>
-                        </div>
-                        <div class="sheet-row">
-                            <div class="sheet-label">Refuerzo</div>
-                            <div class="sheet-value">Perfiles P35 rectos de contención interior para rigidizar el conjunto.</div>
+                            <div class="sheet-label">Refuerzo interior</div>
+                            <div class="sheet-value">Perfiles P35 rectos de contención interior para dar mayor rigidez al conjunto.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Anclajes</div>
                             <div class="sheet-value">Hembrillas cerradas soldadas Ø&nbsp;6&nbsp;mm con tuerca zincada.</div>
-                        </div>
-                        <div class="sheet-row">
-                            <div class="sheet-label">Personalización</div>
-                            <div class="sheet-value">Medidas y acabado a medida según proyecto.</div>
                         </div>
                     </div>
 
                     <h4 class="product-doc-h2">Tejido</h4>
                     <div class="sheet-table">
                         <div class="sheet-row">
-                            <div class="sheet-label">Blackout opaco</div>
+                            <div class="sheet-label">Tejido frontal</div>
                             <div class="sheet-value sheet-value--textile-premium">
-                                <ul class="textile-premium-list" aria-label="Tejido blackout">
-                                    <li class="textile-premium-item">
-                                        <span class="textile-premium-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path><path d="M8 4v16M16 4v16"></path></svg>
-                                        </span>
-                                        <span>Composición <strong>100&nbsp;% poliéster</strong> · blackout opaco 270&nbsp;g/m².</span>
-                                    </li>
-                                    <li class="textile-premium-item">
-                                        <span class="textile-premium-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
-                                        </span>
-                                        <span>Certificado <strong>B1</strong> · ignífugo, elástico, blockout, antiarrugas, hidrorepelente.</span>
-                                    </li>
-                                    <li class="textile-premium-item">
-                                        <span class="textile-premium-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 3-5 11-5 11S7 10 7 7a5 5 0 0 1 5-5z"></path></svg>
-                                        </span>
-                                        <span>Impresión por <strong>sublimación</strong> (transfer papel–tejido), termofijado a 205&nbsp;°C.</span>
-                                    </li>
+                                <ul class="textile-premium-list" aria-label="Tejido frontal e impresión">
                                     <li class="textile-premium-item">
                                         <span class="textile-premium-icon" aria-hidden="true">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 12h14M5 16h14"></path><path d="M7 5v14M17 5v14"></path></svg>
                                         </span>
-                                        <span>Confección con <strong>guía de silicona perimetral 13&nbsp;mm</strong> · bobina hasta 320&nbsp;cm.</span>
+                                        <span>Impresión en UV / Sublimación. 100&nbsp;% poliéster (PES).</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                        </span>
+                                        <span>Certificado B1 + ignífugo.</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3"></path></svg>
+                                        </span>
+                                        <span>Ancho de bobina hasta 320&nbsp;cm.</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M8 12h8M8 16h5"></path></svg>
+                                        </span>
+                                        <span>Confección de guía de silicona/PVC perimetral.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -959,7 +909,7 @@
                                         </div>
                                         <div class="sheet-profile-meta">
                                             <span class="sheet-profile-name">P35</span>
-                                            <span class="sheet-profile-desc">35&nbsp;mm · 3,5 × 4,2&nbsp;cm</span>
+                                            <span class="sheet-profile-desc">35&nbsp;mm</span>
                                         </div>
                                     </button>
                                 </div>
@@ -1178,7 +1128,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261113frame025"></script>
+    <script src="app.js?v=20261123showcase"></script>
 </body>
 
 </html>

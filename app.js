@@ -43,7 +43,7 @@ const FIXED_SHOWCASE_LABEL = 'MAKE AN IMPRESSION';
 /** Cache bust para imágenes/vídeos en móvil (Safari cachea agresivamente sin query). */
 const PRINTIT_MEDIA_CACHE = '20261119introVid';
 let catalogueCarouselTimer = null;
-const CATALOGUE_CAROUSEL_MS = 4500;
+const CATALOGUE_CAROUSEL_MS = 7000;
 
 function withPrintitMediaCache(url) {
   if (url == null) return url;
@@ -101,42 +101,28 @@ function bustPrintitGalleryMediaCache() {
 }
 
 /**
- * Primera vista de la galería principal de cada ficha (imagen o poster del primer vídeo),
- * para el carrusel del panel izquierdo en la página «Aplicaciones».
+ * Vídeo en vivo de cada ficha para el carrusel del panel izquierdo.
+ * Solo clips que están ahora en la galería de la ficha. Sin fotos.
  */
 const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
-  'product-banners-y-circulares.html': 'media/aplicaciones/aereos/exteirior-cubo.jpg',
-  'product-circulares-con-luz.html': 'media/aplicaciones/aereos/exteirior-cubo.jpg',
-  'product-circulares-sin-luz.html': 'media/aplicaciones/aereos/exteirior-cubo.jpg',
-  'product-barniz-drop-gloss.html':
-    'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png',
-  'product-barniz-semi-mate.html':
-    'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png',
-  'product-cubos.html': 'media/aplicaciones/aereos/exteirior-cubo.jpg',
-  'product-custom.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
-  'product-dali-casambi.html': 'media/aplicaciones/luminarias/dimmer-def-def-def.mp4',
-  'product-dynamic-white.html': 'media/aplicaciones/luminarias/dinamico-tecnico-completo-def-9x16.mp4',
-  'product-pixel-led.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
-  'product-forrado-paredes.html':
-    'media/aplicaciones/vestimos/voile-diferentes-placements-special.mp4',
-  'product-voile.html':
-    'media/aplicaciones/vestimos/voile-tecnico-def-def.mov',
-  'product-frisos.html':
-    'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png',
-  'product-impresion-uvi.html':
-    'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png',
-  'product-lightbox-doble-cara.html': 'media/aplicaciones/lightbox/lightbox-completo-def.jpg',
-  'product-lightbox-pared.html': 'media/aplicaciones/lightbox/exterior-p50-a-pared.jpg',
-  'product-lightbox-pared-cortinas-led.html': 'media/aplicaciones/lightbox/lightbox-exterior.jpg',
-  'product-luxpanel.html': 'media/aplicaciones/lightbox/lux-exterior-def.png',
   'product-on-off.html': 'media/aplicaciones/luminarias/on-off-4k-action.mp4',
-  'product-relieve-braille.html':
-    'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png',
-  'product-relieve-cmyk.html':
-    'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png',
-  'product-rigidos.html': 'media/aplicaciones/rigidos/rigidos-miniatura.jpg',
-  'product-sin-luz.html': 'media/aplicaciones/totems/2.jpg',
-  'product-tunable-white.html': 'media/aplicaciones/luminarias/tunable-action-def-916.mp4'
+  'product-tunable-white.html': 'media/aplicaciones/luminarias/tunable-action-def-916.mp4',
+  'product-dali-casambi.html': 'media/aplicaciones/luminarias/dimmer-def-def-def.mp4',
+  'product-dynamic-rgbw.html': 'media/aplicaciones/luminarias/ACTION%20DYNAMIC%20RGBW%20.mov',
+  'product-custom.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
+  'product-luxpanel.html': 'media/aplicaciones/lightbox/LUXPANEL%20DEF%20PLACEMENTS%20dec.mov',
+  'product-lightbox-pared.html': 'media/aplicaciones/lightbox/p50-placements-update.mov',
+  'product-lightbox-pared-cortinas-led.html': 'media/aplicaciones/lightbox/p120-lightboxes-def.mp4',
+  'product-pixel-led.html': 'media/aplicaciones/lightbox/PIXEL%20LED%20PLACEMENTS%20DEF.mp4',
+  'product-lightbox-doble-cara.html': 'media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov',
+  'product-dynamic-white.html': 'media/aplicaciones/lightbox/DYNAIMC%20WHITE%20PLACEMENTS%20PRINT%20IT.mov',
+  'product-sin-luz.html': 'media/aplicaciones/totems/totem-placements.mov',
+  'product-cubos.html': 'media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov',
+  'product-frisos.html': 'media/aplicaciones/aereos/frisos-con-y-sin-luz-placements.mov',
+  'product-circulares-sin-luz.html': 'media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4',
+  'product-forrado-paredes.html': 'media/aplicaciones/vestimos/vestir-espacio-def-def.mov',
+  'product-voile.html': 'media/aplicaciones/vestimos/voile-top.mov',
+  'product-rigidos.html': 'media/aplicaciones/rigidos/rigidos-nyala-def.mov'
 };
 
 let showcaseLastCleanSrc = '';
@@ -280,12 +266,24 @@ function updateShowcaseImage(src, label) {
       isDalliCasambiEffectShowcase || isRigidosShowroomPortrait
     );
     mediaEl.classList.toggle('showcase-img--svg', isSvgShowcase && mediaEl.tagName !== 'VIDEO');
+    const catalogueLive = !!(
+      document.getElementById('page-catalogue') &&
+      document.getElementById('page-catalogue').classList.contains('active')
+    );
+    if (catalogueLive && isVideoSrc) {
+      mediaEl.classList.remove(
+        'showcase-video--contain-center',
+        'showcase-video--contain-fit',
+        'showcase-video--portrait-9-16'
+      );
+    }
+    mediaEl.classList.toggle('showcase-video--catalogue-cover', catalogueLive && isVideoSrc);
     if (isVideoEl) {
       if (isVideoSrc) {
         const isHomeIntroVideo = /video intro catalogo/i.test(cleanSrc);
         mediaEl.querySelectorAll('source').forEach(s => s.remove());
-        mediaEl.poster = isOnOffCorrectedClip ? withPrintitMediaCache(ONOFF_CORRECTED_MOV_POSTER) : '';
-        mediaEl.preload = (isDalliCasambiEffectShowcase || isHomeIntroVideo || /CIRCULAR FERIA/i.test(cleanSrc)) ? 'auto' : 'metadata';
+        mediaEl.poster = (!catalogueLive && isOnOffCorrectedClip) ? withPrintitMediaCache(ONOFF_CORRECTED_MOV_POSTER) : '';
+        mediaEl.preload = (catalogueLive || isDalliCasambiEffectShowcase || isHomeIntroVideo || /CIRCULAR FERIA/i.test(cleanSrc)) ? 'auto' : 'metadata';
         mediaEl.src = nextSrc;
         mediaEl.load();
         try {
@@ -308,6 +306,7 @@ function updateShowcaseImage(src, label) {
     mediaEl.style.opacity = '1';
     mediaEl.style.transform = 'scale(1)';
     if (labelEl) labelEl.textContent = FIXED_SHOWCASE_LABEL;
+    markProductGalleryShowcaseSelection(cleanSrc);
   }, 300);
 }
 
@@ -442,8 +441,8 @@ function showPage(pageName, event) {
     /* Si hay escaparate fijo (p. ej. Rígidos showroom), no lo pisa la galería. */
     if (!fixedShowcase) {
       const productSources = getProductGallerySources();
+      const page = (window.location.pathname || '').split('/').pop() || '';
       if (productSources.length) {
-        const page = (window.location.pathname || '').split('/').pop() || '';
         let startIndex = 0;
         if (page === 'product-dynamic-white.html' && productSources.length > 1) {
           startIndex = 1;
@@ -453,7 +452,10 @@ function showPage(pageName, event) {
         renderCarouselDots(productSources.length);
         updateDots();
       } else {
-        updateShowcaseImage(getProductFallbackShowcase(), 'Luminaria ON / OFF');
+        updateShowcaseImage(
+          getProductFallbackShowcase(),
+          page === 'product-dynamic-rgbw.html' ? 'Dynamic RGBW' : 'Luminaria ON / OFF'
+        );
         renderCarouselDots(1);
       }
     }
@@ -490,13 +492,14 @@ function getProductFallbackShowcase() {
   const fixed = String(window.PRINTIT_FIXED_SHOWCASE || '').trim();
   if (fixed) return fixed;
   const page = (window.location.pathname || '').split('/').pop() || '';
+  if (page === 'product-dynamic-rgbw.html') return '__printit_empty__';
   if (page === 'product-dali-casambi.html') return DALI_SHOWCASE_VIDEO;
   if (page === 'product-pixel-led.html')
     return 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4';
   if (page === 'product-tunable-white.html')
     return 'media/aplicaciones/luminarias/tunable-action-def-916.mp4';
   if (page === 'product-rigidos.html')
-    return 'media/aplicaciones/rigidos/showroom-rigidos-print-it.mov';
+    return 'media/aplicaciones/lightbox/rigidos presentación corregido print it .mov';
   return PRODUCT_SHOWCASE_IMAGE;
 }
 
@@ -666,10 +669,16 @@ function syncProductGalleryToShowcase() {
       if (e.type === 'keydown') e.preventDefault();
       const targetSrc = getGalleryMediaSrcFromItem(item);
       if (!targetSrc) return;
+      item.dataset.previewClickAt = String(Date.now());
+      item.querySelectorAll('video').forEach((v) => {
+        if (v.hasAttribute('data-dual-clip')) return;
+        try { v.pause(); } catch (_) {}
+      });
       const idx = sources.findIndex((s) => cleanKey(s) === cleanKey(targetSrc));
       currentImageIndex = idx >= 0 ? idx : 0;
       updateShowcaseImage(targetSrc, 'MAKE AN IMPRESSION');
       updateDots();
+      markProductGalleryShowcaseSelection(targetSrc);
     };
 
     item.addEventListener('click', activatePreview);
@@ -685,6 +694,10 @@ function productHrefFromCatalogueRow(item) {
 
 function isCatalogueStillSrc(src) {
   return /\.(png|jpe?g|webp|gif|svg)$/i.test(String(src || '').split('?')[0]);
+}
+
+function isCatalogueVideoSrc(src) {
+  return /\.(mp4|webm|mov)$/i.test(String(src || '').split('?')[0]);
 }
 
 /** Left showcase in catalogue: product preview map first, then row data-img. */
@@ -938,8 +951,7 @@ function collectCatalogueCarouselData() {
       if (!href || seenHref.has(href)) return;
       seenHref.add(href);
       const src = catalogueShowcaseSrcForHref(href, item);
-      /* Prefer stills for catalogue showcase; fall back to video if no still. */
-      if (!src) return;
+      if (!src || src === '__printit_empty__' || !isCatalogueVideoSrc(src)) return;
       sources.push(src);
       hrefs.push(href);
       rows.push(item);
@@ -991,8 +1003,9 @@ function applyCatalogueShowcaseCarousel() {
   window.PRINTIT_CATALOGUE_CAROUSEL_HREFS = hrefs;
   if (!sources.length) {
     stopCatalogueCarouselAutoplay();
-    setCarouselImages([CATALOGUE_SHOWCASE_IMAGE], 0);
-    updateShowcaseImage(CATALOGUE_SHOWCASE_IMAGE, 'Catálogo Completo');
+    carouselImages = [];
+    currentImageIndex = 0;
+    clearShowcaseMediaKeepBox();
     renderCarouselDots(1);
     updateDots();
     return;
@@ -1018,14 +1031,19 @@ function selectCatalogueItem(item) {
   } else {
     src = item.dataset.img || '';
   }
+  const catalogueOpen = !!(
+    document.getElementById('page-catalogue') &&
+    document.getElementById('page-catalogue').classList.contains('active')
+  );
+  if (catalogueOpen && src && !isCatalogueVideoSrc(src)) src = '';
 
-  /* Branch rows (Lightbox a pared): cycle the stills of their product links. */
+  /* Branch rows: cycle the live videos of their product links. */
   if (item.classList.contains('catalogue-item--branch')) {
     const branchSrcs = [];
     item.querySelectorAll('a[href^="product-"][href$=".html"]').forEach((link) => {
       const h = (link.getAttribute('href') || '').trim();
       const s = catalogueShowcaseSrcForHref(h, item);
-      if (s && isCatalogueStillSrc(s) && !branchSrcs.includes(s)) branchSrcs.push(s);
+      if (s && isCatalogueVideoSrc(s) && !branchSrcs.includes(s)) branchSrcs.push(s);
     });
     if (branchSrcs.length) {
       const pc = document.getElementById('page-catalogue');
@@ -1095,17 +1113,6 @@ function openCatalogueCategory(category, imgSrc, label, event) {
   const pill = document.querySelector(`.filter-pill[data-filter="${category}"]`);
   if (pill) filterCatalogue(category, pill);
   else applyCatalogueShowcaseCarousel();
-  if (category === 'aeris') {
-    setCarouselImages([AERIS_SHOWCASE_IMAGE], 0);
-    currentImageIndex = 0;
-    updateShowcaseImage(AERIS_SHOWCASE_IMAGE, label || 'Aeris');
-    renderCarouselDots(1);
-    updateDots();
-    const slug = filterCategoryKeyToHashAnchor(category);
-    const path = `${window.location.pathname}${window.location.search}`;
-    history.replaceState(null, '', `${path}#${slug}`);
-    return;
-  }
   if (imgSrc && carouselImages.length) {
     let idx = carouselImages.indexOf(imgSrc);
     if (idx < 0) idx = 0;
@@ -1143,17 +1150,18 @@ const PRODUCT_PAGE_CATALOGUE_FILTER = {
   'product-cubos.html': 'aeris',
   'product-custom.html': 'lluminaries',
   'product-dali-casambi.html': 'lluminaries',
-  'product-dynamic-white.html': 'lluminaries',
+  'product-dynamic-rgbw.html': 'lluminaries',
+  'product-dynamic-white.html': 'totems',
   'product-forrado-paredes.html': 'vesteix',
   'product-voile.html': 'vesteix',
   'product-frisos.html': 'aeris',
   'product-impresion-uvi.html': 'rigids',
-  'product-lightbox-doble-cara.html': 'lightbox',
+  'product-lightbox-doble-cara.html': 'totems',
   'product-lightbox-pared.html': 'lightbox',
   'product-lightbox-pared-cortinas-led.html': 'lightbox',
   'product-luxpanel.html': 'lightbox',
   'product-on-off.html': 'lluminaries',
-  'product-pixel-led.html': 'lluminaries',
+  'product-pixel-led.html': 'lightbox',
   'product-relieve-braille.html': 'rigids',
   'product-relieve-cmyk.html': 'rigids',
   'product-rigidos.html': 'rigids',
@@ -1221,6 +1229,17 @@ function filterCatalogue(category, btn) {
       .filter((el) => el.dataset.category === 'lightbox')
       .forEach((el) => el.classList.add('hidden'));
 
+    // Tótems: misma pieza Con luz / Sin luz que en el filtro
+    [...detailedItems]
+      .filter(
+        (el) =>
+          el.dataset.category === 'totems' && el.classList.contains('catalogue-item--branch')
+      )
+      .forEach((el) => el.classList.remove('hidden'));
+    [...simpleItems]
+      .filter((el) => el.dataset.category === 'totems')
+      .forEach((el) => el.classList.add('hidden'));
+
     // Aéreos: mostrar branch Circulares (CON/SIN LUZ) también en vista «all»
     [...detailedItems]
       .filter(
@@ -1265,13 +1284,6 @@ function filterCatalogue(category, btn) {
 
   if (pc && pc.classList.contains('active')) {
     applyCatalogueShowcaseCarousel();
-    if (category === 'aeris') {
-      setCarouselImages([AERIS_SHOWCASE_IMAGE], 0);
-      currentImageIndex = 0;
-      updateShowcaseImage(AERIS_SHOWCASE_IMAGE, 'Aeris');
-      renderCarouselDots(1);
-      updateDots();
-    }
   }
 
   if (!printitApplyingHashRoute) {
@@ -1291,7 +1303,7 @@ const FILTER_CATEGORY_ICONS = {
     forLight: 'public/icons/categorias/luminarias-dark.png?v=20261118lightIcons'
   },
   lightbox: {
-    forDark: 'public/icons/categorias/lightbox-light.png?v=20261118lightIcons',
+    forDark: 'public/icons/categorias/lightbox-light.png?v=20261202closed2',
     forLight: 'public/icons/categorias/lightbox-dark.png?v=20261118lightIcons'
   },
   totems: {
@@ -1307,8 +1319,8 @@ const FILTER_CATEGORY_ICONS = {
     forLight: 'public/icons/categorias/viste-tu-espacio-dark.png?v=20261118lightIcons'
   },
   rigids: {
-    forDark: 'public/icons/categorias/rigidos-light.png?v=20261118lightIcons',
-    forLight: 'public/icons/categorias/rigidos-dark.png?v=20261118lightIcons'
+    forDark: 'public/icons/categorias/rigidos-light.png?v=20261202dibond',
+    forLight: 'public/icons/categorias/rigidos-dark.png?v=20261202dibond'
   }
 };
 
@@ -1683,8 +1695,111 @@ function bindPrintitVideoHoverControls(video) {
 
 let printitVideoIo = null;
 
+function isShowcaseDrivenGalleryVideo(video) {
+  if (!video || video.tagName !== 'VIDEO') return false;
+  if (video.id === 'showcase-img') return false;
+  if (video.hasAttribute('data-dual-clip')) return false;
+  /* Ficha a todo el ancho: el clip se ve en la galería, no hay escaparate. */
+  if (document.body.classList.contains('page-layout-custom-solo')) return false;
+  return !!video.closest('#page-product .product-gallery');
+}
+
+function videoFrameLuma(video) {
+  if (!video || video.readyState < 2 || !video.videoWidth) return 0;
+  const canvas = videoFrameLuma.canvas || (videoFrameLuma.canvas = document.createElement('canvas'));
+  canvas.width = 12;
+  canvas.height = 12;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  try { ctx.drawImage(video, 0, 0, 12, 12); } catch (_) { return 0; }
+  let data;
+  try { data = ctx.getImageData(0, 0, 12, 12).data; } catch (_) { return 0; }
+  let sum = 0;
+  for (let i = 0; i < data.length; i += 4) sum += data[i] + data[i + 1] + data[i + 2];
+  return sum / ((data.length / 4) * 3);
+}
+
+/** La miniatura se queda en el fotograma del clip que se está viendo en el escaparate. */
+function paintGalleryThumbFromShowcase(show) {
+  if (!show || show.tagName !== 'VIDEO' || show.currentTime < 0.2) return;
+  if (videoFrameLuma(show) < 8) return;
+  const showSrc = String(show.currentSrc || show.getAttribute('src') || '').split('?')[0];
+  if (!showSrc) return;
+  document.querySelectorAll('#page-product .product-gallery video').forEach((video) => {
+    if (video.dataset.printitFrameShown === '1') return;
+    if (document.body.classList.contains('page-layout-custom-solo')) return;
+    const src = String(video.currentSrc || video.getAttribute('src') || '').split('?')[0];
+    if (src !== showSrc || video.readyState < 1) return;
+    const target = show.currentTime;
+    if (Math.abs(video.currentTime - target) < 0.25 && videoFrameLuma(video) >= 8) {
+      video.dataset.printitFrameShown = '1';
+      return;
+    }
+    try { video.currentTime = target; } catch (_) { return; }
+    video.addEventListener('seeked', () => {
+      if (videoFrameLuma(video) >= 8) video.dataset.printitFrameShown = '1';
+    }, { once: true });
+  });
+}
+
+let printitFrameSyncBound = false;
+function bindPlayingFrameToGalleryThumb() {
+  if (printitFrameSyncBound) return;
+  printitFrameSyncBound = true;
+  let last = 0;
+  document.addEventListener('timeupdate', (ev) => {
+    const show = ev.target;
+    if (!(show instanceof HTMLVideoElement) || show.id !== 'showcase-img') return;
+    const now = performance.now();
+    if (now - last < 400) return;
+    last = now;
+    paintGalleryThumbFromShowcase(show);
+  }, true);
+}
+
+/** Miniaturas de ficha: no se reproducen; el clip elegido se ve solo en el escaparate. */
+function holdProductGalleryVideo(video) {
+  if (!isShowcaseDrivenGalleryVideo(video) || video.dataset.printitGalleryHold === '1') return;
+  video.dataset.printitGalleryHold = '1';
+  video.autoplay = false;
+  video.removeAttribute('autoplay');
+  try { video.pause(); } catch (_) {}
+  bindPlayingFrameToGalleryThumb();
+
+  /* Ignora el autoplay inicial; a partir de ahí, Play en la miniatura manda el clip al escaparate. */
+  let armRedirect = false;
+  setTimeout(() => { armRedirect = true; }, 700);
+
+  video.addEventListener('play', () => {
+    const src = String(video.currentSrc || video.getAttribute('src') || '').split('?')[0];
+    try { video.pause(); } catch (_) {}
+    if (!armRedirect || !src) return;
+    const item = video.closest('.gallery-item');
+    const recentClick = item && Date.now() - Number(item.dataset.previewClickAt || 0) < 500;
+    if (recentClick || String(showcaseLastCleanSrc || '') === src) return;
+    const sources = getProductGallerySources();
+    const idx = sources.findIndex((s) => String(s).split('?')[0] === src);
+    if (idx >= 0) currentImageIndex = idx;
+    updateShowcaseImage(src, FIXED_SHOWCASE_LABEL);
+    updateDots();
+  });
+}
+
+function markProductGalleryShowcaseSelection(src) {
+  const key = String(src || '').split('?')[0];
+  document.querySelectorAll('#page-product .product-gallery .gallery-item').forEach((item) => {
+    if (item.querySelector('[data-dual-clip]')) return;
+    const itemSrc = String(getGalleryMediaSrcFromItem(item) || '').split('?')[0];
+    item.classList.toggle('is-showcase-selected', !!key && itemSrc === key);
+  });
+}
+
 function observePrintitVideoAutoplayWhenVisible(video) {
   if (!video || video.tagName !== 'VIDEO' || video.dataset.printitAutoIo === '1') return;
+  if (isShowcaseDrivenGalleryVideo(video)) {
+    video.dataset.printitAutoIo = '1';
+    holdProductGalleryVideo(video);
+    return;
+  }
   video.dataset.printitAutoIo = '1';
 
   if (!('IntersectionObserver' in window)) {
@@ -1724,71 +1839,23 @@ function observePrintitVideoAutoplayWhenVisible(video) {
 }
 
 /**
- * En cada galería de ficha con 2+ vídeos: solo reproduce uno a la vez.
- * Empieza siempre el de la izquierda; al acabar, el siguiente (ciclo).
+ * Galería de ficha: las miniaturas no se reproducen solas.
+ * El clip elegido se ve en el escaparate izquierdo.
  */
 function initPrintitGalleryVideoSequences(scope = document) {
-  const galleries = scope.querySelectorAll(
-    '#page-product .sheet-media-gallery .product-gallery, #page-product .product-detail-header .product-gallery'
+  const videos = scope.querySelectorAll(
+    '#page-product .sheet-media-gallery .product-gallery video, #page-product .product-detail-header .product-gallery video'
   );
 
-  galleries.forEach((gallery) => {
-    if (gallery.dataset.printitSeqBound === '1') return;
-
-    const videos = [...gallery.querySelectorAll('video')].filter((v) => {
-      if (v.dataset.printitExclusiveOff === '1') return false;
-      if (v.hasAttribute('data-dual-clip')) return false;
-      return true;
-    });
-    if (videos.length < 2) return;
-
-    gallery.dataset.printitSeqBound = '1';
-    let active = 0;
-
-    const setActive = (idx) => {
-      active = ((idx % videos.length) + videos.length) % videos.length;
-      videos.forEach((v, i) => {
-        const isActive = i === active;
-        v.dataset.printitSeqActive = isActive ? '1' : '0';
-        if (isActive) {
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-          try {
-            if (v.currentTime > 0.05) v.currentTime = 0;
-          } catch (_) {}
-        }
-      });
-    };
-
-    videos.forEach((v, i) => {
-      v.dataset.printitSeq = '1';
-      v.dataset.printitSeqIndex = String(i);
-      v.loop = false;
-      v.removeAttribute('loop');
-      v.autoplay = false;
-      v.removeAttribute('autoplay');
-      v.pause();
-      try {
-        v.currentTime = 0;
-      } catch (_) {}
-
-      v.addEventListener('ended', () => {
-        if (i !== active) return;
-        setActive(i + 1);
-      });
-
-      v.addEventListener('play', () => {
-        if (i === active) return;
-        active = i;
-        videos.forEach((other, j) => {
-          other.dataset.printitSeqActive = j === i ? '1' : '0';
-          if (j !== i && !other.paused) other.pause();
-        });
-      });
-    });
-
-    setActive(0);
+  videos.forEach((v) => {
+    if (v.hasAttribute('data-dual-clip')) return;
+    if (document.body.classList.contains('page-layout-custom-solo')) return;
+    v.dataset.printitSeq = '1';
+    v.dataset.printitSeqActive = '0';
+    v.autoplay = false;
+    v.removeAttribute('autoplay');
+    holdProductGalleryVideo(v);
+    try { v.pause(); } catch (_) {}
   });
 }
 
@@ -1804,6 +1871,7 @@ function refreshPrintitVideoBindings(scope = document) {
 function printitKickVisibleVideos() {
   document.querySelectorAll('video').forEach(v => {
     if (v.dataset.printitExclusiveOff === '1') return;
+    if (isShowcaseDrivenGalleryVideo(v) || v.dataset.printitGalleryHold === '1') return;
     if (v.dataset.printitSeq === '1' && v.dataset.printitSeqActive !== '1') return;
     const r = v.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return;

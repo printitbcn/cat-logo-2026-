@@ -17,7 +17,7 @@
     <title>Tunable White | Print It</title>
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
-    <link rel="stylesheet" href="styles.css?v=20261113lum45">
+    <link rel="stylesheet" href="styles.css?v=20261202resp">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <script>
@@ -77,8 +77,7 @@
             background: linear-gradient(90deg, #5b9dff, #2f6fed);
         }
 
-        /* Cuadro vídeo LEDs / Casambi: mismo lenguaje que exterior/interior */
-        #page-product .product-spec-sheet .product-embed-section--leds,
+        /* Cuadro vídeo Casambi */
         #page-product .product-spec-sheet .product-embed-section--casambi {
             margin: 16px 0 20px;
             padding: 16px 16px 0;
@@ -88,29 +87,36 @@
             background: var(--bg-deep, rgba(0, 0, 0, 0.12));
         }
 
-        #page-product .product-spec-sheet .product-embed-section--leds .ba-section-header,
         #page-product .product-spec-sheet .product-embed-section--casambi .ba-section-header {
             margin: 0 0 12px;
             padding: 0;
         }
 
-        #page-product .product-spec-sheet .product-embed-section--leds .product-video-wrap,
         #page-product .product-spec-sheet .product-embed-section--casambi .product-video-wrap {
             margin: 0 -16px 0;
             border-radius: 0;
         }
 
-        #page-product .product-spec-sheet .product-embed-section--leds .product-video-aspect,
         #page-product .product-spec-sheet .product-embed-section--casambi .product-video-aspect {
             aspect-ratio: 16 / 9;
         }
 
         @media (max-width: 640px) {
-            #page-product .product-spec-sheet .product-embed-section--leds,
             #page-product .product-spec-sheet .product-embed-section--casambi {
                 margin: 12px 0 16px;
                 padding: 12px 12px 0;
             }
+        }
+
+        /* Galería: misma medida 9:16 que On/Off */
+        #page-product .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item {
+            aspect-ratio: 9 / 16;
+            background: #0a0a0a;
+        }
+
+        #page-product .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item > .gallery-video {
+            object-fit: contain;
+            object-position: center center;
         }
 
         /* Escaparate: vídeo 9:16 dejando hueco inferior para «MAKE AN IMPRESSION» */
@@ -327,13 +333,11 @@
                         <span class="catalogue-item-name"><a href="product-dali-casambi.html">Dimmer</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-dynamic-white.html">Dinamic White</a></span>
+                        data-img="__printit_empty__" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-dynamic-rgbw.html">Dynamic RGBW</a></span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-pixel-led.html">Pixel Led</a></span>
-                    </div>
+                    
+                    
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-custom.html">Custom</a></span>
@@ -358,10 +362,7 @@
                         data-img="media/aplicaciones/lightbox/exterior-p50-a-pared.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-lightbox-pared.html">Lightbox a pared</a></span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
-                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-lightbox-doble-cara.html">Lightbox a doble cara</a></span>
-                    </div>
+                    
                     <div class="catalogue-item catalogue-item-detailed" data-category="lightbox"
                         data-img="media/aplicaciones/lightbox/lux-exterior.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
                         <details class="tech-details">
@@ -429,7 +430,7 @@
                                         </svg>
                                         Opciones de perfileria
                                     </span>
-                                    <span class="catalogue-item-ref">P100 - P120</span>
+                                    <span class="catalogue-item-ref">P120</span>
                                 </div>
                                 <div class="tech-spec-line">
                                     <span class="tech-spec-label">
@@ -443,122 +444,66 @@
                             </div>
                         </details>
                     </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="lightbox"
-                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
-                        <details class="tech-details">
-                            <summary class="catalogue-item-name"><a href="product-lightbox-doble-cara.html">Lightbox a doble cara</a></summary>
-                            <div class="tech-pack">
-                                <div class="tech-pack-title">Slim</div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                        </svg>
-                                        Opciones de perfileria
-                                    </span>
-                                    <span class="catalogue-item-ref">P50 - P70</span>
-                                </div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
-                                        </svg>
-                                        Sistema de iluminacion
-                                    </span>
-                                    <span class="catalogue-item-ref">LED S12 / S12R</span>
-                                </div>
-                            </div>
-                            <div class="tech-pack tech-pack-wide">
-                                <div class="tech-pack-title">Wide</div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                        </svg>
-                                        Opciones de perfileria
-                                    </span>
-                                    <span class="catalogue-item-ref">P100 - P120</span>
-                                </div>
-                                <div class="tech-spec-line">
-                                    <span class="tech-spec-label">
-                                        <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
-                                        </svg>
-                                        Sistema de iluminacion
-                                    </span>
-                                    <span class="catalogue-item-ref">CORTINAS LED</span>
-                                </div>
-                            </div>
-                        </details>
-                    </div>
+                    
 
                     <!-- ── TÒTEMS / BACKDROPS / PHOTOCALLS ── -->
-                    <div class="catalogue-section-header" id="totems" data-category="totems">
+                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
+                        data-img="media/brand/products/luminaria-p100.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-pixel-led.html">Pixel Led</a></span>
+                    </div><div class="catalogue-section-header" id="totems" data-category="totems">
                         <span class="section-header-title">TÓTEMS / BACKDROPS / PHOTOCALLS</span>
                         <span class="section-header-tags">Ferias · Eventos · Retail · Interiorismo</span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-con-luz.html">Con luz (1/2 caras)</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-sin-luz.html">Sin luz (1/2 caras)</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <details class="tech-details">
-                            <summary class="catalogue-item-name"><a href="product-con-luz.html">Con luz</a></summary>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de perfileria
+                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="totems"
+                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Tótems" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details" open>
+                            <summary class="catalogue-item-name catalogue-item-name--branch">
+                                <span class="catalogue-branch-title">Tótems</span>
+                                <span class="catalogue-branch-meta" aria-hidden="true">
+                                    <span class="catalogue-branch-pills">
+                                        <span class="catalogue-branch-pill">Con luz</span>
+                                        <span class="catalogue-branch-pill">Sin luz</span>
+                                    </span>
                                 </span>
-                                <span class="catalogue-item-ref">P100-P120</span>
-                            </div>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
-                                    </svg>
-                                    Sistema de iluminacion
-                                </span>
-                                <span class="catalogue-item-ref">Cortinas LED</span>
-                            </div>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de cara
-                                </span>
-                                <span class="catalogue-item-ref">1 y 2 caras</span>
-                            </div>
-                        </details>
-                    </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="totems"
-                        data-img="media/brand/categories/totems.png" data-label="Tótems" onclick="selectCatalogueItem(this)">
-                        <details class="tech-details">
-                            <summary class="catalogue-item-name"><a href="product-sin-luz.html">Sin luz</a></summary>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de perfileria
-                                </span>
-                                <span class="catalogue-item-ref">1 cara: P36, P100, P120</span>
-                            </div>
-                            <div class="tech-spec-line">
-                                <span class="tech-spec-label">
-                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
-                                    </svg>
-                                    Opciones de perfileria
-                                </span>
-                                <span class="catalogue-item-ref">2 caras: P35, P100, P120</span>
+                            </summary>
+                            <div class="catalogue-branch-groups">
+                                <div class="catalogue-branch-group">
+                                    <p class="catalogue-branch-group-label">Con luz</p>
+                                    <ul class="catalogue-branch-options" role="list">
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-lightbox-doble-cara.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Lightbox a doble cara</span>
+                                                    <span class="catalogue-branch-link-sub">Dos caras · cortinas LED</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-dynamic-white.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Dynamic White</span>
+                                                    <span class="catalogue-branch-link-sub">Parallel Pixel · P120</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="catalogue-branch-group">
+                                    <p class="catalogue-branch-group-label">Sin luz</p>
+                                    <ul class="catalogue-branch-options" role="list">
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-sin-luz.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Tótems, backdrops y photocalls</span>
+                                                    <span class="catalogue-branch-link-sub">Una o dos caras · sin iluminación</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
                         </details>
                     </div>
@@ -758,7 +703,7 @@
                     </nav>
                 </div>
 
-                <p class="product-gallery-tagline product-gallery-tagline--above-gallery animate-in">Una luminaria, infinitas atmósferas. Tecnología Tunable White con ajuste dinámico de 2700K a 6500K para adaptar la luz a cada momento, elevando el confort, el bienestar y la experiencia del espacio.</p>
+                <p class="product-gallery-tagline product-gallery-tagline--above-gallery animate-in">La luz como elemento adaptable de la arquitectura. Diferentes tonalidades de blanco que acompañan el ambiente, el momento y las necesidades del espacio.</p>
 
                 <!-- Galería (2 fotos + vídeo) — antes de la ficha técnica -->
                 <div class="sheet-media-gallery sheet-media-gallery--luminarias-top animate-in" aria-label="Galería de producto">
@@ -788,18 +733,18 @@
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video gallery-video--tunable-fit"
                                 autoplay muted loop playsinline controls preload="metadata"
-                                src="media/aplicaciones/luminarias/tunable-white-technical-video.mp4?v=20261117tec"
+                                src="media/aplicaciones/luminarias/TUNABLE%20WHITE%20TECHNICAL%20VIDEO.mov"
                                 aria-label="Tunable — técnico">
-                                <source src="media/aplicaciones/luminarias/tunable-white-technical-video.mp4?v=20261117tec" type="video/mp4">
+                                <source src="media/aplicaciones/luminarias/TUNABLE%20WHITE%20TECHNICAL%20VIDEO.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video gallery-video--tunable-fit"
                                 autoplay muted loop playsinline controls preload="metadata"
-                                src="media/aplicaciones/luminarias/tunable-rectified-placements-9x16.mp4"
+                                src="media/aplicaciones/luminarias/TUNABLE%20RECTIFIED%20PLACEMENTS%20916.mov"
                                 aria-label="Tunable — placements">
-                                <source src="media/aplicaciones/luminarias/tunable-rectified-placements-9x16.mp4" type="video/mp4">
+                                <source src="media/aplicaciones/luminarias/TUNABLE%20RECTIFIED%20PLACEMENTS%20916.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -815,7 +760,7 @@
                     <div class="sheet-table">
                         <div class="sheet-row">
                             <div class="sheet-label">Aplicación</div>
-                            <div class="sheet-value">Luminaria Tunable White — backlight suspendido.</div>
+                            <div class="sheet-value">Backlight</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Estructura</div>
@@ -824,8 +769,8 @@
                         <div class="sheet-row">
                             <div class="sheet-label">Dorso</div>
                             <div class="sheet-value sheet-value--textile-premium">
-                                <p class="sheet-value-lead">LYXBOND Lite de aluminio blanco, 3&nbsp;mm de espesor.</p>
-                                <p class="sheet-value-sub">Panel composite tricapa (aluminio + núcleo de polietileno + aluminio).</p>
+                                <p class="sheet-value-lead">Panel LYXBOND Lite de aluminio blanco de 3&nbsp;mm de grosor, blanco a 2 caras.</p>
+                                <p class="sheet-value-sub">Panel tricapa (aluminio + núcleo de polietileno + aluminio).</p>
                                 <ul class="textile-premium-list textile-premium-list--chips" aria-label="Ventajas del panel LYXBOND Lite">
                                     <li class="textile-premium-item">
                                         <span class="textile-premium-icon textile-premium-icon--check" aria-hidden="true">
@@ -849,8 +794,8 @@
                             </div>
                         </div>
                         <div class="sheet-row">
-                            <div class="sheet-label">Iluminación</div>
-                            <div class="sheet-value">Frontline S-TW18 (175º).</div>
+                            <div class="sheet-label">Sistema de iluminación</div>
+                            <div class="sheet-value">Backlight mediante fronts.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Tejido frontal</div>
@@ -878,7 +823,7 @@
                                         <span class="textile-premium-icon" aria-hidden="true">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M8 12h8M8 16h5"></path></svg>
                                         </span>
-                                        <span>Confección de guía de silicona perimetral 12&nbsp;mm.</span>
+                                        <span>Confección de guía de silicona/PVC perimetral.</span>
                                     </li>
                                     <li class="textile-premium-item">
                                         <span class="textile-premium-icon" aria-hidden="true">
@@ -894,11 +839,19 @@
                     <h4 class="product-doc-h2"><span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z"></path></svg></span>Iluminación</h4>
                     <div class="sheet-table">
                         <div class="sheet-row">
+                            <div class="sheet-label">Referencia LED</div>
+                            <div class="sheet-value">Frontline S-TW18 (175º).</div>
+                        </div>
+                        <div class="sheet-row">
+                            <div class="sheet-label">Voltaje</div>
+                            <div class="sheet-value">24&nbsp;V.</div>
+                        </div>
+                        <div class="sheet-row">
                             <div class="sheet-label">Consumo</div>
                             <div class="sheet-value">13&nbsp;W.</div>
                         </div>
                         <div class="sheet-row">
-                            <div class="sheet-label">Temperatura</div>
+                            <div class="sheet-label">Temperatura de color</div>
                             <div class="sheet-value">
                                 <div class="lux-led-color-scale" aria-label="Temperaturas de color">
                                     <div class="lux-led-color-item">
@@ -915,26 +868,30 @@
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Lumen</div>
-                            <div class="sheet-value">≈ 1456&nbsp;lm.</div>
+                            <div class="sheet-value">≈ 928&nbsp;lm / ≈ 1.456&nbsp;lm.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Eficiencia</div>
-                            <div class="sheet-value">≈ 112&nbsp;lm/W.</div>
+                            <div class="sheet-value">≈ 116&nbsp;lm/W / ≈ 112&nbsp;lm/W.</div>
+                        </div>
+                        <div class="sheet-row">
+                            <div class="sheet-label">CRI</div>
+                            <div class="sheet-value">80.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Haz de luz</div>
                             <div class="sheet-value">175°.</div>
-                        </div>
-                        <div class="sheet-row">
-                            <div class="sheet-label">Dimmable</div>
-                            <div class="sheet-value">Sí.</div>
                         </div>
                         <div class="sheet-row sheet-row--lighting-badges">
                             <div class="sheet-label" aria-hidden="true"></div>
                             <div class="sheet-value">
                                 <div class="lighting-feature-badges lighting-feature-badges--triple" role="list" aria-label="Características de iluminación">
                                     <div class="lighting-feature-badge" role="listitem">
-                                        <svg class="lighting-feature-badge-icon" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <img class="lighting-feature-badge-icon lighting-feature-badge-icon--eco" src="media/brand/icon-reciclaje-eco.png" width="112" height="100" alt="" aria-hidden="true">
+                                        <span class="lighting-feature-badge-label">Diseño ecológico</span>
+                                    </div>
+                                    <div class="lighting-feature-badge" role="listitem">
+                                        <svg class="lighting-feature-badge-icon" viewBox="8 6 56 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M20 24a16 16 0 0 1 32 0"/>
                                             <path d="M24 21v2M30 17v2M36 15v2M42 17v2M48 21v2"/>
                                             <circle cx="36" cy="36" r="13"/>
@@ -945,7 +902,7 @@
                                         <span class="lighting-feature-badge-label">Variable temp. color</span>
                                     </div>
                                     <div class="lighting-feature-badge" role="listitem">
-                                        <svg class="lighting-feature-badge-icon" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <svg class="lighting-feature-badge-icon" viewBox="8 6 56 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M20 24a16 16 0 0 1 32 0"/>
                                             <path d="M24 21v2M30 17v2M36 15v2M42 17v2M48 21v2"/>
                                             <circle cx="36" cy="36" r="13"/>
@@ -957,28 +914,18 @@
                                     </div>
                                     <div class="lighting-feature-badge" role="listitem">
                                         <span class="lighting-feature-badge-icon lighting-feature-badge-icon--emf" aria-hidden="true"></span>
-                                        <span class="lighting-feature-badge-label">Cumple estándar radiación electromagn.</span>
+                                        <span class="lighting-feature-badge-label">Sin radiación</span>
+                                    </div>
+                                    <div class="lighting-feature-badge" role="listitem">
+                                        <svg class="lighting-feature-badge-icon" viewBox="8 6 56 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="28" y="20" width="30" height="30" rx="1.5"/>
+                                            <path d="M32 28h22M32 34h22M32 40h22M32 46h22"/>
+                                            <circle cx="24" cy="28" r="11"/>
+                                            <path d="M31.5 35.5L40 44"/>
+                                        </svg>
+                                        <span class="lighting-feature-badge-label">Flicker free</span>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="technical-sheet animate-in product-embed-section product-embed-section--video product-embed-section--leds"
-                        aria-label="Vista técnica LEDs">
-                        <div class="sheet-media-gallery-header ba-section-header">
-                            <span class="sheet-media-gallery-label">Vista técnica LEDs</span>
-                            <span class="product-ba-hint">Detalle técnico</span>
-                        </div>
-                        <div class="product-video-wrap">
-                            <div class="product-video-aspect">
-                                <video class="product-feature-video" autoplay loop muted playsinline controls
-                                    preload="metadata"
-                                    src="media/aplicaciones/luminarias/detalle-dali-casambi-leds.mov?v=20261026d"
-                                    aria-label="Tunable White — vista técnica LEDs">
-                                    <source src="media/aplicaciones/luminarias/detalle-dali-casambi-leds.mov?v=20261026d" type="video/quicktime">
-                                    Tu navegador no soporta vídeo HTML5.
-                                </video>
                             </div>
                         </div>
                     </div>
@@ -986,7 +933,7 @@
                     <h4 class="product-doc-h2"><span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"></circle><path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1a1.2 1.2 0 0 1 0 1.7l-.2.2a1.2 1.2 0 0 1-1.7 0l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9V20a1.2 1.2 0 0 1-1.2 1.2h-.3A1.2 1.2 0 0 1 13.3 20v-.2a1 1 0 0 0-.6-.9 1 1 0 0 0-1.1.2l-.1.1a1.2 1.2 0 0 1-1.7 0l-.2-.2a1.2 1.2 0 0 1 0-1.7l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6H8a1.2 1.2 0 0 1-1.2-1.2v-.3A1.2 1.2 0 0 1 8 12.7h.2a1 1 0 0 0 .9-.6 1 1 0 0 0-.2-1.1l-.1-.1a1.2 1.2 0 0 1 0-1.7l.2-.2a1.2 1.2 0 0 1 1.7 0l.1.1a1 1 0 0 0 1.1.2 1 1 0 0 0 .6-.9V8A1.2 1.2 0 0 1 13.7 6.8h.3A1.2 1.2 0 0 1 15.2 8v.2a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a1.2 1.2 0 0 1 1.7 0l.2.2a1.2 1.2 0 0 1 0 1.7l-.1.1a1 1 0 0 0-.2 1.1 1 1 0 0 0 .9.6h.2A1.2 1.2 0 0 1 21 13.7v.3a1.2 1.2 0 0 1-1.2 1.2h-.2a1 1 0 0 0-.9.6z"></path></svg></span>Electrónica y control</h4>
                     <div class="sheet-table">
                         <div class="sheet-row">
-                            <div class="sheet-label">Controlador</div>
+                            <div class="sheet-label">Tecnología</div>
                             <div class="sheet-value">CASAMBI CBU-PWM4 LED (bluetooth, 1-4 canales, 12-24&nbsp;V).</div>
                         </div>
                         <div class="sheet-row">
@@ -1005,9 +952,9 @@
                             <div class="product-video-aspect">
                                 <video class="product-feature-video" autoplay loop muted playsinline controls
                                     preload="metadata"
-                                    src="media/aplicaciones/luminarias/tunable-dedo-arreglo-9x16.mp4?v=20261113v9x16"
+                                    src="media/aplicaciones/luminarias/tunable-dedo-arreglo.mov"
                                     aria-label="Tunable White — control Casambi">
-                                    <source src="media/aplicaciones/luminarias/tunable-dedo-arreglo-9x16.mp4?v=20261113v9x16" type="video/mp4">
+                                    <source src="media/aplicaciones/luminarias/tunable-dedo-arreglo.mov" type="video/quicktime">
                                     Tu navegador no soporta vídeo HTML5.
                                 </video>
                             </div>
@@ -1279,7 +1226,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261113frame025"></script>
+    <script src="app.js?v=20261123showcase"></script>
 </body>
 
 </html>

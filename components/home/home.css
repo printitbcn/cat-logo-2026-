@@ -206,7 +206,9 @@ body.is-home-page #page-home .home-cover-main {
 }
 
 body.is-home-page #page-home .home-cover-editorial {
-  max-width: 38rem;
+  max-width: none;
+  width: 100%;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -222,7 +224,10 @@ body.is-home-page #page-home .home-cover-rule {
 
 body.is-home-page #page-home .home-cover-lead {
   margin: 0;
-  max-width: 34rem;
+  max-width: none;
+  width: 100%;
+  align-self: stretch;
+  text-align: left;
   font-family: "Montserrat", sans-serif;
   font-size: clamp(13px, 1.15vw, 15px);
   font-weight: 400;
@@ -640,4 +645,33 @@ body.is-home-page #page-home .mini-card.home-pantone.home-reveal.is-inview:activ
     transition: none;
     transform: none;
   }
+}
+
+
+/* ===== AJUSTE RESPONSIVE: la tarjeta crece si el nombre ocupa 3 líneas =====
+   overflow: clip recorta igual que hidden, pero deja que la proporción 3/4.9
+   actúe como mínimo y la tarjeta no corte "Tótems / Backdrops / Photocalls". */
+body.is-home-page #page-home .mini-card.home-pantone {
+  overflow: clip;
+  height: auto;
+}
+
+body.is-home-page #page-home .mini-card.home-pantone .home-pantone-meta {
+  min-height: min-content;
+}
+
+
+/* ===== PANTALLAS GRANDES — compensación vh/vw del zoom (ver styles.css) ===== */
+@media (min-width: 2400px) and (min-height: 1200px) {
+    body.is-home-page #page-home { gap: clamp(28px, calc(4vw / var(--pi-rz, 1)), 56px); padding-bottom: clamp(24px, calc(3vw / var(--pi-rz, 1)), 40px); }
+    body.is-home-page #page-home .home-cover { gap: clamp(20px, calc(2.8vw / var(--pi-rz, 1)), 36px); }
+    body.is-home-page #page-home .home-cover-nav .nav-links { gap: clamp(14px, calc(2vw / var(--pi-rz, 1)), 28px); }
+    body.is-home-page #page-home .home-cover-logo { --home-logo-h: clamp(64px, calc(9vw / var(--pi-rz, 1)), 96px); }
+    body.is-home-page #page-home .home-cover-main { gap: clamp(18px, calc(2.4vw / var(--pi-rz, 1)), 28px); }
+    body.is-home-page #page-home .home-cover-rule { margin: 0 0 clamp(16px, calc(2vw / var(--pi-rz, 1)), 24px); }
+    body.is-home-page #page-home .home-cover-lead { font-size: clamp(13px, calc(1.15vw / var(--pi-rz, 1)), 15px); }
+    body.is-home-page #page-home .home-cover-headline { margin: clamp(22px, calc(3vw / var(--pi-rz, 1)), 36px) 0 clamp(18px, calc(2.4vw / var(--pi-rz, 1)), 28px); font-size: clamp(1.05rem, calc(2.6vw / var(--pi-rz, 1)), 1.85rem); }
+    body.is-home-page #page-home .home-cover-categories-heading { margin-top: clamp(36px, calc(5vw / var(--pi-rz, 1)), 64px); padding-top: clamp(22px, calc(3vw / var(--pi-rz, 1)), 32px); }
+    body.is-home-page #page-home .home-page-footer { padding-top: clamp(8px, calc(1.5vw / var(--pi-rz, 1)), 20px); }
+
 }

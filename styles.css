@@ -426,9 +426,9 @@ body.is-home-page .image-showcase::after {
 .image-showcase {
     position: relative;
     flex: 1;
-    width: 80%; /* 20% más estrecha que el panel */
-    max-width: 80%;
-    align-self: center;
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--showcase-bg);
@@ -464,15 +464,24 @@ body.is-home-page .image-showcase::after {
     border-radius: var(--radius-sm);
 }
 
-/* Escaparate (vídeo): caja más compacta — evita upscale/pixelado en pantallas grandes */
+/* Catálogo: los vídeos en vivo llenan el panel, sin bandas ni fotos. */
+body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-video--catalogue-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    background: #000;
+}
+
+/* Escaparate (vídeo): llena el panel izquierdo; el recorte lo marca object-fit */
 .image-showcase video,
 .image-showcase video#showcase-img {
     position: absolute;
     inset: 0;
-    width: min(68%, 860px);
-    height: min(68%, 860px);
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
     margin: auto;
     object-fit: contain;
     object-position: center center;
@@ -482,21 +491,23 @@ body.is-home-page .image-showcase::after {
 
 /* Showcase letterbox (contain): desmiembre.mp4, totems backdrops photocallls con luz.mov, etc. */
 .image-showcase video.showcase-video--contain-center {
-    width: min(68%, 860px);
-    height: min(68%, 860px);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
     margin: auto;
     object-fit: contain;
     object-position: center center;
 }
 
-/* Led Dynamic y vídeos verticales: un poco más contenidos */
+/* Led Dynamic y vídeos verticales: mismo tamaño que el resto del escaparate */
 .image-showcase video.showcase-video--contain-fit {
     position: absolute;
     inset: 0;
-    width: min(62%, 780px);
-    height: min(62%, 780px);
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
     margin: auto;
     object-fit: contain;
     object-position: center center;
@@ -507,10 +518,12 @@ body.is-home-page .image-showcase::after {
     object-position: left center;
 }
 
-/* Retrato 9:16: misma caja compacta (sin llenar el panel a full bleed) */
+/* Retrato 9:16: llena el alto del panel, sin recortar el encuadre */
 .image-showcase video.showcase-video--portrait-9-16 {
-    width: min(68%, 860px);
-    height: min(68%, 860px);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
     margin: auto;
     object-fit: contain;
     object-position: center center;
@@ -963,7 +976,7 @@ body.is-home-page .image-showcase::after {
     line-height: 1.9;
     font-weight: 300;
     color: var(--text-secondary);
-    text-align: justify;
+    text-align: left;
     text-wrap: pretty;
 }
 
@@ -2427,12 +2440,41 @@ body.is-contact-page .app-office-contact-banner {
     line-height: 1.2;
 }
 
+.catalogue-branch-groups {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.catalogue-branch-group-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.catalogue-branch-group-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
 .catalogue-branch-options {
     list-style: none;
     margin: 10px 0 0;
     padding: 0;
     display: grid;
     gap: 8px;
+}
+
+.catalogue-branch-groups .catalogue-branch-options {
+    margin-top: 0;
 }
 
 .catalogue-branch-link {
@@ -3033,6 +3075,17 @@ a.filter-pill {
     color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 0.08em;
+}
+
+.catalogue-section-header--sub {
+    padding: 14px 24px 2px;
+    margin-top: 2px;
+}
+
+.catalogue-section-header--sub .section-header-title {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
 }
 
 .section-header-tags {
@@ -4793,6 +4846,11 @@ body.page-layout-custom-solo .app:has(#page-product.active) #page-product .foote
     transition: var(--transition);
 }
 
+.product-gallery .gallery-item.is-showcase-selected {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
 .gallery-item img,
 .gallery-video {
     width: 100%;
@@ -5059,8 +5117,9 @@ video::-moz-media-controls-fullscreen-button {
 
 .product-gallery-tagline--above-gallery {
     margin: 8px 0 20px;
-    padding-right: 4px;
-    max-width: 52em;
+    padding-right: 0;
+    max-width: none;
+    width: 100%;
     line-height: 1.65;
 }
 
@@ -5525,6 +5584,10 @@ video::-moz-media-controls-fullscreen-button {
 }
 
 /* Luminarias — galería inicial (3 cajas): misma medida 4/5 que Pixel Led, vídeo a relleno */
+.sheet-media-gallery--luminarias-top .product-gallery:has(> .gallery-item:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item {
     position: relative;
     aspect-ratio: 4 / 5;
@@ -5990,9 +6053,13 @@ video::-moz-media-controls-fullscreen-button {
 }
 
 .lighting-feature-badge-icon {
-    width: 72px;
-    height: 64px;
+    display: block;
+    width: 56px;
+    height: 50px;
+    flex-shrink: 0;
+    margin-inline: auto;
     color: var(--accent);
+    stroke: var(--accent);
 }
 
 /* Icono EMF: máscara monocroma tintada con --accent (igual que los SVG) */
@@ -6037,9 +6104,36 @@ video::-moz-media-controls-fullscreen-button {
     height: 50px;
 }
 
+img.lighting-feature-badge-icon--eco {
+    width: 56px;
+    height: 50px;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: var(--accent);
+    object-fit: none;
+    object-position: -9999px -9999px;
+    -webkit-mask-image: url("media/brand/icon-reciclaje-eco.png");
+    mask-image: url("media/brand/icon-reciclaje-eco.png");
+    -webkit-mask-mode: luminance;
+    mask-mode: luminance;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+svg.lighting-feature-badge-icon {
+    width: 56px;
+    height: 50px;
+    color: var(--accent);
+    stroke: var(--accent);
+}
+
 .lighting-feature-badges--triple .lighting-feature-badge-icon--eco {
-    width: 112px;
-    height: 100px;
+    width: 56px;
+    height: 50px;
 }
 
 .lighting-feature-badges--triple .lighting-feature-badge-label {
@@ -7202,15 +7296,15 @@ video::-moz-media-controls-fullscreen-button {
         aspect-ratio: 1 / 1;
     }
 
-    /* Escaparate (vídeo): compacto en móvil */
+    /* Escaparate (vídeo): llena el panel también en móvil */
     .image-showcase video,
     .image-showcase video#showcase-img {
         position: absolute;
         inset: 0;
-        width: min(82%, 420px);
-        height: min(82%, 420px);
-        max-width: 100%;
-        max-height: 100%;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
         margin: auto;
         object-fit: contain;
         object-position: center center;
@@ -7218,8 +7312,10 @@ video::-moz-media-controls-fullscreen-button {
 
     .image-showcase video#showcase-img.showcase-video--contain-center,
     .image-showcase video.showcase-video--contain-center {
-        width: min(82%, 420px);
-        height: min(82%, 420px);
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
         margin: auto;
         object-fit: contain;
         object-position: center center;
@@ -7227,16 +7323,20 @@ video::-moz-media-controls-fullscreen-button {
 
     .image-showcase video#showcase-img.showcase-video--contain-fit,
     .image-showcase video.showcase-video--contain-fit {
-        width: min(74%, 380px);
-        height: min(74%, 380px);
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
         margin: auto;
         object-fit: contain;
         object-position: center center;
     }
 
     .image-showcase video.showcase-video--portrait-9-16 {
-        width: min(82%, 420px);
-        height: min(82%, 420px);
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
         margin: auto;
         object-fit: contain;
         object-position: center center;
@@ -7829,4 +7929,155 @@ h6 {
     .projects-btn {
         flex: 1 1 auto;
     }
+}
+
+/* ===== AJUSTE RESPONSIVE (móvil, tablet, portátil) ===== */
+/* Las etiquetas de categoría no se cortan a mitad de palabra ("Luminari-as"). */
+.filter-pill-label,
+.catalogue-filter-nav .filter-pill-label {
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: manual;
+}
+
+@media (max-width: 999px) {
+    .filter-pill-label,
+    .catalogue-filter-nav .filter-pill-label {
+        letter-spacing: 0;
+    }
+}
+
+@media (max-width: 1180px) {
+    .catalogue-filter-nav .filter-pill-label {
+        font-size: clamp(8px, 2.2cqi, 12px);
+        letter-spacing: -0.01em;
+    }
+}
+
+/* Tablet: el logo de la ficha ya no se monta sobre el menú. */
+@media (min-width: 768px) and (max-width: 1180px) {
+    #page-product .top-nav {
+        gap: 16px;
+    }
+
+    #page-product .top-nav .nav-brand {
+        flex: 0 1 auto;
+    }
+
+    #page-product .top-nav .nav-brand-link {
+        max-width: 100%;
+    }
+
+    #page-product .top-nav .nav-logo {
+        height: clamp(56px, 7.5vw, 88px);
+        max-width: 100%;
+    }
+
+    #page-product .top-nav .nav-links {
+        flex: 0 0 auto;
+        gap: clamp(12px, 1.8vw, 24px);
+    }
+}
+
+
+/* ===== PANTALLAS GRANDES (2K, 4K, TV hasta 50") — escala proporcional =====
+   El diseño está pensado para ~1920 px. En pantallas grandes se amplía todo
+   con zoom; las unidades vh/vw se compensan con --pi-rz para que el marco y
+   los paneles sigan ocupando exactamente la pantalla. */
+@media (min-width: 2400px) and (min-height: 1200px) {
+    :root { --pi-rz: 1.25; }
+}
+@media (min-width: 2880px) and (min-height: 1440px) {
+    :root { --pi-rz: 1.5; }
+}
+@media (min-width: 3360px) and (min-height: 1700px) {
+    :root { --pi-rz: 1.75; }
+}
+@media (min-width: 3800px) and (min-height: 1900px) {
+    :root { --pi-rz: 2; }
+}
+@media (min-width: 2400px) and (min-height: 1200px) {
+    html { zoom: var(--pi-rz, 1); }
+    body { min-height: calc(100vh / var(--pi-rz, 1)); }
+    .app { min-height: calc(100vh / var(--pi-rz, 1)); }
+    body.has-site-frame { --home-frame-margin: clamp(16px, calc(2.2vw / var(--pi-rz, 1)), 26px); --home-frame-inner: clamp(14px, calc(1.6vw / var(--pi-rz, 1)), 20px); --site-frame-content-height: calc(
+        calc(100dvh / var(--pi-rz, 1)) - var(--site-frame-inset-top) - var(--site-frame-inset-bottom)
+    ); }
+    body.has-site-frame::after { top: calc(
+        max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
+        + (calc(100dvh / var(--pi-rz, 1))
+            - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
+            - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px)))
+          * var(--home-frame-right-ratio)
+        + var(--home-frame-dot-gap)
+    ); }
+    body.is-home-page .app { min-height: calc(100vh / var(--pi-rz, 1)); min-height: calc(100dvh / var(--pi-rz, 1)); gap: clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 24px); }
+    body.is-home-page .panel-right { max-height: calc(
+        calc(100dvh / var(--pi-rz, 1))
+        - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
+        - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
+        - (var(--home-frame-inner) * 2)
+    ); }
+    body.is-home-page .panel-left { height: calc(
+        calc(100dvh / var(--pi-rz, 1))
+        - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
+        - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
+        - (var(--home-frame-inner) * 2)
+        - clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 24px)
+    ); }
+    .panel-left { height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); }
+    .panel-right { max-height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); }
+    #page-product .top-nav .nav-logo { max-width: min(500px, calc(54vw / var(--pi-rz, 1))); }
+    #page-home.active { gap: clamp(40px, calc(5.5vw / var(--pi-rz, 1)), 72px); }
+    .home-cover { min-height: clamp(420px, calc(62vh / var(--pi-rz, 1)), 640px); }
+    .home-cover-main { gap: clamp(32px, calc(4.5vw / var(--pi-rz, 1)), 56px); padding-top: clamp(16px, calc(2.4vw / var(--pi-rz, 1)), 28px); }
+    .home-cover-brand { margin-top: clamp(16px, calc(2.2vw / var(--pi-rz, 1)), 24px); }
+    .home-cover-headline { margin: clamp(28px, calc(3.5vw / var(--pi-rz, 1)), 44px) 0 clamp(20px, calc(2.5vw / var(--pi-rz, 1)), 32px); font-size: clamp(1.35rem, calc(2.8vw / var(--pi-rz, 1)), 2.5rem); }
+    .home-cover-rule { width: min(120px, calc(28vw / var(--pi-rz, 1))); margin: clamp(20px, calc(3vw / var(--pi-rz, 1)), 32px) 0 clamp(22px, calc(3vw / var(--pi-rz, 1)), 34px); }
+    .home-cover-logo { height: clamp(104px, calc(13vw / var(--pi-rz, 1)), 152px); }
+    #page-home .home-cover-nav .nav-links { gap: clamp(16px, calc(2.2vw / var(--pi-rz, 1)), 28px); }
+    .home-cover-lead { font-size: clamp(13px, calc(1.2vw / var(--pi-rz, 1)), 15px); }
+    .home-cover-meta { padding-top: clamp(36px, calc(5vw / var(--pi-rz, 1)), 56px); }
+    #page-home .home-cover-meta { padding-top: clamp(24px, calc(3vw / var(--pi-rz, 1)), 40px); padding-bottom: clamp(4px, calc(0.8vw / var(--pi-rz, 1)), 8px); }
+    #page-home .home-cover-categories-heading { margin-top: clamp(28px, calc(3.5vw / var(--pi-rz, 1)), 44px); padding-top: clamp(24px, calc(3vw / var(--pi-rz, 1)), 40px); }
+    #page-home .home-page-categories { margin-top: clamp(12px, calc(1.8vw / var(--pi-rz, 1)), 24px); }
+    #page-home .mini-cards.pantone-chips { gap: clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 22px); }
+    #page-home .home-page-footer { padding-top: clamp(32px, calc(4.5vw / var(--pi-rz, 1)), 56px); }
+    #page-home .mini-card.pantone-chip { padding: clamp(9px, calc(1.1vw / var(--pi-rz, 1)), 12px) clamp(9px, calc(1.1vw / var(--pi-rz, 1)), 12px) 0; }
+    .home-brand-logo { height: clamp(96px, calc(13vw / var(--pi-rz, 1)), 140px); }
+    .home-brand-tagline { font-size: clamp(11px, calc(1.15vw / var(--pi-rz, 1)), 13px); }
+    .contact-intro-title { font-size: clamp(2rem, calc(4.5vw / var(--pi-rz, 1)), 2.85rem); }
+    .contact-page--architect .profile-name { font-size: clamp(1.35rem, calc(2.2vw / var(--pi-rz, 1)), 1.65rem); }
+    body.is-contact-page .app-office-contact-banner .profile-name,
+body:has(#page-contact.active) .app-office-contact-banner .profile-name { font-size: clamp(1.2rem, calc(2vw / var(--pi-rz, 1)), 1.45rem); }
+    @media (min-width: 901px) { body:has(#page-contact.active) .panel-right,
+    body.is-contact-page .panel-right { min-height: var(--site-frame-content-height, calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2)); } }
+    @media (min-width: 901px) { body:has(#page-contact.active) .panel-left,
+    body.is-contact-page .panel-left { max-height: var(--site-frame-content-height, calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2)); } }
+    @media (min-width: 901px) { body:has(#page-contact.active) #page-contact,
+    body.is-contact-page #page-contact { min-height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); } }
+    .filter-bar { gap: clamp(3px, calc(0.85vw / var(--pi-rz, 1)), 12px); }
+    .catalogue-filter-nav { gap: clamp(4px, calc(1vw / var(--pi-rz, 1)), 14px); }
+    .filter-pill { gap: clamp(3px, calc(0.55vw / var(--pi-rz, 1)), 7px); padding: clamp(5px, calc(0.9vw / var(--pi-rz, 1)), 10px) clamp(2px, calc(0.5vw / var(--pi-rz, 1)), 10px) clamp(6px, calc(1vw / var(--pi-rz, 1)), 11px); border-radius: clamp(12px, calc(2vw / var(--pi-rz, 1)), 18px); font-size: clamp(7px, calc(1.15vw / var(--pi-rz, 1)), 10px); }
+    .filter-pill-icon { width: clamp(26px, calc(6.5vw / var(--pi-rz, 1)), 44px); height: clamp(26px, calc(6.5vw / var(--pi-rz, 1)), 44px); }
+    .filter-pill-icon svg { width: clamp(16px, calc(4vw / var(--pi-rz, 1)), 26px); height: clamp(16px, calc(4vw / var(--pi-rz, 1)), 26px); }
+    .filter-bar--thumbs .filter-pill { padding: clamp(4px, calc(0.75vw / var(--pi-rz, 1)), 8px) clamp(2px, calc(0.4vw / var(--pi-rz, 1)), 8px) clamp(5px, calc(0.85vw / var(--pi-rz, 1)), 10px); gap: clamp(3px, calc(0.5vw / var(--pi-rz, 1)), 6px); }
+    .filter-pill-label { font-size: clamp(9px, calc(1.85vw / var(--pi-rz, 1)), 12px); }
+    .product-profile-finish-row { gap: clamp(20px, calc(3.5vw / var(--pi-rz, 1)), 40px); margin-top: clamp(20px, calc(3vw / var(--pi-rz, 1)), 32px); padding-top: clamp(16px, calc(2.5vw / var(--pi-rz, 1)), 24px); }
+    .sheet-profile-peek-lightbox { padding: clamp(12px, calc(3vw / var(--pi-rz, 1)), 28px); }
+    .sheet-profile-peek-lightbox__dialog { width: min(960px, calc(96vw / var(--pi-rz, 1))); max-height: min(calc(92vh / var(--pi-rz, 1)), 900px); padding: clamp(14px, calc(2.5vw / var(--pi-rz, 1)), 22px); }
+    .sheet-profile-peek-lightbox__img { max-height: min(calc(78vh / var(--pi-rz, 1)), 720px); }
+    .page--custom-made .custom-made-title { font-size: clamp(1.25rem, calc(3.4vw / var(--pi-rz, 1)), 1.75rem); }
+    body.page-layout-custom-solo .app:has(#page-product.active) .panel-right { min-height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); }
+    body.page-layout-custom-solo .app:has(#page-product.active) #page-product .footer-bar { width: calc(100vw / var(--pi-rz, 1)); max-width: calc(100vw / var(--pi-rz, 1)); margin-left: calc(50% - calc(50vw / var(--pi-rz, 1))); margin-right: calc(50% - calc(50vw / var(--pi-rz, 1))); }
+    .dali-use-lightbox-img { max-width: min(calc(96vw / var(--pi-rz, 1)), 1400px); max-height: calc(88vh / var(--pi-rz, 1)); }
+    .product-feature-video { max-height: min(520px, calc(70vh / var(--pi-rz, 1))); }
+    .ba-compare.ba-compare--portrait { max-height: min(calc(78vh / var(--pi-rz, 1)), 640px); }
+    .ba-compare.ba-compare--square { max-height: min(calc(88vh / var(--pi-rz, 1)), 760px); }
+    .ba-range::-webkit-slider-thumb { width: min(calc(100vw / var(--pi-rz, 1)), 120px); }
+    .selected-label { max-width: min(280px, calc(55vw / var(--pi-rz, 1))); }
+    .printit-log-dock { max-width: min(420px, calc(calc(100vw / var(--pi-rz, 1)) - 32px)); }
+    .printit-log-drawer { max-height: min(calc(50vh / var(--pi-rz, 1)), 360px); }
+    .projects-hub-body { min-height: calc(100vh / var(--pi-rz, 1)); }
+
 }
