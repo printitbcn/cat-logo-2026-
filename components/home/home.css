@@ -403,6 +403,76 @@ body.is-home-page #page-home .home-pantone-swatch {
   isolation: isolate;
 }
 
+body.is-home-page #page-home .home-pantone-photo {
+  position: absolute;
+  inset: 8%;
+  z-index: 1;
+  width: 84%;
+  height: 84%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  pointer-events: none;
+  transform: none;
+}
+
+body.is-home-page #page-home .home-pantone-photo--scene {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+body.is-home-page #page-home .home-pantone-swatch--black {
+  background: #000;
+}
+
+body.is-home-page #page-home .home-pantone-photo--fit {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+body.is-home-page #page-home .home-pantone-photo--frame {
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+body.is-home-page #page-home .home-pantone-photo--fill {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+body.is-home-page #page-home .home-pantone-photo--zoom-out {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transform: scale(0.82);
+  transform-origin: center center;
+}
+
+body.is-home-page #page-home .home-pantone-photo--cube {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 88%;
+  transform: scale(0.8);
+  transform-origin: center center;
+}
+
 body.is-home-page #page-home .home-cat-icon {
   position: absolute;
   inset: 0;

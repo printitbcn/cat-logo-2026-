@@ -1,5 +1,5 @@
 /**
- * Foco exclusivo entre escaparate (primary) y vídeo de galería.
+ * Foco exclusivo entre escaparate (primary) y vÃ­deo de galerÃ­a.
  * Requiere: #dual-video-gallery, [data-dual-stage="gallery"], #image-showcase, [data-dual-focus]
  */
 (function initDualVideoFocus() {
@@ -56,13 +56,22 @@
     showcaseRoot.classList.toggle('dual-clip-idle', galleryOn);
     gateExclusive(focus);
 
-    if (galleryOn) {
-      pauseEl(showcaseVideo);
-      playEl(galleryVideo);
-    } else {
-      pauseEl(galleryVideo);
-      playEl(showcaseVideo);
-    }
+    const fadeMs = 900;
+    const handoff = (from, to) => {
+      if (from) {
+        from.style.transition = `opacity ${fadeMs}ms cubic-bezier(0.45, 0.05, 0.2, 1)`;
+        from.style.opacity = '0';
+        window.setTimeout(() => pauseEl(from), fadeMs);
+      }
+      if (to) {
+        to.style.transition = `opacity ${fadeMs + 250}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+        to.style.opacity = '0';
+        playEl(to);
+        requestAnimationFrame(() => { to.style.opacity = '1'; });
+      }
+    };
+    if (galleryOn) handoff(showcaseVideo, galleryVideo);
+    else handoff(galleryVideo, showcaseVideo);
 
     if (fromUser && galleryOn) {
       try {
