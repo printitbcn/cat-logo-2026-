@@ -58,20 +58,15 @@ body.is-home-page .panel-left .image-showcase {
   max-width: none;
   align-self: flex-start;
   margin-left: calc(0.5cm - var(--home-frame-inner));
-  border: 1px solid var(--home-line);
+  border: none;
   border-radius: 0;
   overflow: hidden;
-  background: #0a0a0b;
+  background: transparent;
   box-shadow: none;
 }
 
 body.is-home-page .panel-left .image-showcase::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid color-mix(in srgb, var(--home-line) 70%, transparent);
-  pointer-events: none;
-  z-index: 3;
+  content: none;
 }
 
 body.is-home-page .panel-left .image-showcase::after {
@@ -87,16 +82,33 @@ body.is-home-page .panel-left .image-showcase::after {
 }
 
 html[data-theme="light"] body.is-home-page .panel-left .image-showcase {
-  background: #0a0a0b;
+  background: transparent;
 }
 
-/* Motion: dark = luz encendida; light = barrida impresión */
-body.is-home-page .panel-left .image-showcase.home-showcase-ready {
-  animation: homeShowcaseDarkOn 2.4s var(--home-ease) both;
-}
-
+/* El intro entra a tamaño, sin velo negro ni marco. */
+body.is-home-page .panel-left .image-showcase.home-showcase-ready,
 html[data-theme="light"] body.is-home-page .panel-left .image-showcase.home-showcase-ready {
-  animation: homeShowcasePrintSweep 2.4s var(--home-ease) both;
+  animation: none;
+}
+
+body.is-home-page .image-showcase video#showcase-img {
+  object-fit: cover;
+  object-position: center center;
+  background: transparent;
+  transform-origin: center center;
+}
+
+body.is-home-page .panel-left .image-showcase.home-showcase-ready video#showcase-img {
+  animation: homeIntroFill 1.4s var(--home-ease) both;
+}
+
+@keyframes homeIntroFill {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 @keyframes homeShowcaseDarkOn {
@@ -663,20 +675,44 @@ body.is-home-page #page-home .mini-card.home-pantone.home-reveal.is-inview:activ
 }
 
 @media (max-width: 720px) {
+  /* Las seis categorías se ven a la vez, en dos filas, como en el escritorio estrecho. */
   body.is-home-page #page-home .mini-cards.home-pantone-grid {
-    display: flex;
-    grid-template-columns: none;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 8px;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
   }
 
   body.is-home-page #page-home .mini-card.home-pantone {
-    flex: 0 0 min(46vw, 200px);
-    scroll-snap-align: start;
-    aspect-ratio: 3 / 4.9;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: unset;
+    aspect-ratio: 3 / 4.6;
+  }
+
+  body.is-home-page #page-home .home-pantone-meta {
+    gap: 2px;
+    padding: 8px 6px 10px;
+  }
+
+  body.is-home-page #page-home .home-pantone-brand {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  body.is-home-page #page-home .home-pantone-code {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  body.is-home-page #page-home .mini-card.home-pantone .mini-card-label {
+    font-size: 11px;
+    line-height: 1.2;
+    min-height: 2.4em;
+    letter-spacing: 0;
   }
 
   body.is-home-page #page-home .home-cover-headline {

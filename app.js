@@ -814,6 +814,7 @@ function syncProductGalleryToShowcase() {
     item.setAttribute('aria-label', previewLabel);
 
     const activatePreview = (e) => {
+      if (window.matchMedia('(max-width: 767px)').matches) return;
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
       if (e.type === 'keydown') e.preventDefault();
       const targetSrc = getGalleryMediaSrcFromItem(item);
@@ -1134,6 +1135,7 @@ function startCatalogueCarouselAutoplay() {
   stopCatalogueCarouselAutoplay();
   const pc = document.getElementById('page-catalogue');
   if (!pc || !pc.classList.contains('active')) return;
+  if (window.matchMedia('(max-width: 900px)').matches) return;
   if (!Array.isArray(carouselImages) || carouselImages.length < 2) return;
   catalogueCarouselTimer = setInterval(() => {
     const stillCatalogue = document.getElementById('page-catalogue');
@@ -1160,10 +1162,20 @@ function applyCatalogueShowcaseCarousel() {
     return;
   }
   setCarouselImages(sources, 0);
-  const label0 = (rows[0] && rows[0].dataset && rows[0].dataset.label) || 'Print It';
-  updateShowcaseImage(sources[0], label0);
   renderCarouselDots(sources.length);
   updateDots();
+  if (window.matchMedia('(max-width: 900px)').matches) {
+    stopCatalogueCarouselAutoplay();
+    const showcase = document.getElementById('image-showcase');
+    if (showcase) {
+      showcase.querySelectorAll('video').forEach((video) => {
+        try { video.pause(); } catch (_) {}
+      });
+    }
+    return;
+  }
+  const label0 = (rows[0] && rows[0].dataset && rows[0].dataset.label) || 'Print It';
+  updateShowcaseImage(sources[0], label0);
   startCatalogueCarouselAutoplay();
 }
 
@@ -1912,6 +1924,11 @@ function initSoftLoopVideos(scope = document) {
 /** Vídeos del catálogo: barra nativa play/pausa (muted; sin volumen ni fullscreen). */
 function printitEnsureVideoUiControls(video) {
   if (!video || video.tagName !== 'VIDEO') return;
+  if (video.id === 'showcase-img' && document.body.classList.contains('is-home-page')) {
+    video.controls = false;
+    video.removeAttribute('controls');
+    return;
+  }
   video.muted = true;
   video.defaultMuted = true;
   video.volume = 0;
@@ -1936,6 +1953,8 @@ function isShowcaseDrivenGalleryVideo(video) {
   if (video.hasAttribute('data-dual-clip')) return false;
   /* Ficha a todo el ancho: el clip se ve en la galería, no hay escaparate. */
   if (document.body.classList.contains('page-layout-custom-solo')) return false;
+  /* En el móvil no hay escaparate: el visor es la propia caja de la galería. */
+  if (window.matchMedia('(max-width: 767px)').matches) return false;
   return !!video.closest('#page-product .product-gallery');
 }
 
@@ -2077,6 +2096,35 @@ function observePrintitVideoAutoplayWhenVisible(video) {
  * Galería de ficha: las miniaturas no se reproducen solas.
  * El clip elegido se ve en el escaparate izquierdo.
  */
+/** En el móvil cada caja enseña el primer fotograma, sin quedarse en negro. */
+function paintMobileGalleryOpeningFrames() {
+  if (!window.matchMedia('(max-width: 767px)').matches) return;
+  document.querySelectorAll('#page-product .product-gallery video').forEach((video) => {
+    if (video.dataset.printitOpeningPaint === '1') return;
+    video.dataset.printitOpeningPaint = '1';
+    video.preload = 'auto';
+    video.muted = true;
+    const reveal = () => {
+      let steps = 0;
+      const paint = () => {
+        const bright = typeof videoFrameLuma === 'function' ? videoFrameLuma(video) : 20;
+        if (bright >= 12 || video.currentTime >= 1.2 || steps >= 4) {
+          video.dataset.printitFrameShown = '1';
+          return;
+        }
+        steps += 1;
+        try { video.currentTime = Math.min((video.currentTime || 0) + 0.35, 1.2); } catch (_) { return; }
+        video.addEventListener('seeked', paint, { once: true });
+      };
+      try { video.currentTime = 0.05; } catch (_) {}
+      video.addEventListener('seeked', paint, { once: true });
+    };
+    if (video.readyState >= 2) reveal();
+    else video.addEventListener('loadeddata', reveal, { once: true });
+    try { video.load(); } catch (_) {}
+  });
+}
+
 function initPrintitGalleryVideoSequences(scope = document) {
   const videos = scope.querySelectorAll(
     '#page-product .sheet-media-gallery .product-gallery video, #page-product .product-detail-header .product-gallery video'
@@ -2370,6 +2418,29 @@ function moveContactWebLinkToBar(contactPage) {
   grid.insertAdjacentElement('afterend', bar);
 }
 
+function placeOfficeBannerBelowTeam(contactPage) {
+  const grid = contactPage.querySelector('.contact-team-grid');
+  const banner = document.querySelector('.app-office-contact-banner');
+  if (!grid || !banner) return;
+  if (banner.parentElement !== contactPage) {
+    grid.insertAdjacentElement('afterend', banner);
+  }
+  if (banner.querySelector('.office-map-link')) return;
+  const links = banner.querySelector('.social-links');
+  if (!links) return;
+  const mapLink = document.createElement('a');
+  mapLink.className = 'social-link office-map-link';
+  mapLink.href =
+    'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent("Print It, Passatge dels Amics d'Argentona 16, 08310 Argentona");
+  mapLink.target = '_blank';
+  mapLink.rel = 'noopener noreferrer';
+  mapLink.setAttribute('aria-label', "Abrir la oficina de Print It en Google Maps");
+  mapLink.innerHTML =
+    "<span>Google Maps: Passatge dels Amics d'Argentona 16, 08310 Argentona</span>";
+  links.appendChild(mapLink);
+}
+
 function splitContactSocialLinkLabels(scope = document) {
   const selectors = [
     '#page-contact .social-link',
@@ -2453,6 +2524,7 @@ function initContactPageLayout() {
   }
 
   moveContactWebLinkToBar(contactPage);
+  placeOfficeBannerBelowTeam(contactPage);
   initContactCardIcons(contactPage);
   splitContactSocialLinkLabels(contactPage);
 }
@@ -2854,6 +2926,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initTripleBeforeAfterComparators();
   initLayerStairs();
   syncProductGalleryToShowcase();
+  paintMobileGalleryOpeningFrames();
+  try {
+    window.matchMedia('(max-width: 767px)').addEventListener('change', paintMobileGalleryOpeningFrames);
+  } catch (_) {}
   document.querySelectorAll('.nav-theme-toggle').forEach(btn => {
     btn.type = 'button';
     if (btn.dataset.themeBound === '1') return;

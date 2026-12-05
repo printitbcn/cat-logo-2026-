@@ -1048,7 +1048,7 @@ body.is-home-page .image-showcase:hover img#showcase-img {
     filter: grayscale(0) brightness(1.04) contrast(1);
 }
 
-/* Vídeo intro home: full-bleed, a color */
+/* Vídeo intro home: llena el panel, sin bandas negras */
 body.is-home-page .image-showcase video#showcase-img {
     width: 100%;
     height: 100%;
@@ -1058,7 +1058,7 @@ body.is-home-page .image-showcase video#showcase-img {
     object-fit: cover;
     object-position: center center;
     filter: none;
-    background: #0a0a0b;
+    background: transparent;
 }
 
 body.is-home-page .selected-label {
@@ -1904,6 +1904,32 @@ body.is-contact-page .app-office-contact-banner {
 }
 
 @media (max-width: 900px) {
+    body:has(#page-catalogue.active) .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    body:has(#page-catalogue.active) .panel-left {
+        display: none;
+    }
+
+    body:has(#page-catalogue.active) .panel-right {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    body:has(#page-catalogue.active) .catalogue-item {
+        padding: 16px 2px;
+    }
+
+    body:has(#page-catalogue.active) .catalogue-item-name,
+    body:has(#page-catalogue.active) .section-header-title {
+        font-size: 16px;
+        line-height: 1.35;
+    }
+}
+
+@media (max-width: 900px) {
     .contact-intro {
         padding-bottom: 24px;
         margin-bottom: 4px;
@@ -1917,6 +1943,114 @@ body.is-contact-page .app-office-contact-banner {
         grid-template-columns: 1fr;
         gap: 4px;
         padding: 14px 0;
+    }
+
+    /* Contacto en el móvil: la foto del showroom queda fija detrás y se desplazan las fichas. */
+    body:has(#page-contact.active) .app::before,
+    body.is-contact-page .app::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url("media/brand/products/showroom-indu-2.jpg") center center / cover no-repeat;
+        opacity: 0.22;
+    }
+
+    [data-theme="light"] body:has(#page-contact.active) .app::before,
+    [data-theme="light"] body.is-contact-page .app::before {
+        opacity: 0.14;
+    }
+
+    body:has(#page-contact.active) .app,
+    body.is-contact-page .app {
+        position: relative;
+        isolation: isolate;
+        z-index: 1;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body:has(#page-contact.active) .panel-left,
+    body.is-contact-page .panel-left {
+        display: none;
+    }
+
+    body:has(#page-contact.active) .panel-right,
+    body.is-contact-page .panel-right,
+    body:has(#page-contact.active) #page-contact,
+    body.is-contact-page #page-contact {
+        background: transparent;
+    }
+
+    body:has(#page-contact.active) .contact-team-grid,
+    body.is-contact-page .contact-team-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 8px;
+    }
+
+    body:has(#page-contact.active) .contact-page--architect .profile-card,
+    body.is-contact-page .contact-page--architect .profile-card,
+    body:has(#page-contact.active) .app-office-contact-banner,
+    body.is-contact-page .app-office-contact-banner {
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px 18px 10px;
+        box-shadow: none;
+    }
+
+    body:has(#page-contact.active) .contact-page--architect .profile-card + .profile-card,
+    body.is-contact-page .contact-page--architect .profile-card + .profile-card {
+        border-top: 1px solid var(--border);
+    }
+
+    body:has(#page-contact.active) .contact-page--architect .profile-name,
+    body.is-contact-page .contact-page--architect .profile-name {
+        font-size: 1.45rem;
+    }
+
+    body:has(#page-contact.active) .contact-page--architect .social-link,
+    body.is-contact-page .contact-page--architect .social-link {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 52px;
+        margin: 0 0 8px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+    }
+
+    body:has(#page-contact.active) .app-office-contact-banner .office-map-link,
+    body.is-contact-page .app-office-contact-banner .office-map-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 14px;
+        color: #fff;
+        min-height: 52px;
+        padding: 12px 14px;
+    }
+
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner,
+    body.is-contact-page #page-contact > .app-office-contact-banner {
+        margin-top: 16px;
+    }
+
+    body:has(#page-contact.active) .app-office-contact-banner .office-map-link .contact-link-label,
+    body:has(#page-contact.active) .app-office-contact-banner .office-map-link .contact-link-value,
+    body.is-contact-page .app-office-contact-banner .office-map-link .contact-link-label,
+    body.is-contact-page .app-office-contact-banner .office-map-link .contact-link-value {
+        color: #fff;
     }
 
     .contact-web-bar {
@@ -6742,6 +6876,21 @@ svg.lighting-feature-badge-icon {
         max-width: 100%;
     }
 
+    /* En el índice de aplicaciones el vídeo de la izquierda tapa la lista. */
+    body:has(#page-catalogue.active) .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    body:has(#page-catalogue.active) .panel-left {
+        display: none;
+    }
+
+    body:has(#page-catalogue.active) .panel-right {
+        max-height: none;
+        overflow-y: visible;
+    }
+
     .panel-right {
         max-height: none;
         min-width: 0;
@@ -6954,7 +7103,7 @@ svg.lighting-feature-badge-icon {
         margin-left: 2px;
     }
 
-    /* Ficha producto (móvil): sin escaparate, nav arriba, filtros abajo */
+    /* Ficha producto (móvil): sin escaparate; categorías fijas arriba */
     .app:has(#page-product.active) {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
@@ -6965,7 +7114,8 @@ svg.lighting-feature-badge-icon {
     }
 
     .app:has(#page-product.active) .panel-right {
-        padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+        padding-top: 92px;
+        padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     }
 
     body:has(#page-product.active) #panel-right #page-product .top-nav {
@@ -7001,25 +7151,35 @@ svg.lighting-feature-badge-icon {
 
     body:has(#page-product.active) #page-product .top-nav .nav-brand {
         display: flex !important;
-        flex: 1 1 auto;
+        flex: 0 0 auto;
         min-width: 0;
     }
 
     body:has(#page-product.active) #page-product .top-nav .nav-logo {
-        height: 44px;
-        max-width: min(160px, 40vw);
+        height: 34px;
+        max-width: 108px;
+    }
+
+    body:has(#page-product.active) #page-product .top-nav {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
     }
 
     body:has(#page-product.active) #page-product .top-nav .nav-links {
-        flex: 0 1 auto;
+        flex: 0 0 auto;
+        width: auto;
+        margin-left: auto;
         justify-content: flex-end;
-        gap: 6px 10px;
+        gap: 2px 12px;
     }
 
     body:has(#page-product.active) #page-product .top-nav .nav-links a {
-        font-size: 12px;
-        padding: 6px 10px;
-        border-radius: 999px;
+        font-size: 11px;
+        padding: 6px 0;
+        border-radius: 0;
+        background: transparent;
     }
 
     body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
@@ -7027,28 +7187,28 @@ svg.lighting-feature-badge-icon {
     body.is-product-page #catalogue-filter-nav,
     body:has(#page-product.active) #catalogue-filter-nav {
         position: fixed;
-        bottom: max(14px, calc(10px + env(safe-area-inset-bottom, 0px)));
-        left: max(10px, env(safe-area-inset-left, 0px));
-        right: max(10px, env(safe-area-inset-right, 0px));
-        top: auto;
+        top: 0;
+        bottom: auto;
+        left: 0;
+        right: 0;
         transform: none;
-        z-index: 60;
-        width: auto;
-        max-width: min(560px, calc(100vw - max(20px, env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px))));
-        margin-inline: auto;
+        z-index: 70;
+        width: 100%;
+        max-width: none;
+        margin: 0;
         box-sizing: border-box;
-        padding: 10px 12px 12px;
-        border-radius: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(26, 26, 29, 0.62);
-        background: color-mix(in srgb, var(--bg-card) 58%, transparent);
-        backdrop-filter: blur(22px) saturate(160%);
-        -webkit-backdrop-filter: blur(22px) saturate(160%);
-        box-shadow:
-            0 10px 40px rgba(0, 0, 0, 0.38),
-            inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        border-bottom: none;
-        justify-content: center;
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 10px;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: stretch;
+        gap: clamp(4px, 1.2vw, 10px);
     }
 
     body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock.animate-in,
@@ -7061,7 +7221,7 @@ svg.lighting-feature-badge-icon {
     @keyframes fadeInMobileFilterDock {
         from {
             opacity: 0;
-            transform: translateY(16px);
+            transform: translateY(-8px);
         }
 
         to {
@@ -7074,12 +7234,92 @@ svg.lighting-feature-badge-icon {
     [data-theme="light"] body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
     [data-theme="light"] body.is-product-page #catalogue-filter-nav,
     [data-theme="light"] body:has(#page-product.active) #catalogue-filter-nav {
-        border-color: rgba(15, 18, 28, 0.12);
-        background: rgba(255, 255, 255, 0.78);
-        background: color-mix(in srgb, #ffffff 72%, transparent);
-        box-shadow:
-            0 10px 36px rgba(15, 18, 28, 0.12),
-            inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        border-bottom-color: var(--border);
+        background: var(--bg);
+        box-shadow: none;
+    }
+
+    /* Índice: navegación fija arriba y, justo debajo, las seis categorías */
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        transform: none;
+        z-index: 80;
+        width: 100%;
+        max-width: none;
+        height: calc(46px + env(safe-area-inset-top, 0px));
+        margin: 0;
+        padding: env(safe-area-inset-top, 0px) 18px 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none;
+        animation: none;
+    }
+
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-brand {
+        display: none !important;
+    }
+
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links {
+        flex: 1 1 auto;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links a {
+        flex: 1 1 0;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 14px 4px 12px;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-muted);
+    }
+
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links a.active {
+        background: transparent;
+        color: var(--text);
+        box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    body:has(#page-catalogue.active) #catalogue-filter-nav {
+        position: fixed;
+        top: calc(46px + env(safe-area-inset-top, 0px));
+        left: 0;
+        right: 0;
+        z-index: 70;
+        width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+        background: var(--bg);
+        flex-wrap: nowrap;
+        justify-content: stretch;
+        border-bottom: 1px solid var(--border);
+    }
+
+    body:has(#page-catalogue.active) #page-catalogue {
+        padding-top: calc(138px + env(safe-area-inset-top, 0px));
+    }
+
+    body:has(#page-catalogue.active) .panel-right {
+        padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     }
 
     body.is-product-page #page-product .catalogue-filter-nav,
@@ -7292,7 +7532,31 @@ svg.lighting-feature-badge-icon {
     }
 
     #page-product:has(.sheet-media-gallery) .product-gallery-intro {
-        margin-top: 0;
+        margin-top: 28px;
+        margin-bottom: 0;
+    }
+
+    #page-product .product-top-actions {
+        margin: 20px 0 0;
+    }
+
+    #page-product .product-gallery-tagline--above-gallery {
+        margin: 28px 0 36px;
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    #page-product .sheet-media-gallery {
+        margin-top: 8px;
+    }
+
+    #page-product .sheet-media-gallery-header {
+        margin-bottom: 16px;
+    }
+
+    #page-product .technical-sheet,
+    #page-product .product-embed-section {
+        margin-top: 40px;
     }
 
     .sheet-media-gallery {
@@ -7302,7 +7566,50 @@ svg.lighting-feature-badge-icon {
 
     .sheet-media-gallery .product-gallery {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 16px;
+    }
+
+    /* Galería: el primer vídeo a ancho completo y el resto en pareja.
+       Luminarias queda en tres visores verticales 9:16. */
+    #page-product .sheet-media-gallery:not(.sheet-media-gallery--two-equal):not(.sheet-media-gallery--two-up):not(.sheet-media-gallery--portrait-9-16):not(.sheet-media-gallery--luminarias-top) .product-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    #page-product .sheet-media-gallery:not(.sheet-media-gallery--two-equal):not(.sheet-media-gallery--two-up):not(.sheet-media-gallery--portrait-9-16):not(.sheet-media-gallery--luminarias-top) .product-gallery > .gallery-item {
+        aspect-ratio: 4 / 5;
+        border-radius: 18px;
+    }
+
+    #page-product .sheet-media-gallery:not(.sheet-media-gallery--two-equal):not(.sheet-media-gallery--two-up):not(.sheet-media-gallery--portrait-9-16):not(.sheet-media-gallery--luminarias-top) .product-gallery > .gallery-item:first-child:nth-last-child(n + 3) {
+        grid-column: 1 / -1;
+        aspect-ratio: 16 / 10;
+    }
+
+    #page-product .sheet-media-gallery--luminarias-top .product-gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #page-product .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item {
+        grid-column: auto;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
+        background: #0a0a0a;
+    }
+
+    #page-product .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item > .gallery-video {
+        object-fit: contain;
+        object-position: center center;
+        background: #0a0a0a;
+    }
+
+    #page-product .sheet-media-gallery--two-up .gallery-item,
+    #page-product .sheet-media-gallery--two-equal .gallery-item {
+        border-radius: 18px;
     }
 
     .sheet-media-gallery--two-equal .product-gallery {
@@ -7339,6 +7646,13 @@ svg.lighting-feature-badge-icon {
         margin: auto;
         object-fit: contain;
         object-position: center center;
+    }
+
+    body.is-home-page .image-showcase video#showcase-img {
+        object-fit: cover;
+        object-position: center center;
+        background: transparent;
+        margin: 0;
     }
 
     .image-showcase video#showcase-img.showcase-video--contain-center,
