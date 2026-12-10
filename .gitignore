@@ -31,3 +31,11 @@ Print It — Luminarias (compartir)/
 media/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mov
 media/aplicaciones/lightbox/LUXPANEL DEF PLACEMENTS.mov
 media/aplicaciones/lightbox/LIGHTBOXES DOBLE CARA CORREGIDO DEF .mov
+
+# Másteres 4K y dumps locales (el catálogo público usa MP4 en media/web/)
+*.mov
+*.MOV
+bodegones indice /
+bodegones indice  copia/
+miniaturas.zip
+AUDIT-DIAGNOSIS.md

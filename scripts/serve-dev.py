@@ -3,6 +3,8 @@
 """Static file server with dev API: list projects, reveal in Finder, open in browser."""
 from __future__ import annotations
 
+import gzip
+import io
 import json
 import os
 import re
@@ -12,6 +14,28 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from typing import Any, BinaryIO
 from urllib.parse import parse_qs, urlparse
+
+_GZIP_EXT = {".html", ".htm", ".css", ".js", ".mjs", ".json", ".svg", ".xml", ".txt", ".md"}
+_SECURITY_HEADERS = (
+    ("X-Content-Type-Options", "nosniff"),
+    ("Referrer-Policy", "strict-origin-when-cross-origin"),
+    ("X-Frame-Options", "SAMEORIGIN"),
+    (
+        "Permissions-Policy",
+        "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    ),
+    (
+        "Content-Security-Policy",
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com data:; "
+        "img-src 'self' data: blob:; "
+        "media-src 'self' blob:; "
+        "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; "
+        "frame-ancestors 'self'",
+    ),
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_FILE = ROOT / "projects.json"
@@ -241,7 +265,13 @@ class DevHandler(SimpleHTTPRequestHandler):
         self._rangeable_response = False
         path = self.translate_path(self.path)
         if os.path.isdir(path):
-            return super().send_head()
+            for index in ("index.html", "index.htm"):
+                candidate = os.path.join(path, index)
+                if os.path.isfile(candidate):
+                    path = candidate
+                    break
+            else:
+                return super().send_head()
 
         try:
             file_size = os.path.getsize(path)
@@ -253,6 +283,28 @@ class DevHandler(SimpleHTTPRequestHandler):
         self._rangeable_response = rangeable
         range_hdr = self.headers.get("Range") if rangeable else None
         if not range_hdr:
+            ext = os.path.splitext(path)[1].lower()
+            accept_enc = self.headers.get("Accept-Encoding", "")
+            if (
+                "gzip" in accept_enc
+                and ext in _GZIP_EXT
+                and file_size > 256
+                and file_size < 2_000_000
+            ):
+                try:
+                    with open(path, "rb") as raw_fh:
+                        raw = raw_fh.read()
+                except OSError:
+                    return super().send_head()
+                payload = gzip.compress(raw, compresslevel=5)
+                self.send_response(200)
+                self.send_header("Content-type", ctype)
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Vary", "Accept-Encoding")
+                self.send_header("Content-Length", str(len(payload)))
+                self.send_header("Last-Modified", self.date_time_string(os.stat(path).st_mtime))
+                self.end_headers()
+                return io.BytesIO(payload)
             return super().send_head()
 
         match = _RANGE_RE.fullmatch(range_hdr.strip())
@@ -317,6 +369,8 @@ class DevHandler(SimpleHTTPRequestHandler):
         ):
             self.send_header("Accept-Ranges", "bytes")
             self._printit_accept_ranges_sent = True
+        for name, value in _SECURITY_HEADERS:
+            self.send_header(name, value)
         super().end_headers()
         self._printit_accept_ranges_sent = False
 

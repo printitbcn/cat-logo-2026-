@@ -309,6 +309,26 @@ def sync_catalog() -> None:
     print("Synced to", DST)
 
 
+def apply_vercel_web_cta() -> None:
+    """Patch live HTML/JS in the Vercel build workspace so ficha CTAs open Contacto.
+
+    Does not change GitHub source. Local/LAN catalog keeps PDF download.
+    """
+    if os.environ.get("VERCEL") != "1":
+        raise SystemExit(
+            "--vercel-web-cta only runs on Vercel. The working catalog keeps PDF fichas."
+        )
+    src_app = (SRC / "app.js").read_text(encoding="utf-8")
+    video_map = load_video_map(src_app)
+    for src in live_html_files():
+        src.write_text(
+            patch_html(src.read_text(encoding="utf-8"), src.name, video_map),
+            encoding="utf-8",
+        )
+    (SRC / "app.js").write_text(patch_app_js(src_app), encoding="utf-8")
+    print("Vercel build: ficha técnica CTAs now open Contacto")
+
+
 def full_build() -> None:
     if DST.exists():
         print("Removing previous CATALOGO WEB…")
@@ -344,9 +364,17 @@ def main() -> int:
         action="store_true",
         help="Delete CATALOGO WEB and copy everything again",
     )
+    parser.add_argument(
+        "--vercel-web-cta",
+        action="store_true",
+        help="In-place ficha CTA → Contacto (Vercel build only; requires VERCEL=1)",
+    )
     args = parser.parse_args()
     print(f"SRC: {SRC}")
     print(f"DST: {DST}")
+    if args.vercel_web_cta:
+        apply_vercel_web_cta()
+        return 0
     if args.rebuild or not DST.exists():
         full_build()
     else:

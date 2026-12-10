@@ -60,18 +60,21 @@
     const handoff = (from, to) => {
       if (from) {
         from.style.transition = `opacity ${fadeMs}ms cubic-bezier(0.45, 0.05, 0.2, 1)`;
-        from.style.opacity = '0';
+        from.style.removeProperty('opacity');
         window.setTimeout(() => pauseEl(from), fadeMs);
       }
       if (to) {
         to.style.transition = `opacity ${fadeMs + 250}ms cubic-bezier(0.22, 1, 0.36, 1)`;
-        to.style.opacity = '0';
         playEl(to);
         requestAnimationFrame(() => { to.style.opacity = '1'; });
       }
     };
-    if (galleryOn) handoff(showcaseVideo, galleryVideo);
-    else handoff(galleryVideo, showcaseVideo);
+    if (galleryOn) {
+      galleryVideo.preload = 'metadata';
+      handoff(showcaseVideo, galleryVideo);
+    } else {
+      handoff(galleryVideo, showcaseVideo);
+    }
 
     if (fromUser && galleryOn) {
       try {
@@ -125,6 +128,7 @@
   }
 
   galleryVideo.removeAttribute('autoplay');
+  galleryVideo.preload = 'metadata';
   galleryVideo.dataset.printitExclusiveOff = '1';
 
   galleryVideo.addEventListener('pointerdown', () => {
