@@ -3,6 +3,6 @@
   "private": true,
   "description": "Print It product catalog (static HTML)",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
