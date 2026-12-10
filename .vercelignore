@@ -1,0 +1,27 @@
+.git
+.cursor
+.cursor-tools
+.venv-optimize
+.env
+.env.*
+!.env.example
+*.mov
+*.MOV
+*.log
+.DS_Store
+Thumbs.db
+revisar
+AUDIT-DIAGNOSIS.md
+bodegones indice /
+bodegones indice  copia/
+miniaturas.zip
+projects.html
+projects.json
+agent-transcripts
+media/README.md
+_video-originals
+scripts/__pycache__
+scripts/video-optimization.log
+scripts/video-optimization-report.json
+scripts/soften-on-off-tecnico.py
+scripts/media-path-map.json

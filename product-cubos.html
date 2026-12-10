@@ -4,20 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
     <title>Cubos | Print It</title>
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
-    <link rel="stylesheet" href="styles.css?v=20261205contact">
+    <link rel="stylesheet" href="styles.css?v=20261210perf">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <script>
@@ -41,18 +47,13 @@
             object-position: center center;
         }
 
-        /* Perfiles Cubo: compactos, iguales y elegantes */
-        #page-product .product-profile-finish-col--profile .sheet-profile-cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            max-width: 360px;
-        }
-
+        /* Perfiles Cubo: misma caja cuadrada que el resto de secciones */
         #page-product .product-profile-finish-col--profile .sheet-profile-thumb--peek {
             aspect-ratio: 1 / 1 !important;
             height: auto !important;
+            width: 100%;
             min-height: 0;
-            max-height: 132px;
+            max-height: none;
             display: flex;
             flex-direction: column;
             align-items: stretch;
@@ -237,6 +238,9 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
+    <h1 class="visually-hidden">Cubos</h1>
+
 
     <div class="app">
 
@@ -246,13 +250,13 @@
 
                 <!-- Carousel Controls -->
                 <div class="carousel-controls">
-                    <button class="carousel-btn" id="prev-btn" onclick="prevImage()">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
-                    <button class="carousel-btn" id="next-btn" onclick="nextImage()">
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
@@ -270,7 +274,7 @@
         </div>
 
         <!-- ===== RIGHT PANEL — Content ===== -->
-        <div class="panel-right" id="panel-right">
+        <div class="panel-right" id="panel-right" role="main">
 
             <!-- PAGE: HOME -->
             <div class="page active" id="page-home">
@@ -293,10 +297,10 @@
                 <!-- Profile Card -->
                 <div class="profile-card profile-card--home animate-in">
                     <div class="home-brand-hero">
-                        <img src="media/brand/logo-oficial.png" alt="Print It"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It"
                             class="home-brand-logo"
-                            data-logo-light="media/brand/full-logo-black.png"
-                            data-logo-dark="media/brand/logo-oficial.png">
+                            data-logo-light="media/brand/full-logo-black.webp"
+                            data-logo-dark="media/brand/logo-oficial.webp" decoding="async" loading="lazy">
                         <p class="home-brand-tagline">MAKE AN IMPRESSION</p>
                     </div>
                     <p class="profile-description home-brand-description">Soluciones de impresión visual premium para ferias, retail, interiorismo y eventos. Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto.</p>
@@ -330,33 +334,33 @@
                     </div>
                     <div class="mini-cards">
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.png', 'Luminarias', event)">
-                            <img src="media/aplicaciones/luminarias/luminaria-indice.png" alt="Luminarias">
+                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.webp', 'Luminarias', event)">
+                            <img src="media/aplicaciones/luminarias/luminaria-indice.webp" alt="Luminarias" decoding="async" loading="lazy">
                             <span class="mini-card-label">Luminarias</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.png', 'Lightbox', event)">
-                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.png" alt="Lightbox">
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
                             <span class="mini-card-label">Lightbox</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.jpg', 'Tótems / Muros / Photocalls', event)">
-                            <img src="media/aplicaciones/totems/2.jpg" alt="Tótems / Backdrops / Photocalls">
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Muros / Photocalls', event)">
+                            <img src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             <span class="mini-card-label">Tótems / Muros / Photocalls</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('aeris', 'media/brand/categories/aeris.png', 'Aeris', event)">
-                            <img src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="Aeris">
+                            <img src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aeris" decoding="async" loading="lazy">
                             <span class="mini-card-label">Aeris</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
-                            <img src="media/aplicaciones/vestimos/voile-miniatura.png" alt="Viste tu espacio">
+                            <img src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             <span class="mini-card-label">Viste tu espacio</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.jpg', 'Rígidos', event)">
-                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.jpg" alt="Rígidos">
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
                             <span class="mini-card-label">Rígidos</span>
                         </div>
                     </div>
@@ -371,7 +375,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -404,7 +408,7 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
@@ -754,7 +758,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -800,17 +804,17 @@
                         <div class="product-gallery">
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/aereos/tecnico-cubos.mov?v=20261105tec"
+                                src="media/AEREO Cubo tecnico def.mov"
                                 aria-label="Cubos aéreos — detalle">
-                                <source src="media/aplicaciones/aereos/tecnico-cubos.mov?v=20261105tec" type="video/quicktime">
+                                <source src="media/AEREO Cubo tecnico def.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov"
+                                src="media/AEREO Cubos placements def.mov"
                                 aria-label="Cubos aéreos — placements">
-                                <source src="media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov" type="video/quicktime">
+                                <source src="media/AEREO Cubos placements def.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -823,11 +827,11 @@
                     <div class="sheet-table">
                         <div class="sheet-row">
                             <div class="sheet-label">Estructura</div>
-                            <div class="sheet-value">Perfilería de aluminio con aristas de doble guía para tejido con confección de silicona. Producto personalizable en medidas (tejido e iluminación en consecuencia).</div>
+                            <div class="sheet-value">Perfilería de aluminio con aristas de doble guía para tejido con confección de silicona. Producto personalizable en cuanto a medidas.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Sistema de iluminación</div>
-                            <div class="sheet-value">Opcional — Bombilla LED E40.</div>
+                            <div class="sheet-value">Opcional — Bombilla LED.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Tejido frontal</div>
@@ -877,7 +881,7 @@
                             <div class="sheet-table product-illumination-full">
                                 <div class="sheet-row">
                                     <div class="sheet-label">Referencia LED</div>
-                                    <div class="sheet-value">Bombilla LED E40 (opcional).</div>
+                                    <div class="sheet-value">Bombillas Led.</div>
                                 </div>
                                 <div class="sheet-row">
                                     <div class="sheet-label">Voltaje</div>
@@ -910,10 +914,6 @@
                                     <div class="sheet-label">IP</div>
                                     <div class="sheet-value">IP65.</div>
                                 </div>
-                                <div class="sheet-row">
-                                    <div class="sheet-label">Casquillo</div>
-                                    <div class="sheet-value">E40.</div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -929,7 +929,7 @@
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
                                                 <img src="media/brand/cubo-perfil.png?v=20261026user"
-                                                    alt="Vista técnica sección Perfil Cubo">
+                                                    alt="Vista técnica sección Perfil Cubo" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -943,7 +943,7 @@
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
                                                 <img src="media/brand/cubo-conector.png?v=20261026user"
-                                                    alt="Vista técnica conector esquinero Cubo">
+                                                    alt="Vista técnica conector esquinero Cubo" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -980,9 +980,9 @@
                     <div class="ba-compare ba-compare--portrait" role="group" aria-label="Comparador de vistas exterior e interior"
                         data-ba-initial="50">
                         <img class="ba-layer ba-after" src="media/aplicaciones/aereos/interior-aligned.png?v=20261021aereos"
-                            alt="Vista interior — estructura cubo aéreo" decoding="async">
-                        <img class="ba-layer ba-before" src="media/aplicaciones/aereos/exteirior-cubo.jpg?v=20261021aereos"
-                            alt="Vista exterior — cubo aéreo" decoding="async">
+                            alt="Vista interior — estructura cubo aéreo" decoding="async" loading="lazy">
+                        <img class="ba-layer ba-before" src="media/aplicaciones/aereos/exteirior-cubo.webp?v=20261021aereos"
+                            alt="Vista exterior — cubo aéreo" decoding="async" loading="lazy">
                         <div class="ba-divider" aria-hidden="true">
                             <span class="ba-knob">
                                 <svg class="ba-knob-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -1007,7 +1007,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>@2026 Print it - MAKE AN IMPRESSION</span>
                     </div>
                     <a href="index.html#catalogue">VOLVER A TODOS LOS PRODUCTOS</a>
@@ -1022,7 +1022,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -1035,7 +1035,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Roberto Ferrero"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Roberto Ferrero"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Roberto Ferrero</div>
@@ -1090,7 +1090,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Núria Reche"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Núria Reche"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Núria Reche</div>
@@ -1125,7 +1125,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Miquel Ferrer"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Miquel Ferrer"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Miquel Ferrer</div>
@@ -1158,7 +1158,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>&copy; 2026 Print It. Todos los derechos reservados.</span>
                     </div>
                     <a href="#">MAKE AN IMPRESSION</a>
@@ -1175,7 +1175,7 @@
             aria-controls="printit-log-drawer">Diagnóstico</button>
         <div id="printit-log-drawer" class="printit-log-drawer" hidden>
             <div class="printit-log-head">
-                <h3 class="printit-log-title">Registro de conexión y errores</h3>
+                <p class="printit-log-title">Registro de conexión y errores</p>
                 <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>.</p>
             </div>
             <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
@@ -1186,7 +1186,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261205framec"></script>
+    <script src="app.js?v=20261210perf" defer></script>
 </body>
 
 </html>

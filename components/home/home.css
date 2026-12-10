@@ -499,7 +499,7 @@ body.is-home-page #page-home .home-cat-icon {
   object-position: center center;
   display: none;
   pointer-events: none;
-  transform: scale(0.92);
+  transform: none;
   transform-origin: center center;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
   will-change: transform;
@@ -525,12 +525,13 @@ body.is-home-page #page-home .home-cat-icon--for-light {
   display: none;
 }
 
-html[data-theme="light"] body.is-home-page #page-home .home-cat-icon--for-dark {
-  display: none;
+/* Swatch negro: el icono blanco se ve en ambos temas */
+html[data-theme="light"] body.is-home-page #page-home .home-pantone-swatch--black .home-cat-icon--for-dark {
+  display: block;
 }
 
 html[data-theme="light"] body.is-home-page #page-home .home-cat-icon--for-light {
-  display: block;
+  display: none;
 }
 
 /* Thumb oculto para app.js (filtro catálogo) — sin salto visual */

@@ -4,20 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
     <title>Tunable White | Print It</title>
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
-    <link rel="stylesheet" href="styles.css?v=20261205contact">
+    <link rel="stylesheet" href="styles.css?v=20261210perf">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <script>
@@ -77,34 +83,61 @@
             background: linear-gradient(90deg, #5b9dff, #2f6fed);
         }
 
-        /* Cuadro vídeo Casambi */
+        /* Cuadro vídeo Casambi: el vídeo ocupa toda la caja */
         #page-product .product-spec-sheet .product-embed-section--casambi {
+            position: relative;
             margin: 16px 0 20px;
-            padding: 16px 16px 0;
+            padding: 0;
             overflow: hidden;
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
-            background: var(--bg-deep, rgba(0, 0, 0, 0.12));
+            background: #000;
         }
 
         #page-product .product-spec-sheet .product-embed-section--casambi .ba-section-header {
-            margin: 0 0 12px;
-            padding: 0;
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 10px 14px 22px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+
+        #page-product .product-spec-sheet .product-embed-section--casambi .sheet-media-gallery-label,
+        #page-product .product-spec-sheet .product-embed-section--casambi .product-ba-hint {
+            color: #fff;
         }
 
         #page-product .product-spec-sheet .product-embed-section--casambi .product-video-wrap {
-            margin: 0 -16px 0;
+            margin: 0;
+            width: 100%;
             border-radius: 0;
+            background: #000;
         }
 
         #page-product .product-spec-sheet .product-embed-section--casambi .product-video-aspect {
             aspect-ratio: 16 / 9;
+            width: 100%;
+            min-height: 0;
+            height: auto;
+        }
+
+        #page-product .product-spec-sheet .product-embed-section--casambi .product-feature-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
         }
 
         @media (max-width: 640px) {
             #page-product .product-spec-sheet .product-embed-section--casambi {
                 margin: 12px 0 16px;
-                padding: 12px 12px 0;
+                padding: 0;
             }
         }
 
@@ -148,6 +181,9 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
+    <h1 class="visually-hidden">Tunable White</h1>
+
 
     <div class="app">
 
@@ -157,13 +193,13 @@
 
                 <!-- Carousel Controls -->
                 <div class="carousel-controls">
-                    <button class="carousel-btn" id="prev-btn" onclick="prevImage()">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
-                    <button class="carousel-btn" id="next-btn" onclick="nextImage()">
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
@@ -179,7 +215,7 @@
                 </div>
 <span class="selected-label" id="selected-label">MAKE AN IMPRESSION</span>
 
-                <video id="showcase-img" class="gallery-video" muted loop playsinline controls preload="none"
+                <video id="showcase-img" class="gallery-video" muted loop playsinline controls preload="metadata"
                                 poster="media/aplicaciones/luminarias/tunable-exterior.png"
                                 aria-label="Tunable White — vídeo action">
                                 <source src="media/aplicaciones/luminarias/tunable-action-def-916.mp4?v=20261117act" type="video/mp4">
@@ -189,7 +225,7 @@
         </div>
 
         <!-- ===== RIGHT PANEL — Content ===== -->
-        <div class="panel-right" id="panel-right">
+        <div class="panel-right" id="panel-right" role="main">
 
             <!-- PAGE: HOME -->
             <div class="page active" id="page-home">
@@ -212,7 +248,7 @@
                 <!-- Profile Card -->
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It" class="profile-avatar profile-avatar--logo">
+                        <img src="media/brand/logo-oficial.webp" alt="Print It" class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Print It</div>
                             <div class="profile-role">Soluciones de impresión premium</div>
@@ -251,33 +287,33 @@
                     </div>
                     <div class="mini-cards">
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.png', 'Luminarias', event)">
-                            <img src="media/aplicaciones/luminarias/luminaria-indice.png" alt="Luminarias">
+                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.webp', 'Luminarias', event)">
+                            <img src="media/aplicaciones/luminarias/luminaria-indice.webp" alt="Luminarias" decoding="async" loading="lazy">
                             <span class="mini-card-label">Luminarias</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.png', 'Lightbox', event)">
-                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.png" alt="Lightbox">
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
                             <span class="mini-card-label">Lightbox</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.jpg', 'Tótems / Muros / Photocalls', event)">
-                            <img src="media/aplicaciones/totems/2.jpg" alt="Tótems / Backdrops / Photocalls">
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Muros / Photocalls', event)">
+                            <img src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             <span class="mini-card-label">Tótems / Muros / Photocalls</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('aeris', 'media/brand/categories/aeris.png', 'Aeris', event)">
-                            <img src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="Aeris">
+                            <img src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aeris" decoding="async" loading="lazy">
                             <span class="mini-card-label">Aeris</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
-                            <img src="media/aplicaciones/vestimos/voile-miniatura.png" alt="Viste tu espacio">
+                            <img src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             <span class="mini-card-label">Viste tu espacio</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.jpg', 'Rígidos', event)">
-                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.jpg" alt="Rígidos">
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
                             <span class="mini-card-label">Rígidos</span>
                         </div>
                     </div>
@@ -292,7 +328,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -325,7 +361,7 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
@@ -675,7 +711,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -733,18 +769,18 @@
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video gallery-video--tunable-fit"
                                 muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/luminarias/TUNABLE%20WHITE%20TECHNICAL%20VIDEO.mov?v=20261202tunable"
+                                src="media/luminaria Tecnico Tunable white .mov"
                                 aria-label="Tunable — técnico">
-                                <source src="media/aplicaciones/luminarias/TUNABLE%20WHITE%20TECHNICAL%20VIDEO.mov?v=20261202tunable" type="video/quicktime">
+                                <source src="media/luminaria Tecnico Tunable white .mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video gallery-video--tunable-fit"
                                 muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/luminarias/TUNABLE%20RECTIFIED%20PLACEMENTS%20916.mov"
+                                src="media/web/aplicaciones/luminarias/tunable-square-round.mp4"
                                 aria-label="Tunable — placements">
-                                <source src="media/aplicaciones/luminarias/TUNABLE%20RECTIFIED%20PLACEMENTS%20916.mov" type="video/quicktime">
+                                <source src="media/web/aplicaciones/luminarias/tunable-square-round.mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -791,7 +827,7 @@
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Sistema de iluminación</div>
-                            <div class="sheet-value">Backlight mediante fronts.</div>
+                            <div class="sheet-value">Backlight - front led</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Tejido frontal</div>
@@ -836,15 +872,15 @@
                     <div class="sheet-table">
                         <div class="sheet-row">
                             <div class="sheet-label">Referencia LED</div>
-                            <div class="sheet-value">Frontline S-TW18 (175º).</div>
+                            <div class="sheet-value">Frontline S-TW18 (175º)</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Voltaje</div>
-                            <div class="sheet-value">24&nbsp;V.</div>
+                            <div class="sheet-value">24&nbsp;V</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Consumo</div>
-                            <div class="sheet-value">13&nbsp;W.</div>
+                            <div class="sheet-value">13&nbsp;W</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Temperatura de color</div>
@@ -864,26 +900,26 @@
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Lumen</div>
-                            <div class="sheet-value">≈ 928&nbsp;lm / ≈ 1.456&nbsp;lm.</div>
+                            <div class="sheet-value">≈ 928&nbsp;lm / ≈ 1.456&nbsp;lm</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Eficiencia</div>
-                            <div class="sheet-value">≈ 116&nbsp;lm/W / ≈ 112&nbsp;lm/W.</div>
+                            <div class="sheet-value">≈ 116&nbsp;lm/W / ≈ 112&nbsp;lm/W</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">CRI</div>
-                            <div class="sheet-value">80.</div>
+                            <div class="sheet-value">≥ 80</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Haz de luz</div>
-                            <div class="sheet-value">175°.</div>
+                            <div class="sheet-value">175°</div>
                         </div>
                         <div class="sheet-row sheet-row--lighting-badges">
                             <div class="sheet-label" aria-hidden="true"></div>
                             <div class="sheet-value">
                                 <div class="lighting-feature-badges lighting-feature-badges--triple" role="list" aria-label="Características de iluminación">
                                     <div class="lighting-feature-badge" role="listitem">
-                                        <img class="lighting-feature-badge-icon lighting-feature-badge-icon--eco" src="media/brand/icon-reciclaje-eco.png" width="112" height="100" alt="" aria-hidden="true">
+                                        <img class="lighting-feature-badge-icon lighting-feature-badge-icon--eco" src="media/brand/icon-reciclaje-eco.png" width="112" height="100" alt="" aria-hidden="true" decoding="async" loading="lazy">
                                         <span class="lighting-feature-badge-label">Diseño ecológico</span>
                                     </div>
                                     <div class="lighting-feature-badge" role="listitem">
@@ -946,11 +982,11 @@
                         </div>
                         <div class="product-video-wrap">
                             <div class="product-video-aspect">
-                                <video class="product-feature-video" autoplay loop muted playsinline controls
-                                    preload="metadata"
-                                    src="media/aplicaciones/luminarias/tunable-dedo-arreglo.mov"
+                                <video class="product-feature-video" loop muted playsinline controls
+                                    preload="none"
+                                    src="media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4"
                                     aria-label="Tunable White — control Casambi">
-                                    <source src="media/aplicaciones/luminarias/tunable-dedo-arreglo.mov" type="video/quicktime">
+                                    <source src="media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4" type="video/quicktime">
                                     Tu navegador no soporta vídeo HTML5.
                                 </video>
                             </div>
@@ -967,7 +1003,7 @@
                                 onclick="selectVariant('P100', this)">
                                 <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
-                                                <img src="media/perfiles/p100.png" alt="Vista técnica sección P100">
+                                                <img src="media/perfiles/p100.png" alt="Vista técnica sección P100" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -1016,9 +1052,9 @@
                     <div class="ba-compare" role="group" aria-label="Comparador de vistas exterior e interior"
                         data-ba-initial="50">
                         <img class="ba-layer ba-after" src="media/aplicaciones/luminarias/tunable-interior.png"
-                            alt="Vista interior — Tunable White" decoding="async">
+                            alt="Vista interior — Tunable White" decoding="async" loading="lazy">
                         <img class="ba-layer ba-before" src="media/aplicaciones/luminarias/tunable-exterior.png"
-                            alt="Vista exterior — Tunable White" decoding="async">
+                            alt="Vista exterior — Tunable White" decoding="async" loading="lazy">
                         <div class="ba-divider" aria-hidden="true">
                             <span class="ba-knob">
                                 <svg class="ba-knob-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -1043,7 +1079,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>@2026 Print it - MAKE AN IMPRESSION</span>
                     </div>
                     <a href="index.html#catalogue">VOLVER A TODOS LOS PRODUCTOS</a>
@@ -1058,7 +1094,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -1071,7 +1107,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Roberto Ferrero"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Roberto Ferrero"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Roberto Ferrero</div>
@@ -1126,7 +1162,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Núria Reche"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Núria Reche"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Núria Reche</div>
@@ -1161,7 +1197,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Miquel Ferrer"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Miquel Ferrer"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Miquel Ferrer</div>
@@ -1194,7 +1230,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>&copy; 2026 Print It. Todos los derechos reservados.</span>
                     </div>
                     <a href="#">MAKE AN IMPRESSION</a>
@@ -1211,7 +1247,7 @@
             aria-controls="printit-log-drawer">Diagnóstico</button>
         <div id="printit-log-drawer" class="printit-log-drawer" hidden>
             <div class="printit-log-head">
-                <h3 class="printit-log-title">Registro de conexión y errores</h3>
+                <p class="printit-log-title">Registro de conexión y errores</p>
                 <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>.</p>
             </div>
             <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
@@ -1222,7 +1258,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261205framec"></script>
+    <script src="app.js?v=20261210perf" defer></script>
 </body>
 
 </html>

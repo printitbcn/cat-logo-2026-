@@ -28,7 +28,7 @@
 })();
 
 // ===== IMAGE CAROUSEL =====
-const HOME_CAROUSEL_IMAGE = 'media/brand/video intro catalogo .mp4';
+const HOME_CAROUSEL_IMAGE = 'media/WELCOME PRINT IT VIDEO .mov';
 /** Velocidad lenta del vídeo intro de home (1 = normal). */
 const HOME_SHOWCASE_PLAYBACK_RATE = 0.5;
 let carouselImages = [HOME_CAROUSEL_IMAGE];
@@ -41,39 +41,63 @@ const CONTACT_SHOWCASE_IMAGE = 'media/brand/products/showroom-indu-2.jpg';
 let currentImageIndex = 0;
 const FIXED_SHOWCASE_LABEL = 'MAKE AN IMPRESSION';
 /** Cache bust para imágenes/vídeos en móvil (Safari cachea agresivamente sin query). */
-const PRINTIT_MEDIA_CACHE = '20261119introVid';
+const PRINTIT_MEDIA_CACHE = '20261210perf';
+const HOME_SHOWCASE_POSTER = 'media/web/brand/welcome-print-it-poster.webp';
 /** Copias de entrega 1080p. Los másteres originales no se tocan. */
 const PRINTIT_DELIVERY_VIDEO = {
   'media/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mov': 'media/web/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mp4',
   'media/aplicaciones/aereos/CIRCULAR SIN LUZ PLACEMENTS PRINT IT.mp4': 'media/web/aplicaciones/aereos/CIRCULAR SIN LUZ PLACEMENTS PRINT IT.mp4',
   'media/aplicaciones/aereos/CIRCULARES CON LUZ print it .mov': 'media/web/aplicaciones/aereos/CIRCULARES CON LUZ print it .mp4',
   'media/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mov': 'media/web/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mp4',
-  'media/aplicaciones/aereos/FRISO tecnico PRINT IT .mov': 'media/web/aplicaciones/aereos/FRISO tecnico PRINT IT .mp4',
-  'media/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mov': 'media/web/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mp4',
-  'media/aplicaciones/aereos/TECNICO AEREO P36 M1614.mov': 'media/web/aplicaciones/aereos/TECNICO AEREO P36 M1614.mp4',
+  'media/aplicaciones/aereos/FRISO tecnico PRINT IT .mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
+  'media/aplicaciones/aereos/FRISO DEF MONTAJE DEF BLUE .mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
+  'media/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mov': 'media/web/aplicaciones/aereos/frisos-placements-pendiente.mp4',
+  'media/aplicaciones/aereos/FRISOS PLACEMENTS PENDIENTE.mov': 'media/web/aplicaciones/aereos/frisos-placements-pendiente.mp4',
+  'media/aplicaciones/aereos/TECNICO AEREO P36 M1614.mov': 'media/web/aplicaciones/aereos/aereo-p36-red.mp4',
+  'media/aplicaciones/aereos/aereo p36 RED.mov': 'media/web/aplicaciones/aereos/aereo-p36-red.mp4',
   'media/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mov': 'media/web/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mp4',
-  'media/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mov': 'media/web/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mp4',
+  'media/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mov': 'media/web/aplicaciones/lightbox/luxpanel-tecnico-soft.mp4',
   'media/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4': 'media/web/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4',
   'media/aplicaciones/lightbox/lightbox PIXEL LED TECNICO.mov': 'media/web/aplicaciones/lightbox/lightbox PIXEL LED TECNICO.mp4',
   'media/aplicaciones/lightbox/lightbox a pared p50 s12.mov': 'media/web/aplicaciones/lightbox/lightbox a pared p50 s12.mp4',
   'media/aplicaciones/lightbox/lightbox-tecnico-doble-cara.mov': 'media/web/aplicaciones/lightbox/lightbox-tecnico-doble-cara.mp4',
   'media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov': 'media/web/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mp4',
   'media/aplicaciones/lightbox/p50-placements-update.mov': 'media/web/aplicaciones/lightbox/p50-placements-update.mp4',
-  'media/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mov': 'media/web/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mp4',
-  'media/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mov': 'media/web/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mp4',
+  'media/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mov': 'media/web/aplicaciones/lightbox/lightbox-a-pared-short-l6.mp4',
+  'media/aplicaciones/lightbox/LIGHTBOX A PARED SHORT L6.mov': 'media/web/aplicaciones/lightbox/lightbox-a-pared-short-l6.mp4',
+  'media/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mov': 'media/web/aplicaciones/luminarias/dynamic-rgb-gym.mp4',
+  'media/aplicaciones/luminarias/DYNAMIC RGB GYM .mov': 'media/web/aplicaciones/luminarias/dynamic-rgb-gym.mp4',
   'media/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mov': 'media/web/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mp4',
-  'media/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mov': 'media/web/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mp4',
-  'media/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mov': 'media/web/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mp4',
-  'media/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mov': 'media/web/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mp4',
+  'media/aplicaciones/luminarias/DYNAMIC RGBw/Tecnico Dynamic RGB.mov': 'media/web/aplicaciones/luminarias/DYNAMIC RGBw/tecnico-dynamic-rgb.mp4',
+  'media/aplicaciones/luminarias/TECH DYNAMIC RGB.mov': 'media/web/aplicaciones/luminarias/tech-dynamic-rgb.mp4',
+  'media/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mov': 'media/web/aplicaciones/luminarias/on-off-s12-tecnico.mp4',
+  'media/aplicaciones/luminarias/LUMINARIA SUSPENDIDA ON OFF s12.mov': 'media/web/aplicaciones/luminarias/on-off-s12-suspendida.mp4',
+  'media/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mov': 'media/web/aplicaciones/luminarias/luxpanel-placements-soft.mp4',
+  'media/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mov': 'media/web/aplicaciones/luminarias/tunable-square-round.mp4',
+  'media/aplicaciones/luminarias/TUNABLE SQUARE ROUND.mov': 'media/web/aplicaciones/luminarias/tunable-square-round.mp4',
   'media/aplicaciones/luminarias/dimmer-def-def-def.mp4': 'media/web/aplicaciones/luminarias/dimmer-def-def-def.mp4',
+  'media/aplicaciones/luminarias/Dimmer placements DEF .mov': 'media/web/aplicaciones/luminarias/dimmer-placements-def.mp4',
   'media/aplicaciones/luminarias/tunable-dedo-arreglo.mov': 'media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4',
+  'media/aplicaciones/luminarias/Luminaria tunable white S TW18.mov': 'media/web/aplicaciones/luminarias/tunable-white-s-tw18.mp4',
   'media/aplicaciones/rigidos/Nyala rectificado presenta.mov': 'media/web/aplicaciones/rigidos/Nyala rectificado presenta.mp4',
   'media/aplicaciones/totems/totem dynamic white p120.mov': 'media/web/aplicaciones/totems/totem dynamic white p120.mp4',
   'media/aplicaciones/totems/totem sin lux TECNICO .mov': 'media/web/aplicaciones/totems/totem sin lux TECNICO .mp4',
-  'media/aplicaciones/totems/totem-placements.mov': 'media/web/aplicaciones/totems/totem-placements.mp4',
+  'media/aplicaciones/totems/totem-placements.mov': 'media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4',
+  'media/aplicaciones/totems/totems sin luz DE MOM.mov': 'media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4',
   'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov': 'media/web/aplicaciones/vestimos/viste tu espacio PRINT IT.mp4',
+  'media/aplicaciones/vestimos/DRESS SPACE 1.0.mov': 'media/web/aplicaciones/vestimos/dress-space-1.0.mp4',
   'media/aplicaciones/vestimos/voile-tecnico-def-def.mov': 'media/web/aplicaciones/vestimos/voile-tecnico-def-def.mp4',
   'media/aplicaciones/vestimos/voile-top.mov': 'media/web/aplicaciones/vestimos/voile-top.mp4',
+  'media/aplicaciones/vestimos/VOILE top cut.mov': 'media/web/aplicaciones/vestimos/voile-top-cut.mp4',
+  'media/aplicaciones/custOM PIXEL .mov': 'media/web/aplicaciones/custom-pixel.mp4',
+  'media/aplicaciones/luminarias/CUSTOM PASTILLA GRANDE .mov': 'media/web/aplicaciones/luminarias/custom-pastilla-grande.mp4',
+  'media/luminaria Tecnico Tunable white .mov': 'media/web/aplicaciones/luminarias/luminaria-tecnico-tunable-white.mp4',
+  'media/Luminaria Tecnico On off- s12 .mov': 'media/web/aplicaciones/luminarias/luminaria-tecnico-on-off-s12.mp4',
+  'media/aplicaciones/luminarias/Luminaria placements Dynamic RGBW.mov': 'media/web/aplicaciones/luminarias/luminaria-placements-dynamic-rgbw.mp4',
+  'media/AEREO Cubo tecnico def.mov': 'media/web/aplicaciones/aereos/aereo-cubo-tecnico-def.mp4',
+  'media/AEREO Cubos placements def.mov': 'media/web/aplicaciones/aereos/aereo-cubos-placements-def.mp4',
+  'media/WELCOME PRINT IT VIDEO .mov': 'media/web/brand/welcome-print-it-video.mp4',
+  'media/aplicaciones/vestimos/Viste tu espacio 2.0.mov': 'media/web/aplicaciones/vestimos/viste-tu-espacio-2.0.mp4',
 };
 
 let catalogueCarouselTimer = null;
@@ -84,6 +108,47 @@ let showcaseFadeToken = 0;
 let showcaseFadeBusy = false;
 let showcaseFadePending = null;
 
+let printitWebpOk = null;
+function printitSupportsWebp() {
+  if (printitWebpOk != null) return printitWebpOk;
+  try {
+    printitWebpOk = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
+  } catch (_) {
+    printitWebpOk = false;
+  }
+  return printitWebpOk;
+}
+
+function printitPreferWebpPath(path) {
+  if (!path || !printitSupportsWebp()) return path;
+  if (!/\.(png|jpe?g)$/i.test(path)) return path;
+  if (
+    /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(png|jpe?g)$/i.test(path) ||
+    /logo-oficial\.png$/i.test(path) ||
+    /full-logo-black\.png$/i.test(path) ||
+    /luminaria-indice\.png$/i.test(path) ||
+    /lightbox-miniatura\.png$/i.test(path) ||
+    /voile-miniatura\.png$/i.test(path) ||
+    /rigidos-miniatura\.jpe?g$/i.test(path) ||
+    /totems\/2\.jpe?g$/i.test(path) ||
+    /exteirior-cubo\.jpe?g$/i.test(path) ||
+    /exterior-on-off-p100\.png$/i.test(path) ||
+    /interior-on-off-p100\.png$/i.test(path) ||
+    /luminaria-showroom-1\.jpe?g$/i.test(path) ||
+    /(^|\/)miniaturas\//i.test(path)
+  ) {
+    return path.replace(/\.(png|jpe?g)$/i, '.webp');
+  }
+  return path;
+}
+
+function showcaseFadeMs() {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+  } catch (_) {}
+  return SHOWCASE_FADE_MS;
+}
+
 function withPrintitMediaCache(url) {
   if (url == null) return url;
   const trimmed = String(url).trim();
@@ -91,32 +156,96 @@ function withPrintitMediaCache(url) {
   const base = trimmed.split('?')[0];
   let path = base;
   try { path = decodeURIComponent(base); } catch (_) {}
-  const file = PRINTIT_DELIVERY_VIDEO[path] || base;
+  let file = PRINTIT_DELIVERY_VIDEO[path] || base;
+  const webp = printitPreferWebpPath(file);
+  if (webp !== file) file = webp;
   if (/TUNABLE WHITE TECHNICAL VIDEO\.mov$/i.test(path)) {
     return `${file}?v=20261202tunable`;
+  }
+  if (/on-off-s12-tecnico\.mp4$/i.test(file) || /on-off-s12-tecnico\.mp4$/i.test(path)) {
+    return `${file}?v=20261210onoffXfade`;
+  }
+  if (/on-off-s12-suspendida\.mp4$/i.test(file) || /LUMINARIA SUSPENDIDA ON OFF s12\.mov$/i.test(path)) {
+    return `${file}?v=20261210suspendida`;
+  }
+  if (/dimmer-placements-def\.mp4$/i.test(file) || /Dimmer placements DEF \.mov$/i.test(path)) {
+    return `${file}?v=20261210dimmerPl`;
+  }
+  if (/tunable-white-s-tw18\.mp4$/i.test(file) || /Luminaria tunable white S TW18\.mov$/i.test(path)) {
+    return `${file}?v=20261210tw18`;
+  }
+  if (/tecnico-dynamic-rgb\.mp4$/i.test(file) || /Tecnico Dynamic RGB\.mov$/i.test(path)) {
+    return `${file}?v=20261210rgbTec`;
+  }
+  if (/tech-dynamic-rgb\.mp4$/i.test(file) || /TECH DYNAMIC RGB\.mov$/i.test(path)) {
+    return `${file}?v=20261210techRgb`;
+  }
+  if (/custom-pixel\.mp4$/i.test(file) || /custOM PIXEL \.mov$/i.test(path)) {
+    return `${file}?v=20261210customPx`;
+  }
+  if (/custom-pastilla-grande\.mp4$/i.test(file) || /CUSTOM PASTILLA GRANDE \.mov$/i.test(path)) {
+    return `${file}?v=20261210pastilla`;
+  }
+  if (/indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png)$/i.test(file) || /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png)$/i.test(path)) {
+    return `${file}?v=20261210indiceHQ`;
+  }
+  if (/luminaria-tecnico-tunable-white\.mp4$/i.test(file) || /luminaria Tecnico Tunable white \.mov$/i.test(path)) {
+    return `${file}?v=20261210twTec`;
+  }
+  if (/luminaria-tecnico-on-off-s12\.mp4$/i.test(file) || /Luminaria Tecnico On off- s12 \.mov$/i.test(path)) {
+    return `${file}?v=20261210onoffTec`;
+  }
+  if (/luminaria-placements-dynamic-rgbw\.mp4$/i.test(file) || /Luminaria placements Dynamic RGBW\.mov$/i.test(path)) {
+    return `${file}?v=20261210rgbPl`;
+  }
+  if (/aereo-cubo-tecnico-def\.mp4$/i.test(file) || /AEREO Cubo tecnico def\.mov$/i.test(path)) {
+    return `${file}?v=20261210cuboTec`;
+  }
+  if (/aereo-cubos-placements-def\.mp4$/i.test(file) || /AEREO Cubos placements def\.mov$/i.test(path)) {
+    return `${file}?v=20261210cuboPl`;
+  }
+  if (/welcome-print-it-video\.mp4$/i.test(file) || /WELCOME PRINT IT VIDEO \.mov$/i.test(path)) {
+    return `${file}?v=20261210welcome`;
+  }
+  if (/viste-tu-espacio-2\.0\.mp4$/i.test(file) || /Viste tu espacio 2\.0\.mov$/i.test(path)) {
+    return `${file}?v=20261210viste20`;
+  }
+  if (/welcome-print-it-poster\.webp$/i.test(file) || /\.webp$/i.test(file)) {
+    return `${file}?v=20261210perf`;
   }
   return `${file}?v=${PRINTIT_MEDIA_CACHE}`;
 }
 
 function bustPrintitImgSrc(img) {
   const src = img.getAttribute('src');
-  if (src) img.src = withPrintitMediaCache(src);
+  if (!src) return;
+  const next = withPrintitMediaCache(src);
+  if (src.split('?')[0] === String(next).split('?')[0]) return;
+  img.src = next;
 }
 
 function bustPrintitVideoSrc(video) {
   const poster = video.getAttribute('poster');
-  if (poster) video.setAttribute('poster', withPrintitMediaCache(poster));
+  if (poster) {
+    const nextPoster = withPrintitMediaCache(poster);
+    if (poster.split('?')[0] !== String(nextPoster).split('?')[0]) {
+      video.setAttribute('poster', nextPoster);
+    }
+  }
   const src = video.getAttribute('src');
-  const idle = video.preload === 'none';
+  const idle = video.preload === 'none' || isShowcaseDrivenGalleryVideo(video);
   if (src) {
     const next = withPrintitMediaCache(src);
-    if (idle) video.setAttribute('src', next);
-    else video.src = next;
+    if (src.split('?')[0] !== String(next).split('?')[0]) {
+      if (idle) video.setAttribute('src', next);
+      else video.src = next;
+    }
   }
   video.querySelectorAll('source[src]').forEach((source) => {
     const sourceSrc = source.getAttribute('src');
     if (!sourceSrc) return;
     const next = withPrintitMediaCache(sourceSrc);
+    if (sourceSrc.split('?')[0] === String(next).split('?')[0]) return;
     if (idle) source.setAttribute('src', next);
     else source.src = next;
   });
@@ -136,7 +265,7 @@ function bustPrintitGalleryMediaCache() {
 
   scope
     .querySelectorAll(
-      '.sheet-media-gallery video, .product-embed-section video, .product-extra-footer video, .product-detail-card .product-gallery video, .product-feature-video'
+      '.sheet-media-gallery video, .product-embed-section video, .product-extra-footer video, .product-detail-card .product-gallery video, .product-feature-video, .custom-made-feature-video'
     )
     .forEach(bustPrintitVideoSrc);
 
@@ -162,17 +291,17 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-dali-casambi.html': 'media/aplicaciones/luminarias/dimmer-def-def-def.mp4',
   'product-dynamic-rgbw.html': 'media/aplicaciones/luminarias/ACTION%20DYNAMIC%20RGBW%20.mov',
   'product-custom.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
-  'product-luxpanel.html': 'media/aplicaciones/luminarias/LUXPANEL%20DEF%20PLACEMENTS.mov',
+  'product-luxpanel.html': 'media/web/aplicaciones/luminarias/luxpanel-placements-soft.mp4',
   'product-lightbox-pared.html': 'media/aplicaciones/lightbox/p50-placements-update.mov',
-  'product-lightbox-pared-cortinas-led.html': 'media/aplicaciones/lightbox/p120-lightboxes-def.mp4',
+  'product-lightbox-pared-cortinas-led.html': 'media/aplicaciones/lightbox/p120-lightboxes-soft.mp4',
   'product-pixel-led.html': 'media/aplicaciones/lightbox/PIXEL%20LED%20PLACEMENTS%20DEF.mp4',
   'product-lightbox-doble-cara.html': 'media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov',
   'product-dynamic-white.html': 'media/aplicaciones/lightbox/DYNAIMC%20WHITE%20PLACEMENTS%20PRINT%20IT.mov',
-  'product-sin-luz.html': 'media/aplicaciones/totems/totem-placements.mov',
+  'product-sin-luz.html': 'media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4',
   'product-cubos.html': 'media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov',
   'product-circulares-sin-luz.html': 'media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4',
-  'product-forrado-paredes.html': 'media/aplicaciones/vestimos/viste%20tu%20espacio%20PRINT%20IT.mov',
-  'product-voile.html': 'media/aplicaciones/vestimos/voile-top.mov',
+  'product-forrado-paredes.html': 'media/aplicaciones/vestimos/Viste tu espacio 2.0.mov',
+  'product-voile.html': 'media/web/aplicaciones/vestimos/voile-top-cut.mp4',
   'product-rigidos.html': 'media/aplicaciones/rigidos/Nyala%20rectificado%20presenta.mov'
 };
 
@@ -260,7 +389,8 @@ function updateShowcaseImage(src, label) {
     /PLACEMENT TOTEM SIN LUZ/i.test(cleanSrc) ||
     /luxpanel-placements-new/i.test(cleanSrc) ||
     /luxpanel-def-placements/i.test(cleanSrc) ||
-    /LUXPANEL DEF PLACEMENTS/i.test(cleanSrc);
+    /LUXPANEL DEF PLACEMENTS/i.test(cleanSrc) ||
+    /luxpanel-placements-soft/i.test(cleanSrc);
   const isShowcaseContainFit =
     /dinamico prueba 1\.mov$/i.test(cleanSrc) ||
     /dinamico tecnico completo def \.mov$/i.test(cleanSrc) ||
@@ -295,7 +425,7 @@ function updateShowcaseImage(src, label) {
       im.id = 'showcase-img';
       im.alt = '';
       im.loading = 'eager';
-      im.decoding = 'async';
+      im.decoding = 'sync';
       try {
         im.fetchPriority = 'high';
       } catch (_) {}
@@ -337,7 +467,7 @@ function updateShowcaseImage(src, label) {
     incoming = document.createElement('img');
     incoming.alt = '';
     incoming.loading = 'eager';
-    incoming.decoding = 'async';
+    incoming.decoding = 'sync';
     try { incoming.fetchPriority = 'high'; } catch (_) {}
   }
 
@@ -367,7 +497,8 @@ function updateShowcaseImage(src, label) {
   }
   incoming.classList.toggle('showcase-video--catalogue-cover', catalogueLive && isVideoSrc);
 
-  const fade = `opacity ${SHOWCASE_FADE_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+  const fadeMs = showcaseFadeMs();
+  const fade = fadeMs ? `opacity ${fadeMs}ms cubic-bezier(0.4, 0, 0.2, 1)` : 'none';
   incoming.style.opacity = '0';
   incoming.style.transition = fade;
   incoming.style.zIndex = '2';
@@ -375,9 +506,11 @@ function updateShowcaseImage(src, label) {
   outgoing.style.zIndex = '1';
 
   if (incoming.tagName === 'VIDEO' && isVideoSrc) {
-    const isHomeIntroVideo = /video intro catalogo/i.test(cleanSrc);
-    incoming.poster = (!catalogueLive && isOnOffCorrectedClip) ? withPrintitMediaCache(ONOFF_CORRECTED_MOV_POSTER) : '';
-    incoming.preload = 'auto';
+    const isHomeIntroVideo = /video intro catalogo|WELCOME PRINT IT VIDEO/i.test(cleanSrc);
+    incoming.poster = isHomeIntroVideo
+      ? withPrintitMediaCache(HOME_SHOWCASE_POSTER)
+      : ((!catalogueLive && isOnOffCorrectedClip) ? withPrintitMediaCache(ONOFF_CORRECTED_MOV_POSTER) : '');
+    incoming.preload = 'metadata';
     incoming.playsInline = true;
     incoming.setAttribute('playsinline', '');
     incoming.src = nextSrc;
@@ -432,7 +565,7 @@ function updateShowcaseImage(src, label) {
       const pending = showcaseFadePending;
       showcaseFadePending = null;
       if (pending) updateShowcaseImage(pending.src, pending.label);
-    }, SHOWCASE_FADE_MS);
+    }, fadeMs);
   };
 
   const arm = () => {
@@ -459,7 +592,12 @@ function updateShowcaseImage(src, label) {
 function updateDots() {
   const dots = document.querySelectorAll('.carousel-dot');
   dots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === currentImageIndex);
+    const on = i === currentImageIndex;
+    dot.classList.toggle('active', on);
+    dot.setAttribute('aria-current', on ? 'true' : 'false');
+    if (!dot.getAttribute('aria-label')) {
+      dot.setAttribute('aria-label', `Vista ${i + 1}`);
+    }
   });
 }
 
@@ -552,6 +690,11 @@ function showPage(pageName, event) {
 
   // Show target
   target.classList.add('active');
+  document.documentElement.classList.remove(
+    'printit-boot-product',
+    'printit-boot-catalogue',
+    'printit-boot-contact'
+  );
   document.documentElement.removeAttribute('data-initial-route');
   parkHiddenCatalogueMedia();
 
@@ -560,6 +703,7 @@ function showPage(pageName, event) {
   document.body.classList.toggle('is-contact-page', pageName === 'contact');
   document.body.classList.toggle('is-home-page', pageName === 'home');
   document.body.classList.toggle('is-product-page', pageName === 'product');
+  document.body.classList.toggle('is-catalogue-page', pageName === 'catalogue');
   document.body.classList.toggle(
     'has-catalogue-filter-nav',
     pageName === 'catalogue' || pageName === 'product'
@@ -635,6 +779,7 @@ function showPage(pageName, event) {
   }, 10);
 
   setTimeout(() => printitKickVisibleVideos(), 80);
+  paintVideoOpeningFrames();
 }
 
 function getProductFallbackShowcase() {
@@ -1147,42 +1292,40 @@ function startCatalogueCarouselAutoplay() {
   }, CATALOGUE_CAROUSEL_MS);
 }
 
+const CATALOGUE_INDEX_STILLS = {
+  all: 'media/aplicaciones/indice-aplicaciones.jpg',
+  lluminaries: 'media/aplicaciones/luminarias/indice-stand.png',
+  lightbox: 'media/aplicaciones/lightbox/indice-lightbox.png',
+  totems: 'media/aplicaciones/totems/indice-totems.png',
+  aeris: 'media/aplicaciones/aereos/indice-aereos.png',
+  vesteix: 'media/aplicaciones/vestimos/indice-vesteix.png',
+  rigids: 'media/aplicaciones/rigidos/indice-rigidos.png'
+};
+const CATALOGUE_INDEX_STILL_DEFAULT = CATALOGUE_INDEX_STILLS.all;
+
+function catalogueIndexStillSrc() {
+  const active = document.querySelector('#catalogue-filter-nav .filter-pill.active');
+  const cat = (active && active.dataset.filter) || 'all';
+  return CATALOGUE_INDEX_STILLS[cat] || CATALOGUE_INDEX_STILL_DEFAULT;
+}
+
 function applyCatalogueShowcaseCarousel() {
-  const list = document.getElementById('catalogue-list');
-  if (!list) return;
-  const { sources, hrefs, rows } = collectCatalogueCarouselData();
-  window.PRINTIT_CATALOGUE_CAROUSEL_HREFS = hrefs;
-  if (!sources.length) {
-    stopCatalogueCarouselAutoplay();
-    carouselImages = [];
-    currentImageIndex = 0;
-    clearShowcaseMediaKeepBox();
-    renderCarouselDots(1);
-    updateDots();
-    return;
-  }
-  setCarouselImages(sources, 0);
-  renderCarouselDots(sources.length);
+  stopCatalogueCarouselAutoplay();
+  window.PRINTIT_CATALOGUE_CAROUSEL_HREFS = [];
+  const still = catalogueIndexStillSrc();
+  setCarouselImages([still], 0);
+  renderCarouselDots(1);
   updateDots();
-  if (window.matchMedia('(max-width: 900px)').matches) {
-    stopCatalogueCarouselAutoplay();
-    const showcase = document.getElementById('image-showcase');
-    if (showcase) {
-      showcase.querySelectorAll('video').forEach((video) => {
-        try { video.pause(); } catch (_) {}
-      });
-    }
-    return;
-  }
-  const label0 = (rows[0] && rows[0].dataset && rows[0].dataset.label) || 'Print It';
-  updateShowcaseImage(sources[0], label0);
-  startCatalogueCarouselAutoplay();
+  updateShowcaseImage(still);
 }
 
 // ===== CATALOGUE LIST INTERACTION =====
 function selectCatalogueItem(item) {
   document.querySelectorAll('.catalogue-item').forEach(el => el.classList.remove('active'));
   item.classList.add('active');
+
+  const catalogueStill = document.getElementById('page-catalogue');
+  if (catalogueStill && catalogueStill.classList.contains('active')) return;
 
   const label = item.dataset.label;
   const href = productHrefFromCatalogueRow(item);
@@ -1274,13 +1417,6 @@ function openCatalogueCategory(category, imgSrc, label, event) {
   const pill = document.querySelector(`.filter-pill[data-filter="${category}"]`);
   if (pill) filterCatalogue(category, pill);
   else applyCatalogueShowcaseCarousel();
-  if (imgSrc && carouselImages.length) {
-    let idx = carouselImages.indexOf(imgSrc);
-    if (idx < 0) idx = 0;
-    currentImageIndex = idx;
-    updateShowcaseImage(carouselImages[idx], label);
-    updateDots();
-  }
   const slug = filterCategoryKeyToHashAnchor(category);
   const path = `${window.location.pathname}${window.location.search}`;
   history.replaceState(null, '', `${path}#${slug}`);
@@ -1370,8 +1506,14 @@ function filterCatalogue(category, btn) {
   }
 
   // Update active pill
-  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.filter-pill').forEach(p => {
+    p.classList.remove('active');
+    p.setAttribute('aria-pressed', 'false');
+  });
+  if (btn) {
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+  }
 
   const items = document.querySelectorAll('.catalogue-item, .catalogue-section-header');
   const simpleItems = document.querySelectorAll('.catalogue-item-simple');
@@ -1652,14 +1794,14 @@ function applyTheme(theme) {
   });
 
   document.querySelectorAll('.nav-logo').forEach(img => {
-    img.src = isLight ? NAV_LOGO_LIGHT_MODE_SRC : NAV_LOGO_DARK_MODE_SRC;
+    img.src = withPrintitMediaCache(isLight ? NAV_LOGO_LIGHT_MODE_SRC : NAV_LOGO_DARK_MODE_SRC);
   });
 
   document.querySelectorAll('img[data-logo-light][data-logo-dark]').forEach(img => {
     const lightSrc = (img.getAttribute('data-logo-light') || '').trim();
     const darkSrc = (img.getAttribute('data-logo-dark') || '').trim();
     if (!lightSrc || !darkSrc) return;
-    img.src = isLight ? lightSrc : darkSrc;
+    img.src = withPrintitMediaCache(isLight ? lightSrc : darkSrc);
   });
 }
 
@@ -1813,82 +1955,11 @@ function initLayerStairs() {
   });
 }
 
-/** El bucle no corta: el final se disuelve sobre el principio del mismo clip. */
+/** Native loop only — a twin <video> doubled decode and network. */
 function bindOrganicVideoLoop(video) {
   if (!video || video.tagName !== 'VIDEO') return;
-  const showcaseClip = !!(video.closest && video.closest('#image-showcase'));
-  /* El escaparate repite con el bucle nativo. El vídeo gemelo duplicaba la descarga y a veces se quedaba parado al final. */
-  if (showcaseClip) {
-    video.loop = true;
-    video.setAttribute('loop', '');
-    return;
-  }
-  if (video.dataset.printitOrganic === '1') return;
-  video.dataset.printitOrganic = '1';
-  video.loop = false;
-  video.removeAttribute('loop');
-  const edge = 1.5;
-  video.addEventListener('timeupdate', () => {
-    if (video.dataset.printitDissolving === '1' || video.dataset.printitGalleryHold === '1') return;
-    if (video.paused || !isFinite(video.duration) || video.duration < 2.4) return;
-    if (parseFloat(video.style.opacity || '1') < 0.92) return;
-    const catalogueOn = !!(
-      document.getElementById('page-catalogue') &&
-      document.getElementById('page-catalogue').classList.contains('active')
-    );
-    if (catalogueOn && video.closest('#image-showcase')) return;
-    if (video.id === 'showcase-img' && showcaseFadeBusy) return;
-    if (video.duration - video.currentTime > edge) return;
-    video.dataset.printitDissolving = '1';
-    const parent = video.parentElement;
-    if (!parent) {
-      video.dataset.printitDissolving = '0';
-      return;
-    }
-    const twin = document.createElement('video');
-    twin.className = video.className;
-    twin.muted = true;
-    twin.defaultMuted = true;
-    twin.playsInline = true;
-    twin.setAttribute('playsinline', '');
-    twin.preload = 'auto';
-    twin.dataset.printitOrganic = '1';
-    twin.dataset.printitDissolveTwin = '1';
-    twin.style.opacity = '0';
-    twin.style.zIndex = '4';
-    twin.style.transition = 'opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1)';
-    twin.src = video.currentSrc || video.src;
-    parent.appendChild(twin);
-    const dissolveMs = 1600;
-    const go = () => {
-      try { twin.currentTime = 0; } catch (_) {}
-      twin.play().catch(() => {});
-      requestAnimationFrame(() => {
-        twin.style.opacity = '1';
-        video.style.transition = `opacity ${dissolveMs}ms cubic-bezier(0.4, 0, 0.2, 1)`;
-        video.style.opacity = '0';
-      });
-      window.setTimeout(() => {
-        try { video.currentTime = 0; } catch (_) {}
-        video.style.transition = '';
-        video.style.opacity = '1';
-        try { twin.pause(); } catch (_) {}
-        twin.removeAttribute('src');
-        try { twin.load(); } catch (_) {}
-        twin.remove();
-        video.play().catch(() => {});
-        window.setTimeout(() => { video.dataset.printitDissolving = '0'; }, 400);
-      }, dissolveMs + 40);
-    };
-    if (twin.readyState >= 2) go();
-    else twin.addEventListener('loadeddata', go, { once: true });
-    window.setTimeout(go, 2500);
-  });
-  video.addEventListener('ended', () => {
-    if (video.dataset.printitDissolving === '1') return;
-    try { video.currentTime = 0; } catch (_) {}
-    video.play().catch(() => {});
-  });
+  video.loop = true;
+  video.setAttribute('loop', '');
 }
 
 function bindOrganicVideoLoops(scope) {
@@ -2024,6 +2095,7 @@ function holdProductGalleryVideo(video) {
   setTimeout(() => { armRedirect = true; }, 700);
 
   video.addEventListener('play', () => {
+    if (video.dataset.printitPosterBusy === '1') return;
     const src = String(video.currentSrc || video.getAttribute('src') || '').split('?')[0];
     try { video.pause(); } catch (_) {}
     if (!armRedirect || !src) return;
@@ -2086,43 +2158,214 @@ function observePrintitVideoAutoplayWhenVisible(video) {
           }
         });
       },
-      { threshold: [0, 0.05, 0.12, 0.25] }
+          { threshold: [0, 0.05, 0.12, 0.25], rootMargin: '80px 0px 80px 0px' }
     );
   }
   printitVideoIo.observe(video);
 }
 
 /**
- * Galería de ficha: las miniaturas no se reproducen solas.
- * El clip elegido se ve en el escaparate izquierdo.
+ * One decoder for playback. Hidden pages stay parked.
+ * Visible clips use metadata so the first frame can paint (no black boxes).
  */
-/** En el móvil cada caja enseña el primer fotograma, sin quedarse en negro. */
-function paintMobileGalleryOpeningFrames() {
-  if (!window.matchMedia('(max-width: 767px)').matches) return;
-  document.querySelectorAll('#page-product .product-gallery video').forEach((video) => {
-    if (video.dataset.printitOpeningPaint === '1') return;
-    video.dataset.printitOpeningPaint = '1';
-    video.preload = 'auto';
+function applyFastVideoPolicy() {
+  document.querySelectorAll('video').forEach((video) => {
     video.muted = true;
-    const reveal = () => {
-      let steps = 0;
-      const paint = () => {
-        const bright = typeof videoFrameLuma === 'function' ? videoFrameLuma(video) : 20;
-        if (bright >= 12 || video.currentTime >= 1.2 || steps >= 4) {
-          video.dataset.printitFrameShown = '1';
-          return;
-        }
-        steps += 1;
-        try { video.currentTime = Math.min((video.currentTime || 0) + 0.35, 1.2); } catch (_) { return; }
-        video.addEventListener('seeked', paint, { once: true });
-      };
-      try { video.currentTime = 0.05; } catch (_) {}
-      video.addEventListener('seeked', paint, { once: true });
-    };
-    if (video.readyState >= 2) reveal();
-    else video.addEventListener('loadeddata', reveal, { once: true });
-    try { video.load(); } catch (_) {}
+    video.defaultMuted = true;
+    const page = video.closest('.page');
+    const hidden = !!(page && !page.classList.contains('active'));
+    const gallery = isShowcaseDrivenGalleryVideo(video);
+    const exclusiveOff = video.dataset.printitExclusiveOff === '1';
+    const showcase = video.id === 'showcase-img' || !!(video.closest && video.closest('#image-showcase'));
+    if (hidden) {
+      video.preload = 'none';
+      video.autoplay = false;
+      video.removeAttribute('autoplay');
+      try { video.pause(); } catch (_) {}
+      return;
+    }
+    if (gallery || exclusiveOff) {
+      video.autoplay = false;
+      video.removeAttribute('autoplay');
+      try { if (video.dataset.printitPosterBusy !== '1') video.pause(); } catch (_) {}
+      if (video.preload === 'none' || video.preload === 'auto') video.preload = 'metadata';
+      return;
+    }
+    if (showcase) {
+      if (video.preload === 'none') video.preload = 'metadata';
+      return;
+    }
+    if (video.preload === 'none' || video.preload === 'auto') video.preload = 'metadata';
   });
+}
+
+let printitPosterQueue = [];
+let printitPosterActive = 0;
+const PRINTIT_POSTER_MAX = 1;
+
+function videoShouldStayPausedAfterPoster(video) {
+  if (!video) return false;
+  if (video.dataset.printitExclusiveOff === '1') return true;
+  if (video.dataset.printitGalleryHold === '1') return true;
+  return isShowcaseDrivenGalleryVideo(video);
+}
+
+function videoHasPaintedFrame(video) {
+  return !!(video && video.readyState >= 2 && video.videoWidth > 0);
+}
+
+function revealVideoPosterFrame(video) {
+  return new Promise((resolve) => {
+    if (!video || video.tagName !== 'VIDEO') {
+      resolve();
+      return;
+    }
+    if (video.dataset.printitPosterFrame === '1') {
+      resolve();
+      return;
+    }
+    if (!videoPageIsShowable(video)) {
+      resolve();
+      return;
+    }
+    if (!video.getAttribute('src') && !video.querySelector('source[src]')) {
+      resolve();
+      return;
+    }
+    if (!video.paused && video.currentTime > 0.04 && videoHasPaintedFrame(video)) {
+      video.dataset.printitPosterFrame = '1';
+      resolve();
+      return;
+    }
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      delete video.dataset.printitPosterBusy;
+      const painted = videoHasPaintedFrame(video);
+      const tries = Number(video.dataset.printitPosterTries || 0) + 1;
+      video.dataset.printitPosterTries = String(tries);
+      if (painted || tries >= 4) video.dataset.printitPosterFrame = '1';
+      if (videoShouldStayPausedAfterPoster(video)) {
+        try { video.pause(); } catch (_) {}
+      }
+      if (!painted && tries < 4) {
+        window.setTimeout(() => enqueueVideoPosterFrame(video), 400);
+      }
+      resolve();
+    };
+
+    video.dataset.printitPosterBusy = '1';
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.preload = 'metadata';
+
+    const pickTime = () => {
+      const dur = Number(video.duration);
+      if (Number.isFinite(dur) && dur > 0) return Math.min(0.2, Math.max(0.05, dur * 0.015));
+      return 0.1;
+    };
+
+    const freezeOpeningFrame = () => {
+      if (videoShouldStayPausedAfterPoster(video)) {
+        try { video.pause(); } catch (_) {}
+        try { video.currentTime = pickTime(); } catch (_) {}
+        window.setTimeout(finish, 90);
+        return;
+      }
+      finish();
+    };
+
+    const tryPlayPause = () => {
+      const play = video.play();
+      if (!play || typeof play.then !== 'function') {
+        finish();
+        return;
+      }
+      play.then(freezeOpeningFrame).catch(() => finish());
+    };
+
+    const onSeeked = () => {
+      if (videoFrameLuma(video) >= 6) {
+        finish();
+        return;
+      }
+      tryPlayPause();
+    };
+
+    const seek = () => {
+      try {
+        video.currentTime = pickTime();
+      } catch (_) {
+        tryPlayPause();
+        return;
+      }
+    };
+
+    video.addEventListener('seeked', onSeeked, { once: true });
+
+    const start = () => {
+      if (video.readyState >= 2) seek();
+      else video.addEventListener('loadeddata', seek, { once: true });
+    };
+
+    if (video.readyState >= 1) start();
+    else {
+      video.addEventListener('loadedmetadata', start, { once: true });
+      try { video.load(); } catch (_) {}
+    }
+
+    window.setTimeout(() => { if (!done) tryPlayPause(); }, 2200);
+    window.setTimeout(finish, 7000);
+  });
+}
+
+function pumpVideoPosterQueue() {
+  while (printitPosterActive < PRINTIT_POSTER_MAX && printitPosterQueue.length) {
+    const video = printitPosterQueue.shift();
+    printitPosterActive += 1;
+    revealVideoPosterFrame(video).then(() => {
+      printitPosterActive -= 1;
+      pumpVideoPosterQueue();
+    });
+  }
+}
+
+function videoPageIsShowable(video) {
+  const page = video.closest('.page');
+  if (!page) return true;
+  return page.classList.contains('active');
+}
+
+function enqueueVideoPosterFrame(video) {
+  if (!video || video.tagName !== 'VIDEO') return;
+  if (video.dataset.printitPosterFrame === '1' || video.dataset.printitPosterBusy === '1') return;
+  if (!videoPageIsShowable(video)) return;
+  if (printitPosterQueue.indexOf(video) !== -1) return;
+  printitPosterQueue.push(video);
+  pumpVideoPosterQueue();
+}
+
+function paintVideoOpeningFrames() {
+  applyFastVideoPolicy();
+  const vh = window.innerHeight || 800;
+  const videos = Array.prototype.slice.call(document.querySelectorAll('video')).filter((video) => {
+    if (!videoPageIsShowable(video)) return false;
+    if (video.id === 'showcase-img') return true;
+    const box = video.getBoundingClientRect();
+    return box.bottom > -40 && box.top < vh + 120;
+  });
+  videos.sort((a, b) => {
+    const ar = a.getBoundingClientRect();
+    const br = b.getBoundingClientRect();
+    const av = a.id === 'showcase-img' ? 2 : (ar.bottom > 8 && ar.top < vh ? 1 : 0);
+    const bv = b.id === 'showcase-img' ? 2 : (br.bottom > 8 && br.top < vh ? 1 : 0);
+    return bv - av;
+  });
+  videos.forEach(enqueueVideoPosterFrame);
 }
 
 function initPrintitGalleryVideoSequences(scope = document) {
@@ -2422,9 +2665,11 @@ function placeOfficeBannerBelowTeam(contactPage) {
   const grid = contactPage.querySelector('.contact-team-grid');
   const banner = document.querySelector('.app-office-contact-banner');
   if (!grid || !banner) return;
-  if (banner.parentElement !== contactPage) {
-    grid.insertAdjacentElement('afterend', banner);
-  }
+
+  const webBar = contactPage.querySelector('.contact-web-bar');
+  if (webBar) webBar.insertAdjacentElement('beforebegin', banner);
+  else grid.insertAdjacentElement('afterend', banner);
+
   if (banner.querySelector('.office-map-link')) return;
   const links = banner.querySelector('.social-links');
   if (!links) return;
@@ -2438,7 +2683,9 @@ function placeOfficeBannerBelowTeam(contactPage) {
   mapLink.setAttribute('aria-label', "Abrir la oficina de Print It en Google Maps");
   mapLink.innerHTML =
     "<span>Google Maps: Passatge dels Amics d'Argentona 16, 08310 Argentona</span>";
-  links.appendChild(mapLink);
+  const webLink = links.querySelector('a.social-link[href*="printitbcn.com"]:not([href^="mailto"])');
+  if (webLink) links.insertBefore(mapLink, webLink);
+  else links.appendChild(mapLink);
 }
 
 function splitContactSocialLinkLabels(scope = document) {
@@ -2529,6 +2776,17 @@ function initContactPageLayout() {
   splitContactSocialLinkLabels(contactPage);
 }
 
+function formatPrintItPhoneDisplay(phone) {
+  const digits = String(phone || '').replace(/[^\d]/g, '');
+  if (digits.length === 11 && digits.startsWith('34')) {
+    return `+34 ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 11)}`;
+  }
+  if (digits.length === 9) {
+    return `+34 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)}`;
+  }
+  return String(phone || '').trim();
+}
+
 function initWhatsAppLinks(scope = document) {
   const mobileLinks = scope.querySelectorAll('.social-link[href^="tel:"]');
   mobileLinks.forEach((link) => {
@@ -2540,15 +2798,18 @@ function initWhatsAppLinks(scope = document) {
     const phone = rawTel.replace('tel:', '').replace(/[^\d+]/g, '');
     if (!phone) return;
 
+    const mobileDisplay = (link.querySelector('.contact-link-value')?.textContent || '').trim()
+      || formatPrintItPhoneDisplay(phone);
+
     const wa = document.createElement('a');
     wa.className = 'social-link social-link-whatsapp';
     // Official WhatsApp deep-link with broad desktop/mobile support.
     wa.href = `https://api.whatsapp.com/send?phone=${phone.replace('+', '')}`;
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
-    wa.setAttribute('aria-label', `Abrir chat de WhatsApp con ${phone}`);
+    wa.setAttribute('aria-label', `Abrir chat de WhatsApp con ${mobileDisplay}`);
     wa.innerHTML = `
-      <span>WhatsApp: ${phone}</span>
+      <span>WhatsApp: ${mobileDisplay}</span>
       <span class="link-icon" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
           <path d="M19.11 17.21c-.28-.14-1.67-.82-1.93-.91-.26-.1-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.26-1.42-.84-.75-1.4-1.67-1.57-1.95-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.98.95-.98 2.31s1 2.67 1.14 2.86c.14.19 1.95 2.98 4.72 4.18.66.28 1.17.45 1.57.57.66.21 1.26.18 1.73.11.53-.08 1.67-.68 1.9-1.33.23-.66.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33z"></path>
@@ -2846,15 +3107,115 @@ function initProductPageLinkNavigation() {
   }
 }
 
+function initPrintitIdlePrefetch() {
+  if (initPrintitIdlePrefetch.bound) return;
+  initPrintitIdlePrefetch.bound = true;
+  const seen = new Set();
+  const prefetch = (href) => {
+    const url = String(href || '').split('#')[0].trim();
+    if (!url || seen.has(url) || seen.size >= 8) return;
+    const leaf = (url.split('?')[0].split('/').pop() || '');
+    if (!/^product-[^/]+\.html$/i.test(leaf)) return;
+    seen.add(url);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = url;
+    document.head.appendChild(link);
+  };
+  document.addEventListener('pointerover', (ev) => {
+    const a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+    if (a) prefetch(a.getAttribute('href'));
+  }, true);
+  const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 1400));
+  idle(() => {
+    document.querySelectorAll('#page-home a[href*="product-"], #page-catalogue a[href*="product-"]').forEach((a, i) => {
+      if (i < 4) prefetch(a.getAttribute('href'));
+    });
+  });
+}
+
+function initPrintitA11y() {
+  if (!document.querySelector('.skip-link')) {
+    const skip = document.createElement('a');
+    skip.className = 'skip-link';
+    skip.href = '#panel-right';
+    skip.textContent = 'Saltar al contenido';
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+
+  const panel = document.querySelector('.panel-right') || document.querySelector('.projects-hub') || document.querySelector('.app');
+  if (panel) {
+    if (!panel.id) panel.id = 'panel-right';
+    if (!document.querySelector('main, [role="main"]')) {
+      panel.setAttribute('role', 'main');
+    }
+    const skipEl = document.querySelector('.skip-link');
+    if (skipEl) skipEl.setAttribute('href', '#' + panel.id);
+  }
+
+  const prev = document.getElementById('prev-btn');
+  const next = document.getElementById('next-btn');
+  if (prev && !prev.getAttribute('aria-label')) prev.setAttribute('aria-label', 'Vista anterior');
+  if (next && !next.getAttribute('aria-label')) next.setAttribute('aria-label', 'Vista siguiente');
+
+  document.querySelectorAll('.filter-pill').forEach((pill) => {
+    if (!pill.hasAttribute('aria-pressed')) {
+      pill.setAttribute('aria-pressed', pill.classList.contains('active') ? 'true' : 'false');
+    }
+  });
+
+  if (!document.querySelector('h1')) {
+    const h = document.createElement('h1');
+    h.className = 'visually-hidden';
+    const ctx = window.PRINTIT_PRODUCT_CONTEXT;
+    const fromCtx = ctx && [ctx.subcategory, ctx.category].filter(Boolean).join(' — ');
+    const fromTitle = (document.title || '').replace(/\s*\|\s*Print It\s*$/i, '').trim();
+    h.textContent = fromCtx || fromTitle || 'Print It';
+    const main = document.getElementById('panel-right') || document.querySelector('[role="main"]') || document.body;
+    main.insertBefore(h, main.firstChild);
+  }
+
+  document.querySelectorAll('.mini-card.home-pantone').forEach((card) => {
+    const label = (card.querySelector('.mini-card-label') || {}).textContent || '';
+    const clean = label.replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    card.querySelectorAll('img[alt=""]').forEach((img) => {
+      img.setAttribute('alt', clean);
+    });
+  });
+
+  document.querySelectorAll('img:not([loading])').forEach((img) => {
+    if (img.classList.contains('nav-logo') || img.classList.contains('home-cover-logo')) return;
+    if (img.closest('#image-showcase')) return;
+    if (img.classList.contains('profile-avatar')) return;
+    if (img.getAttribute('fetchpriority') === 'high') return;
+    img.setAttribute('loading', 'lazy');
+    if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+  });
+
+  const logTitle = document.querySelector('#printit-log-dock .printit-log-title');
+  if (logTitle && logTitle.tagName === 'H3') {
+    const p = document.createElement('p');
+    p.className = logTitle.className;
+    p.id = logTitle.id;
+    p.textContent = logTitle.textContent;
+    logTitle.replaceWith(p);
+  }
+  const dock = document.getElementById('printit-log-dock');
+  const drawer = document.getElementById('printit-log-drawer');
+  if (dock && drawer && drawer.hasAttribute('hidden')) {
+    dock.setAttribute('aria-hidden', 'false');
+  }
+}
+
 function parkHiddenCatalogueMedia() {
-  const solo = document.body.classList.contains('page-layout-custom-solo');
   document.querySelectorAll('video').forEach((video) => {
     if (video.id === 'showcase-img' || video.closest('#image-showcase')) return;
-    if (video.hasAttribute('data-dual-clip')) return;
+    if (video.hasAttribute('data-dual-clip') && video.dataset.printitExclusiveOff !== '1') return;
     const page = video.closest('.page');
     const pageHidden = page && !page.classList.contains('active');
-    const galleryIdle = !solo && !!video.closest('#page-product .product-gallery');
-    if (!pageHidden && !galleryIdle) return;
+    if (!pageHidden) return;
     video.preload = 'none';
     video.autoplay = false;
     video.removeAttribute('autoplay');
@@ -2863,7 +3224,11 @@ function parkHiddenCatalogueMedia() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initPrintitA11y();
+  initPrintitIdlePrefetch();
+  document.querySelectorAll('img[src]').forEach(bustPrintitImgSrc);
   parkHiddenCatalogueMedia();
+  applyFastVideoPolicy();
   /* Load brand font without blocking styles.css parse. */
   try {
     if (!document.querySelector('link[data-printit-font]')) {
@@ -2926,10 +3291,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTripleBeforeAfterComparators();
   initLayerStairs();
   syncProductGalleryToShowcase();
-  paintMobileGalleryOpeningFrames();
-  try {
-    window.matchMedia('(max-width: 767px)').addEventListener('change', paintMobileGalleryOpeningFrames);
-  } catch (_) {}
+  paintVideoOpeningFrames();
   document.querySelectorAll('.nav-theme-toggle').forEach(btn => {
     btn.type = 'button';
     if (btn.dataset.themeBound === '1') return;

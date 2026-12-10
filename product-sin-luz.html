@@ -4,20 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
     <title>a 1 o 2 caras | Print It</title>
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
-    <link rel="stylesheet" href="styles.css?v=20261205contact">
+    <link rel="stylesheet" href="styles.css?v=20261210perf">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <style>
@@ -164,6 +170,9 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
+    <h1 class="visually-hidden">a 1 o 2 caras</h1>
+
 
     <div class="app">
 
@@ -173,13 +182,13 @@
 
                 <!-- Carousel Controls -->
                 <div class="carousel-controls">
-                    <button class="carousel-btn" id="prev-btn" onclick="prevImage()">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
-                    <button class="carousel-btn" id="next-btn" onclick="nextImage()">
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
@@ -197,7 +206,7 @@
         </div>
 
         <!-- ===== RIGHT PANEL — Content ===== -->
-        <div class="panel-right" id="panel-right">
+        <div class="panel-right" id="panel-right" role="main">
 
             <!-- PAGE: HOME -->
             <div class="page active" id="page-home">
@@ -220,10 +229,10 @@
                 <!-- Profile Card -->
                 <div class="profile-card profile-card--home animate-in">
                     <div class="home-brand-hero">
-                        <img src="media/brand/logo-oficial.png?v=20261021rest" alt="Print It"
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It"
                             class="home-brand-logo"
-                            data-logo-light="media/brand/full-logo-black.png"
-                            data-logo-dark="media/brand/logo-oficial.png">
+                            data-logo-light="media/brand/full-logo-black.webp"
+                            data-logo-dark="media/brand/logo-oficial.webp" decoding="async" loading="lazy">
                         <p class="home-brand-tagline">MAKE AN IMPRESSION</p>
                     </div>
                     <p class="profile-description home-brand-description">Soluciones de impresión visual premium para ferias, retail, interiorismo y eventos. Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto.</p>
@@ -257,33 +266,33 @@
                     </div>
                     <div class="mini-cards">
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.png', 'Luminarias', event)">
-                            <img src="media/aplicaciones/luminarias/luminaria-indice.png?v=20261021rest" alt="Luminarias">
+                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.webp', 'Luminarias', event)">
+                            <img src="media/aplicaciones/luminarias/luminaria-indice.webp?v=20261021rest" alt="Luminarias" decoding="async" loading="lazy">
                             <span class="mini-card-label">Luminarias</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.png', 'Lightbox', event)">
-                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.png" alt="Lightbox">
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
                             <span class="mini-card-label">Lightbox</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.jpg', 'Tótems / Muros / Photocalls', event)">
-                            <img src="media/aplicaciones/totems/2.jpg" alt="Tótems / Backdrops / Photocalls">
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Muros / Photocalls', event)">
+                            <img src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             <span class="mini-card-label">Tótems / Muros / Photocalls</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('aeris', 'media/brand/categories/aeris.png', 'Aeris', event)">
-                            <img src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="Aeris">
+                            <img src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aeris" decoding="async" loading="lazy">
                             <span class="mini-card-label">Aeris</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
-                            <img src="media/aplicaciones/vestimos/voile-miniatura.png" alt="Viste tu espacio">
+                            <img src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             <span class="mini-card-label">Viste tu espacio</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.jpg', 'Rígidos', event)">
-                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.jpg" alt="Rígidos">
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
                             <span class="mini-card-label">Rígidos</span>
                         </div>
                     </div>
@@ -298,7 +307,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png?v=20261021rest" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -331,7 +340,7 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
@@ -681,7 +690,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png?v=20261021rest" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -729,18 +738,18 @@
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video gallery-video--contain-center"
                                 muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/totems/totem%20sin%20lux%20TECNICO%20.mov"
+                                src="media/web/aplicaciones/totems/totem sin lux TECNICO .mp4"
                                 aria-label="Tótems / Backdrops / Photocalls — técnico sin luz">
-                                <source src="media/aplicaciones/totems/totem%20sin%20lux%20TECNICO%20.mov" type="video/quicktime">
+                                <source src="media/web/aplicaciones/totems/totem sin lux TECNICO .mp4" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video gallery-video--contain-center gallery-video--totem-placements"
                                 muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/totems/totem-placements.mov?v=20261110pl"
+                                src="media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4"
                                 aria-label="Tótem sin luz — placements">
-                                <source src="media/aplicaciones/totems/totem-placements.mov?v=20261110pl" type="video/quicktime">
+                                <source src="media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -815,7 +824,7 @@
                                         onclick="selectVariant('P35', this)">
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
-                                                <img src="media/perfiles/p35.png?v=20261021rest" alt="Vista técnica sección P35">
+                                                <img src="media/perfiles/p35.png?v=20261021rest" alt="Vista técnica sección P35" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -828,7 +837,7 @@
                                         onclick="selectVariant('P36', this)">
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
-                                                <img class="profile-lineart--on-black" src="media/perfiles/p36.png?v=20261117black" alt="Vista técnica sección P36">
+                                                <img class="profile-lineart--on-black" src="media/perfiles/p36.png?v=20261117black" alt="Vista técnica sección P36" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -841,7 +850,7 @@
                                         onclick="selectVariant('P120', this)">
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
-                                                <img src="media/perfiles/p120.png?v=20261021rest" alt="Vista técnica sección P120">
+                                                <img src="media/perfiles/p120.png?v=20261021rest" alt="Vista técnica sección P120" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -885,9 +894,9 @@
                     <h4 class="product-doc-h2">TOTEMS, BACKDROPS Y PHOTOCALLS</h4>
                     <div class="product-video-wrap">
                         <div class="product-video-aspect">
-                            <video class="product-feature-video" autoplay loop muted playsinline controls
+                            <video class="product-feature-video" loop muted playsinline controls
                                 src="media/aplicaciones/totems/mock-up-backdrops-backdrops-con-luz.mp4?v=20261021rest"
-                                preload="auto" poster="media/brand/categories/totems.png"
+                                preload="none" poster="media/brand/categories/totems.png"
                                 aria-label="Tótems, backdrops y photocalls — proyectos">
                                 <source src="media/aplicaciones/totems/mock-up-backdrops-backdrops-con-luz.mp4?v=20261021rest" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
@@ -906,9 +915,9 @@
                     <div class="ba-compare ba-compare--portrait" role="group" aria-label="Comparador de vistas exterior e interior"
                         data-ba-initial="50">
                         <img class="ba-layer ba-after" src="media/aplicaciones/totems/interior-totem-in-luz.png?v=20261021rest"
-                            alt="Vista interior — estructura tótem sin luz" decoding="async">
-                        <img class="ba-layer ba-before" src="media/aplicaciones/totems/2.jpg?v=20261021rest"
-                            alt="Vista exterior — tótem sin luz" decoding="async">
+                            alt="Vista interior — estructura tótem sin luz" decoding="async" loading="lazy">
+                        <img class="ba-layer ba-before" src="media/aplicaciones/totems/2.webp?v=20261021rest"
+                            alt="Vista exterior — tótem sin luz" decoding="async" loading="lazy">
                         <div class="ba-divider" aria-hidden="true">
                             <span class="ba-knob">
                                 <svg class="ba-knob-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -933,7 +942,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png?v=20261021rest" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>@2026 Print it - MAKE AN IMPRESSION</span>
                     </div>
                     <a href="index.html#catalogue">VOLVER A TODOS LOS PRODUCTOS</a>
@@ -948,7 +957,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png?v=20261021rest" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -961,7 +970,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png?v=20261021rest" alt="Print It — Roberto Ferrero"
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It — Roberto Ferrero"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Roberto Ferrero</div>
@@ -1016,7 +1025,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png?v=20261021rest" alt="Print It — Núria Reche"
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It — Núria Reche"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Núria Reche</div>
@@ -1051,7 +1060,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png?v=20261021rest" alt="Print It — Miquel Ferrer"
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It — Miquel Ferrer"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Miquel Ferrer</div>
@@ -1084,7 +1093,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png?v=20261021rest" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>&copy; 2026 Print It. Todos los derechos reservados.</span>
                     </div>
                     <a href="#">MAKE AN IMPRESSION</a>
@@ -1101,7 +1110,7 @@
             aria-controls="printit-log-drawer">Diagnóstico</button>
         <div id="printit-log-drawer" class="printit-log-drawer" hidden>
             <div class="printit-log-head">
-                <h3 class="printit-log-title">Registro de conexión y errores</h3>
+                <p class="printit-log-title">Registro de conexión y errores</p>
                 <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>.</p>
             </div>
             <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
@@ -1112,7 +1121,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261205framec"></script>
+    <script src="app.js?v=20261210perf" defer></script>
 </body>
 
 </html>

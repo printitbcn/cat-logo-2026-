@@ -4,20 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
     <title>Aéreos circulares CON LUZ | Print It</title>
     <meta name="description"
         content="Banners y piezas circulares aéreas Print It: gran formato suspendido y envolventes para ferias, retail y eventos. Aéreos · Aeris.">
-    <link rel="stylesheet" href="styles.css?v=20261205contact">
+    <link rel="stylesheet" href="styles.css?v=20261210perf">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <style>
@@ -166,14 +172,10 @@
             }
         }
 
-        /* P36 / M1614: mismas cajas, tamaño contenido, línea blanca sobre negro */
-        #page-product .product-profile-finish-col--profile .sheet-profile-cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
+        /* P36 / M1614: misma caja cuadrada que el resto de perfiles, línea blanca sobre negro */
         #page-product .product-profile-finish-col--profile .sheet-profile-thumb--peek {
             aspect-ratio: 1 / 1 !important;
+            width: 100%;
             height: auto !important;
             min-height: 0;
             display: flex;
@@ -242,6 +244,9 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
+    <h1 class="visually-hidden">Aéreos circulares CON LUZ</h1>
+
 
     <div class="app">
 
@@ -251,13 +256,13 @@
 
                 <!-- Carousel Controls -->
                 <div class="carousel-controls">
-                    <button class="carousel-btn" id="prev-btn" onclick="prevImage()">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
-                    <button class="carousel-btn" id="next-btn" onclick="nextImage()">
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
@@ -274,7 +279,7 @@
         </div>
 
         <!-- ===== RIGHT PANEL — Content ===== -->
-        <div class="panel-right" id="panel-right">
+        <div class="panel-right" id="panel-right" role="main">
 
             <!-- PAGE: HOME -->
             <div class="page active" id="page-home">
@@ -297,10 +302,10 @@
                 <!-- Profile Card -->
                 <div class="profile-card profile-card--home animate-in">
                     <div class="home-brand-hero">
-                        <img src="media/brand/logo-oficial.png" alt="Print It"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It"
                             class="home-brand-logo"
-                            data-logo-light="media/brand/full-logo-black.png"
-                            data-logo-dark="media/brand/logo-oficial.png">
+                            data-logo-light="media/brand/full-logo-black.webp"
+                            data-logo-dark="media/brand/logo-oficial.webp" decoding="async" loading="lazy">
                         <p class="home-brand-tagline">MAKE AN IMPRESSION</p>
                     </div>
                     <p class="profile-description home-brand-description">Soluciones de impresión visual premium para ferias, retail, interiorismo y eventos. Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto.</p>
@@ -334,33 +339,33 @@
                     </div>
                     <div class="mini-cards">
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.png', 'Luminarias', event)">
-                            <img src="media/aplicaciones/luminarias/luminaria-indice.png" alt="Luminarias">
+                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.webp', 'Luminarias', event)">
+                            <img src="media/aplicaciones/luminarias/luminaria-indice.webp" alt="Luminarias" decoding="async" loading="lazy">
                             <span class="mini-card-label">Luminarias</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.png', 'Lightbox', event)">
-                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.png" alt="Lightbox">
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
                             <span class="mini-card-label">Lightbox</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.jpg', 'Tótems / Muros / Photocalls', event)">
-                            <img src="media/aplicaciones/totems/2.jpg" alt="Tótems / Backdrops / Photocalls">
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Muros / Photocalls', event)">
+                            <img src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             <span class="mini-card-label">Tótems / Muros / Photocalls</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('aeris', 'media/brand/categories/aeris.png', 'Aeris', event)">
-                            <img src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="Aeris">
+                            <img src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aeris" decoding="async" loading="lazy">
                             <span class="mini-card-label">Aeris</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
-                            <img src="media/aplicaciones/vestimos/voile-miniatura.png" alt="Viste tu espacio">
+                            <img src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             <span class="mini-card-label">Viste tu espacio</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.jpg', 'Rígidos', event)">
-                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.jpg" alt="Rígidos">
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
                             <span class="mini-card-label">Rígidos</span>
                         </div>
                     </div>
@@ -375,7 +380,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -408,7 +413,7 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
@@ -756,7 +761,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -783,7 +788,7 @@
                             </li>
                         </ol>
                     </nav>
-                    <p class="product-gallery-tagline product-gallery-tagline--above-gallery animate-in" style="max-width:100%">Un anillo luminoso que corona la sala y concentra todas las miradas en el centro, haciendo del techo el punto donde la marca se impone.</p>
+                    <p class="product-gallery-tagline product-gallery-tagline--above-gallery animate-in" style="max-width:100%">Un anillo que corona la sala: iluminación solo en la base, laterales opacos, y todas las miradas en el centro donde la marca se impone.</p>
                 </div>
 
                 <div class="sheet-media-gallery sheet-media-gallery--two-equal animate-in" aria-label="Galería de producto">
@@ -802,17 +807,17 @@
                     <div class="product-gallery">
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/aereos/TECNICO%20AEREO%20P36%20M1614.mov"
+                                src="media/web/aplicaciones/aereos/aereo-p36-red.mp4"
                                 aria-label="Aéreos — circular técnico P36">
-                                <source src="media/aplicaciones/aereos/TECNICO%20AEREO%20P36%20M1614.mov" type="video/quicktime">
+                                <source src="media/web/aplicaciones/aereos/aereo-p36-red.mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/aereos/CIRCULARES%20CON%20LUZ%20print%20it%20.mov"
+                                src="media/web/aplicaciones/aereos/CIRCULARES CON LUZ print it .mp4"
                                 aria-label="Aéreos circulares CON LUZ — placements">
-                                <source src="media/aplicaciones/aereos/CIRCULARES%20CON%20LUZ%20print%20it%20.mov" type="video/quicktime">
+                                <source src="media/web/aplicaciones/aereos/CIRCULARES CON LUZ print it .mp4" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -833,7 +838,7 @@
                             <div class="sheet-value">Barras de contención de sección 40×20&nbsp;mm para rigidez del conjunto.</div>
                         </div>
                         <div class="sheet-row">
-                            <div class="sheet-label">Emparrillado superior</div>
+                            <div class="sheet-label">Emparrillado<br>superior</div>
                             <div class="sheet-value">Barras metálicas 40×20&nbsp;mm en la parte superior para fijación de luminarias.</div>
                         </div>
                         <div class="sheet-row">
@@ -847,30 +852,36 @@
                         <div class="sheet-row">
                             <div class="sheet-label">Tejido perimetral</div>
                             <div class="sheet-value sheet-value--textile-premium">
-                                <ul class="textile-premium-list" aria-label="Tejido blackout">
-                                    <li class="textile-premium-item">
-                                        <span class="textile-premium-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path><path d="M8 4v16M16 4v16"></path></svg>
-                                        </span>
-                                        <span><strong>Tejido opaco</strong> 100&nbsp;% poliéster (PES).</span>
-                                    </li>
-                                    <li class="textile-premium-item">
-                                        <span class="textile-premium-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
-                                        </span>
-                                        <span>Certificación <strong>B1</strong> ignífugo.</span>
-                                    </li>
-                                    <li class="textile-premium-item">
-                                        <span class="textile-premium-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 3-5 11-5 11S7 10 7 7a5 5 0 0 1 5-5z"></path></svg>
-                                        </span>
-                                        <span>Impresión en <strong>sublimación</strong> termofijada a 205°.</span>
-                                    </li>
+                                <ul class="textile-premium-list" aria-label="Tejido perimetral e impresión">
                                     <li class="textile-premium-item">
                                         <span class="textile-premium-icon" aria-hidden="true">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 12h14M5 16h14"></path><path d="M7 5v14M17 5v14"></path></svg>
                                         </span>
-                                        <span>Confección guía silicona / PVC perimetral.</span>
+                                        <span>Textil Opaco 100% poliéter (PES).</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                        </span>
+                                        <span>Certificado B1 + ignífugo.</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3"></path></svg>
+                                        </span>
+                                        <span>Ancho de bobina hasta 320&nbsp;cm.</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M8 12h8M8 16h5"></path></svg>
+                                        </span>
+                                        <span>Confección de guía de silicona/PVC perimetral.</span>
+                                    </li>
+                                    <li class="textile-premium-item">
+                                        <span class="textile-premium-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"></rect><path d="M8 10h8M8 14h5"></path></svg>
+                                        </span>
+                                        <span>Posibilidad de impresión UV / Sublimación.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -912,6 +923,10 @@
                                 </ul>
                             </div>
                         </div>
+                        <div class="sheet-row">
+                            <div class="sheet-label">Medida máxima</div>
+                            <div class="sheet-value">ø&nbsp;490&nbsp;cm</div>
+                        </div>
                     </div>
 
                     <div class="frisos-illum-head">
@@ -922,7 +937,7 @@
                         <div class="sheet-table">
                             <div class="sheet-row">
                                 <div class="sheet-label">Referencia LED</div>
-                                <div class="sheet-value">Campana LED UFO 200&nbsp;W.</div>
+                                <div class="sheet-value">Campana LED</div>
                             </div>
                             <div class="sheet-row">
                                 <div class="sheet-label">Voltaje</div>
@@ -948,10 +963,6 @@
                                 <div class="sheet-label">Haz de luz</div>
                                 <div class="sheet-value">90° (opción 60°).</div>
                             </div>
-                            <div class="sheet-row">
-                                <div class="sheet-label">Regulación</div>
-                                <div class="sheet-value">Sí · 0–10&nbsp;V.</div>
-                            </div>
                         </div>
                     </div>
 
@@ -965,7 +976,7 @@
                                         onclick="selectVariant('P36', this)">
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
-                                                <img class="profile-lineart--on-black" src="media/perfiles/p36.png?v=20261117black" alt="Vista técnica sección P36" data-peek-friso="1">
+                                                <img class="profile-lineart--on-black" src="media/perfiles/p36.png?v=20261117black" alt="Vista técnica sección P36" data-peek-friso="1" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -978,7 +989,7 @@
                                         onclick="selectVariant('M1614', this)">
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
-                                                <img class="profile-lineart--on-black" src="media/perfiles/m1614.png?v=20261117black" alt="Vista técnica sección M1614" data-peek-friso="1">
+                                                <img class="profile-lineart--on-black" src="media/perfiles/m1614.png?v=20261117black" alt="Vista técnica sección M1614" data-peek-friso="1" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -1024,7 +1035,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>@2026 Print it - MAKE AN IMPRESSION</span>
                     </div>
                     <a href="index.html#catalogue">VOLVER A TODOS LOS PRODUCTOS</a>
@@ -1039,7 +1050,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -1052,7 +1063,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Roberto Ferrero"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Roberto Ferrero"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Roberto Ferrero</div>
@@ -1107,7 +1118,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Núria Reche"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Núria Reche"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Núria Reche</div>
@@ -1142,7 +1153,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Miquel Ferrer"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Miquel Ferrer"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Miquel Ferrer</div>
@@ -1175,7 +1186,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>&copy; 2026 Print It. Todos los derechos reservados.</span>
                     </div>
                     <a href="#">MAKE AN IMPRESSION</a>
@@ -1192,7 +1203,7 @@
             aria-controls="printit-log-drawer">Diagnóstico</button>
         <div id="printit-log-drawer" class="printit-log-drawer" hidden>
             <div class="printit-log-head">
-                <h3 class="printit-log-title">Registro de conexión y errores</h3>
+                <p class="printit-log-title">Registro de conexión y errores</p>
                 <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>.</p>
             </div>
             <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
@@ -1203,7 +1214,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261205framec"></script>
+    <script src="app.js?v=20261210perf" defer></script>
 </body>
 
 </html>

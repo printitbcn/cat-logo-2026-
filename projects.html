@@ -10,43 +10,53 @@
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
-    <title>Print It � Proyectos locales</title>
-    <link rel="stylesheet" href="styles.css?v=20261205contact">
+    <title>Print It — Proyectos locales</title>
+    <link rel="stylesheet" href="styles.css?v=20261210indiceHQ">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 </head>
 
 <body class="projects-hub-body">
-    <div class="projects-hub">
+    <a class="skip-link" href="#projects-list">Saltar al contenido</a>
+    <div class="projects-hub" role="main">
         <header class="projects-hub-header">
             <div class="projects-hub-brand">
-                <img src="media/brand/logo-oficial.png" alt="Print It" class="projects-hub-logo"
-                    data-logo-light="media/brand/full-logo-black.png"
-                    data-logo-dark="media/brand/logo-oficial.png">
+                <img src="media/brand/logo-oficial.webp" alt="Print It" class="projects-hub-logo"
+                    data-logo-light="media/brand/full-logo-black.webp"
+                    data-logo-dark="media/brand/logo-oficial.webp">
                 <div>
                     <p class="projects-hub-eyebrow">Desarrollo local</p>
                     <h1 class="projects-hub-title">Proyectos Print It</h1>
                 </div>
             </div>
             <div class="projects-hub-header-actions">
-                <a href="index.html" class="projects-hub-link">? Cat�logo</a>
+                <a href="index.html" class="projects-hub-link">← Catálogo</a>
                 <button type="button" class="nav-theme-toggle" aria-label="Cambiar tema"></button>
             </div>
         </header>
 
         <p class="projects-hub-lead">
-            Abre cada proyecto en el navegador o mu�stralo en Finder. Requiere el servidor local
-            (<code>./scripts/serve-lan.sh</code>) � las acciones de Finder solo funcionan en este Mac.
+            Abre cada proyecto en el navegador o muéstralo en Finder. Requiere el servidor local
+            (<code>./scripts/serve-lan.sh</code>) — las acciones de Finder solo funcionan en este Mac.
         </p>
 
         <div id="projects-status" class="projects-hub-status" role="status" aria-live="polite"></div>
 
         <div id="projects-list" class="projects-list" aria-busy="true">
-            <p class="projects-hub-loading">Cargando proyectos�</p>
+            <p class="projects-hub-loading">Cargando proyectos…</p>
         </div>
     </div>
 
-    <script src="projects.js?v=20260710a"></script>
+    <script src="projects.js?v=20260710a" defer></script>
 </body>
 
 </html>

@@ -4,20 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
     <title>Dynamic RGBW | Print It</title>
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
-    <link rel="stylesheet" href="styles.css?v=20261205contact">
+    <link rel="stylesheet" href="styles.css?v=20261210perf">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 
     <script>
@@ -81,10 +87,39 @@
             background: linear-gradient(90deg, #5b9dff, #2f6fed);
         }
 
+        #page-product .lux-led-color-bar--rgb {
+            background: linear-gradient(90deg, #ff3b30, #34c759, #0a84ff);
+        }
+
+        #page-product .lux-led-color-scale--rgbw {
+            justify-content: flex-start;
+            gap: 14px;
+        }
+
+        #page-product .lux-led-color-plus {
+            align-self: flex-start;
+            line-height: inherit;
+            padding: 0 2px;
+        }
+
+        /* Galería: misma medida 9:16 que On/Off */
+        #page-product .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item {
+            aspect-ratio: 9 / 16;
+            background: #0a0a0a;
+        }
+
+        #page-product .sheet-media-gallery--luminarias-top .product-gallery > .gallery-item > .gallery-video {
+            object-fit: contain;
+            object-position: center center;
+        }
+
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
+    <h1 class="visually-hidden">Dynamic RGBW</h1>
+
 
     <div class="app">
 
@@ -94,13 +129,13 @@
 
                 <!-- Carousel Controls -->
                 <div class="carousel-controls">
-                    <button class="carousel-btn" id="prev-btn" onclick="prevImage()">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
-                    <button class="carousel-btn" id="next-btn" onclick="nextImage()">
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
@@ -120,7 +155,7 @@
         </div>
 
         <!-- ===== RIGHT PANEL — Content ===== -->
-        <div class="panel-right" id="panel-right">
+        <div class="panel-right" id="panel-right" role="main">
 
             <!-- PAGE: HOME -->
             <div class="page active" id="page-home">
@@ -143,10 +178,10 @@
                 <!-- Profile Card -->
                 <div class="profile-card profile-card--home animate-in">
                     <div class="home-brand-hero">
-                        <img src="media/brand/logo-oficial.png" alt="Print It"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It"
                             class="home-brand-logo"
-                            data-logo-light="media/brand/full-logo-black.png"
-                            data-logo-dark="media/brand/logo-oficial.png">
+                            data-logo-light="media/brand/full-logo-black.webp"
+                            data-logo-dark="media/brand/logo-oficial.webp" decoding="async" loading="lazy">
                         <p class="home-brand-tagline">MAKE AN IMPRESSION</p>
                     </div>
                     <p class="profile-description home-brand-description">Soluciones de impresión visual premium para ferias, retail, interiorismo y eventos. Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto.</p>
@@ -180,33 +215,33 @@
                     </div>
                     <div class="mini-cards">
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.png', 'Luminarias', event)">
-                            <img src="media/aplicaciones/luminarias/luminaria-indice.png" alt="Luminarias">
+                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.webp', 'Luminarias', event)">
+                            <img src="media/aplicaciones/luminarias/luminaria-indice.webp" alt="Luminarias" decoding="async" loading="lazy">
                             <span class="mini-card-label">Luminarias</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.png', 'Lightbox', event)">
-                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.png" alt="Lightbox">
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
                             <span class="mini-card-label">Lightbox</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.jpg', 'Tótems / Muros / Photocalls', event)">
-                            <img src="media/aplicaciones/totems/2.jpg" alt="Tótems / Backdrops / Photocalls">
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Muros / Photocalls', event)">
+                            <img src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             <span class="mini-card-label">Tótems / Muros / Photocalls</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('aeris', 'media/brand/categories/aeris.png', 'Aeris', event)">
-                            <img src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="Aeris">
+                            <img src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aeris" decoding="async" loading="lazy">
                             <span class="mini-card-label">Aeris</span>
                         </div>
                         <div class="mini-card"
                             onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
-                            <img src="media/aplicaciones/vestimos/voile-miniatura.png" alt="Viste tu espacio">
+                            <img src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             <span class="mini-card-label">Viste tu espacio</span>
                         </div>
                         <div class="mini-card"
-                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.jpg', 'Rígidos', event)">
-                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.jpg" alt="Rígidos">
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
                             <span class="mini-card-label">Rígidos</span>
                         </div>
                     </div>
@@ -221,7 +256,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -254,7 +289,7 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
@@ -604,7 +639,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -660,17 +695,17 @@
                         </div>
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/luminarias/DYNAMIC%20RGBw/TECNIC%20DYNAMIC%20RGBw%20Tira%20led%20PRINT%20IT.mov"
+                                src="media/aplicaciones/luminarias/TECH DYNAMIC RGB.mov"
                                 aria-label="Dynamic RGBW — técnico">
-                                <source src="media/aplicaciones/luminarias/DYNAMIC%20RGBw/TECNIC%20DYNAMIC%20RGBw%20Tira%20led%20PRINT%20IT.mov" type="video/quicktime">
+                                <source src="media/aplicaciones/luminarias/TECH DYNAMIC RGB.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/luminarias/DYNAMIC%20RGBw/Dynamic%20RGB%20PRINT%20IT%20placements%20.mov"
+                                src="media/aplicaciones/luminarias/Luminaria placements Dynamic RGBW.mov"
                                 aria-label="Dynamic RGBW — placements">
-                                <source src="media/aplicaciones/luminarias/DYNAMIC%20RGBw/Dynamic%20RGB%20PRINT%20IT%20placements%20.mov" type="video/quicktime">
+                                <source src="media/aplicaciones/luminarias/Luminaria placements Dynamic RGBW.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -686,7 +721,7 @@
                     <div class="sheet-table">
                         <div class="sheet-row">
                             <div class="sheet-label">Estructura</div>
-                            <div class="sheet-value">Perfilería de aluminio P100 (100&nbsp;mm de grosor). Acabado negro, blanco, anodizado o RAL. Producto personalizable en medidas.</div>
+                            <div class="sheet-value">Perfilería de aluminio P100 (100&nbsp;mm de grosor). Producto personalizable en medidas.</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Dorso</div>
@@ -717,7 +752,7 @@
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Sistema de iluminación</div>
-                            <div class="sheet-value">Backlight mediante fronts.</div>
+                            <div class="sheet-value">Backlight - front led</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Tejido frontal</div>
@@ -762,46 +797,58 @@
                     <div class="sheet-table">
                         <div class="sheet-row">
                             <div class="sheet-label">Referencia LED</div>
-                            <div class="sheet-value">Tira LED flexible RGBw — 60 LED/m.</div>
+                            <div class="sheet-value">Tira LED flexible RGBw — 60 LED/m</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Voltaje</div>
-                            <div class="sheet-value">12&nbsp;V.</div>
+                            <div class="sheet-value">12&nbsp;V</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Consumo</div>
-                            <div class="sheet-value">20&nbsp;W/m máx. R+G+B+W.</div>
+                            <div class="sheet-value">20&nbsp;W/m máx. R+G+B+W</div>
                         </div>
                         <div class="sheet-row">
-                            <div class="sheet-label">Temperatura de color</div>
-                            <div class="sheet-value">RGB + 4.000&nbsp;K.</div>
+                            <div class="sheet-label">Temperatura<br>de color</div>
+                            <div class="sheet-value">
+                                <div class="lux-led-color-scale lux-led-color-scale--rgbw" aria-label="RGB y 4.000 K">
+                                    <div class="lux-led-color-item">
+                                        <span class="lux-led-color-temp">RGB</span>
+                                        <span class="lux-led-color-bar lux-led-color-bar--rgb" aria-hidden="true"></span>
+                                    </div>
+                                    <span class="lux-led-color-plus" aria-hidden="true">+</span>
+                                    <div class="lux-led-color-item">
+                                        <span class="lux-led-color-temp">4.000&nbsp;Kº</span>
+                                        <span class="lux-led-color-bar lux-led-color-bar--4000" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Medidas</div>
-                            <div class="sheet-value">50×10×1,2&nbsp;mm (3 LED) — rollo de 5&nbsp;m.</div>
+                            <div class="sheet-value">50×10×1,2&nbsp;mm (3 LED)</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">IP</div>
-                            <div class="sheet-value">IP20.</div>
+                            <div class="sheet-value">IP20</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Vida útil</div>
-                            <div class="sheet-value">36.000&nbsp;h.</div>
+                            <div class="sheet-value">36.000&nbsp;h</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Píxeles</div>
-                            <div class="sheet-value">3 / módulo · 4 canales (White) por píxel.</div>
+                            <div class="sheet-value">3 / módulo · 4 canales (White) por píxel</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Controladora</div>
-                            <div class="sheet-value">H807SA.</div>
+                            <div class="sheet-value">H807SA</div>
                         </div>
                         <div class="sheet-row sheet-row--lighting-badges">
                             <div class="sheet-label" aria-hidden="true"></div>
                             <div class="sheet-value">
                                 <div class="lighting-feature-badges lighting-feature-badges--triple lighting-feature-badges--pair-left-start" role="list" aria-label="Características de iluminación">
                                     <div class="lighting-feature-badge" role="listitem">
-                                        <img class="lighting-feature-badge-icon lighting-feature-badge-icon--eco" src="media/brand/icon-reciclaje-eco.png" width="112" height="100" alt="" aria-hidden="true">
+                                        <img class="lighting-feature-badge-icon lighting-feature-badge-icon--eco" src="media/brand/icon-reciclaje-eco.png" width="112" height="100" alt="" aria-hidden="true" decoding="async" loading="lazy">
                                         <span class="lighting-feature-badge-label">Diseño ecológico</span>
                                     </div>
                                     <div class="lighting-feature-badge" role="listitem">
@@ -844,7 +891,7 @@
                                         <div class="sheet-profile-thumb sheet-profile-thumb--peek" aria-expanded="false">
                                             <div class="sheet-profile-peek-frame">
                                                 <img src="media/perfiles/p100.png"
-                                                    alt="Vista técnica sección P100">
+                                                    alt="Vista técnica sección P100" decoding="async" loading="lazy">
                                             </div>
                                             <span class="sheet-profile-peek-hint">Ampliar vista técnica</span>
                                         </div>
@@ -894,10 +941,10 @@
                         data-ba-initial="50">
                         <img class="ba-layer ba-after"
                             src="media/aplicaciones/luminarias/INTERIOR%20DUNAMIC%20RGB%20.jpg"
-                            alt="Vista interior — Dynamic RGBW" decoding="async" width="1672" height="941">
+                            alt="Vista interior — Dynamic RGBW" decoding="async" width="1672" height="941" loading="lazy">
                         <img class="ba-layer ba-before"
                             src="media/aplicaciones/luminarias/DYNAMIC%20RGBw/EXTERIOR%20RGBW.jpg"
-                            alt="Vista exterior — Dynamic RGBW" decoding="async" width="1672" height="941">
+                            alt="Vista exterior — Dynamic RGBW" decoding="async" width="1672" height="941" loading="lazy">
                         <div class="ba-divider" aria-hidden="true">
                             <span class="ba-knob">
                                 <svg class="ba-knob-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -922,7 +969,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>@2026 Print it - MAKE AN IMPRESSION</span>
                     </div>
                     <a href="index.html#catalogue">VER APLICACIONES</a>
@@ -937,7 +984,7 @@
                     <div class="nav-brand">
                         <a href="index.html" class="nav-brand-link" 
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -950,7 +997,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Roberto Ferrero"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Roberto Ferrero"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Roberto Ferrero</div>
@@ -1005,7 +1052,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Núria Reche"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Núria Reche"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Núria Reche</div>
@@ -1040,7 +1087,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Miquel Ferrer"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Miquel Ferrer"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Miquel Ferrer</div>
@@ -1073,7 +1120,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>&copy; 2026 Print It. Todos los derechos reservados.</span>
                     </div>
                     <a href="#">MAKE AN IMPRESSION</a>
@@ -1090,7 +1137,7 @@
             aria-controls="printit-log-drawer">Diagnóstico</button>
         <div id="printit-log-drawer" class="printit-log-drawer" hidden>
             <div class="printit-log-head">
-                <h3 class="printit-log-title">Registro de conexión y errores</h3>
+                <p class="printit-log-title">Registro de conexión y errores</p>
                 <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>.</p>
             </div>
             <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
@@ -1101,7 +1148,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261205framec"></script>
+    <script src="app.js?v=20261210perf" defer></script>
 </body>
 
 </html>

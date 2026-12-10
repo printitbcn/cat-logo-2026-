@@ -4,25 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
             if (localStorage.getItem('printit-theme') === 'light')
                 document.documentElement.setAttribute('data-theme', 'light');
         } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
     </script>
     <title>Print It — Aplicaciones de Productos</title>
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión: Lightbox, Luminarias, Tótems, Aeris y más.">
-    <link rel="stylesheet" href="styles.css?v=20261205maps2">
-    <link rel="stylesheet" href="components/home/home.css?v=20261205intro">
+    <link rel="stylesheet" href="styles.css?v=20261210perf">
+    <link rel="stylesheet" href="components/home/home.css?v=20261210perf">
+    <link rel="preload" as="image" href="media/web/brand/welcome-print-it-poster.webp?v=20261210perf" type="image/webp">
     <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
 </head>
 
 <body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
 
     <div class="app">
 
@@ -32,13 +40,13 @@
 
                 <!-- Carousel (catálogo: una vista por producto) -->
                 <div class="carousel-controls">
-                    <button type="button" class="carousel-btn" id="prev-btn" onclick="prevImage()">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
-                    <button type="button" class="carousel-btn" id="next-btn" onclick="nextImage()">
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
@@ -49,12 +57,12 @@
                     <button type="button" class="carousel-dot active" onclick="goToImage(0)" aria-label="Vista 1"></button>
                 </div>
 <span class="selected-label" id="selected-label">MAKE AN IMPRESSION</span>
-            </div>
+</div>
 
         </div>
 
         <!-- ===== RIGHT PANEL — Content ===== -->
-        <div class="panel-right" id="panel-right">
+        <div class="panel-right" id="panel-right" role="main">
 
             <!-- PAGE: HOME -->
             <div class="page active" id="page-home">
@@ -70,16 +78,16 @@
                     </nav>
 
                     <div class="home-cover-brand">
-                        <img src="media/brand/logo-oficial.png" alt="Print It"
-                            class="home-cover-logo"
-                            data-logo-light="media/brand/full-logo-black.png"
-                            data-logo-dark="media/brand/logo-oficial.png">
+                        <img src="media/brand/logo-oficial.webp" alt="Print It"
+                            class="home-cover-logo" width="2271" height="1472"
+                            data-logo-light="media/brand/full-logo-black.webp"
+                            data-logo-dark="media/brand/logo-oficial.webp" decoding="async" fetchpriority="high">
                     </div>
 
                     <div class="home-cover-main">
                         <div class="home-cover-editorial">
                             <div class="home-cover-rule" aria-hidden="true"></div>
-                            <p class="home-cover-lead">Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto.<br>Soluciones de impresión para ferias, retail, interiorismo y eventos.</p>
+                            <p class="home-cover-lead">Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto visual.<br>Soluciones de impresión para ferias, retail, interiorismo y eventos.</p>
 
                             <h1 class="home-cover-headline">MAKE AN IMPRESSION</h1>
 
@@ -114,9 +122,9 @@
                     <div class="mini-cards home-pantone-grid" role="list">
                         <div class="mini-card home-pantone" role="listitem" tabindex="0"
                             onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png', 'Luminarias', event)">
-                            <img class="home-pantone-thumb" src="media/aplicaciones/luminarias/luminaria-indice.png" alt="" decoding="async">
+                            <img class="home-pantone-thumb" src="media/aplicaciones/luminarias/luminaria-indice.webp" alt="Luminarias" decoding="async" loading="lazy">
                             <div class="home-pantone-swatch home-pantone-swatch--black" aria-hidden="true">
-                                <img class="home-pantone-photo home-pantone-photo--zoom-out" src="media/home/luminaria-disco.jpg" alt="" decoding="async">
+                                <img class="home-pantone-photo home-pantone-photo--zoom-out" src="miniaturas/luminarias.webp" alt="Luminarias" decoding="async" loading="lazy">
                             </div>
                             <div class="home-pantone-meta">
                                 <span class="home-pantone-brand">PRINT IT®</span>
@@ -125,10 +133,10 @@
                             </div>
                         </div>
                         <div class="mini-card home-pantone" role="listitem" tabindex="0"
-                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.png', 'Lightbox', event)">
-                            <img class="home-pantone-thumb" src="media/aplicaciones/lightbox/lightbox-miniatura.png" alt="" decoding="async">
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img class="home-pantone-thumb" src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
                             <div class="home-pantone-swatch home-pantone-swatch--black" aria-hidden="true">
-                                <img class="home-pantone-photo home-pantone-photo--fit" src="media/home/lightbox-lancha.jpg" alt="" decoding="async">
+                                <img class="home-pantone-photo home-pantone-photo--fit" src="miniaturas/lightbox.webp" alt="Lightbox" decoding="async" loading="lazy">
                             </div>
                             <div class="home-pantone-meta">
                                 <span class="home-pantone-brand">PRINT IT®</span>
@@ -137,10 +145,10 @@
                             </div>
                         </div>
                         <div class="mini-card home-pantone" role="listitem" tabindex="0"
-                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.jpg', 'Tótems / Backdrops / Photocalls', event)">
-                            <img class="home-pantone-thumb" src="media/aplicaciones/totems/2.jpg" alt="" decoding="async">
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Backdrops / Photocalls', event)">
+                            <img class="home-pantone-thumb" src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             <div class="home-pantone-swatch home-pantone-swatch--black" aria-hidden="true">
-                                <img class="home-pantone-photo home-pantone-photo--fit" src="media/aplicaciones/totems/2.jpg" alt="" decoding="async">
+                                <img class="home-pantone-photo home-pantone-photo--fit" src="miniaturas/totems.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
                             </div>
                             <div class="home-pantone-meta">
                                 <span class="home-pantone-brand">PRINT IT®</span>
@@ -149,10 +157,10 @@
                             </div>
                         </div>
                         <div class="mini-card home-pantone" role="listitem" tabindex="0"
-                            onclick="openCatalogueCategory('aeris', 'media/aplicaciones/aereos/exteirior-cubo.jpg', 'Aeris', event)">
-                            <img class="home-pantone-thumb" src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="" decoding="async">
+                            onclick="openCatalogueCategory('aeris', 'media/aplicaciones/aereos/exteirior-cubo.webp', 'Aeris', event)">
+                            <img class="home-pantone-thumb" src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aéreos" decoding="async" loading="lazy">
                             <div class="home-pantone-swatch home-pantone-swatch--black" aria-hidden="true">
-                                <img class="home-pantone-photo home-pantone-photo--cube" src="media/aplicaciones/aereos/exteirior-cubo.jpg" alt="" decoding="async">
+                                <img class="home-pantone-photo home-pantone-photo--cube" src="miniaturas/aereos.webp" alt="Aéreos" decoding="async" loading="lazy">
                             </div>
                             <div class="home-pantone-meta">
                                 <span class="home-pantone-brand">PRINT IT®</span>
@@ -162,9 +170,9 @@
                         </div>
                         <div class="mini-card home-pantone" role="listitem" tabindex="0"
                             onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
-                            <img class="home-pantone-thumb" src="media/aplicaciones/vestimos/voile-miniatura.png" alt="" decoding="async">
+                            <img class="home-pantone-thumb" src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             <div class="home-pantone-swatch home-pantone-swatch--black" aria-hidden="true">
-                                <img class="home-pantone-photo home-pantone-photo--fit" src="media/home/viste-terracota-gris.jpg" alt="" decoding="async">
+                                <img class="home-pantone-photo home-pantone-photo--fit" src="miniaturas/viste-tu-espacio.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
                             </div>
                             <div class="home-pantone-meta">
                                 <span class="home-pantone-brand">PRINT IT®</span>
@@ -173,10 +181,10 @@
                             </div>
                         </div>
                         <div class="mini-card home-pantone" role="listitem" tabindex="0"
-                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.jpg', 'Rígidos', event)">
-                            <img class="home-pantone-thumb" src="media/aplicaciones/rigidos/rigidos-miniatura.jpg" alt="" decoding="async">
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img class="home-pantone-thumb" src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
                             <div class="home-pantone-swatch home-pantone-swatch--black" aria-hidden="true">
-                                <img class="home-pantone-photo home-pantone-photo--fill" src="media/home/rigidos-degvid-12.png" alt="" decoding="async">
+                                <img class="home-pantone-photo home-pantone-photo--fill" src="miniaturas/rigidos.webp" alt="Rígidos" decoding="async" loading="lazy">
                             </div>
                             <div class="home-pantone-meta">
                                 <span class="home-pantone-brand">PRINT IT®</span>
@@ -207,7 +215,7 @@
                     <div class="nav-brand">
                         <a href="#" class="nav-brand-link" onclick="showPage('home', event)"
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -242,7 +250,7 @@
                         <span class="section-header-tags">Interiorismo · Showroom</span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
@@ -264,7 +272,7 @@
                         <span class="catalogue-item-name"><a href="product-custom.html">Custom</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-detailed" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <details class="tech-details">
                             <summary class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></summary>
                             <div class="tech-spec-line">
@@ -401,7 +409,7 @@
                                 <li>
                                     <a class="catalogue-branch-link" href="product-lightbox-pared.html">
                                         <span class="catalogue-branch-link-main">
-                                            <span class="catalogue-branch-link-title">Lightbox a pared - Backlight S12R</span>
+                                            <span class="catalogue-branch-link-title">Lightbox a pared - Backlight</span>
                                             <span class="catalogue-branch-link-sub">Perfileria P50-P70 - Backlight</span>
                                         </span>
                                         <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
@@ -410,7 +418,7 @@
                                 <li>
                                     <a class="catalogue-branch-link" href="product-lightbox-pared-cortinas-led.html">
                                         <span class="catalogue-branch-link-main">
-                                            <span class="catalogue-branch-link-title">Lightbox a pared - Cortinas Led flex L3 / L6</span>
+                                            <span class="catalogue-branch-link-title">Lightbox a pared - Cortinas Led flex</span>
                                             <span class="catalogue-branch-link-sub">Perfilería P120 · Cortinas LED</span>
                                         </span>
                                         <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
@@ -520,16 +528,16 @@
                         <span class="section-header-title">AÉREOS</span>
                         <span class="section-header-tags">Ferias · Eventos · Retail · Interiorismo</span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.jpg"
+                    <div class="catalogue-item catalogue-item-simple" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.webp"
                         data-label="Aeris" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-cubos.html">Cubos</a></span>
                     </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.jpg"
+                    <div class="catalogue-item catalogue-item-simple" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.webp"
                         data-label="Aeris" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-frisos.html">Frisos</a></span>
                     </div>
 
-<div class="catalogue-item catalogue-item-detailed" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.jpg"
+<div class="catalogue-item catalogue-item-detailed" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.webp"
                         data-label="Aeris" onclick="selectCatalogueItem(this)">
                         <details class="tech-details">
                             <summary class="catalogue-item-name"><a href="product-cubos.html">Cubos</a></summary>
@@ -544,7 +552,7 @@
                             </div>
                         </details>
                     </div>
-                    <div class="catalogue-item catalogue-item-detailed" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.jpg"
+                    <div class="catalogue-item catalogue-item-detailed" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.webp"
                         data-label="Aeris" onclick="selectCatalogueItem(this)">
                         <details class="tech-details">
                             <summary class="catalogue-item-name"><a href="product-frisos.html">Frisos</a></summary>
@@ -559,7 +567,7 @@
                             </div>
                         </details>
                     </div>
-                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.jpg"
+                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="aeris" data-img="media/aplicaciones/aereos/exteirior-cubo.webp"
                         data-label="Aeris" onclick="selectCatalogueItem(this)">
                         <details class="tech-details">
                             <summary class="catalogue-item-name catalogue-item-name--branch">
@@ -679,7 +687,7 @@
                     <div class="nav-brand">
                         <a href="#" class="nav-brand-link" onclick="showPage('home', event)"
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -724,7 +732,7 @@
                     <div class="product-gallery">
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                poster="media/brand/products/luminaria-showroom-1.jpg"
+                                poster="media/brand/products/luminaria-showroom-1.webp"
                                 src="media/aplicaciones/luminarias/on-off-4k-action.mp4">
                                 <source src="media/aplicaciones/luminarias/on-off-4k-action.mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
@@ -733,7 +741,7 @@
                         <div class="gallery-item gallery-item--video-fit">
                             <video class="gallery-video onoff-gallery-video--fit-center onoff-gallery-video--4k-poster" muted loop playsinline controls preload="none"
                                 src="media/aplicaciones/luminarias/def-p100-hex-on-off.mov"
-                                poster="media/aplicaciones/luminarias/exterior-on-off-p100.png"
+                                poster="media/aplicaciones/luminarias/exterior-on-off-p100.webp"
                                 aria-label="ON / OFF — DEF P100 HEX">
                                 <source src="media/aplicaciones/luminarias/def-p100-hex-on-off.mov" type="video/quicktime">
                                 Tu navegador no soporta vídeo HTML5.
@@ -741,10 +749,10 @@
                         </div>
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/aplicaciones/luminarias/on%20off%20placements%202.0%20.mp4"
-                                poster="media/aplicaciones/luminarias/exterior-on-off-p100.png"
+                                src="media/aplicaciones/luminarias/ON OFF DEF PLACEMENTS .mp4"
+                                poster="media/aplicaciones/luminarias/exterior-on-off-p100.webp"
                                 aria-label="ON / OFF — placements P100">
-                                <source src="media/aplicaciones/luminarias/on%20off%20placements%202.0%20.mp4" type="video/mp4">
+                                <source src="media/aplicaciones/luminarias/ON OFF DEF PLACEMENTS .mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -759,7 +767,7 @@
                         <div class="product-video-aspect">
                             <video class="product-feature-video" muted loop playsinline controls
                                 src="media/aplicaciones/aereos/frisos-aereos-varios.mp4"
-                                preload="none" poster="media/aplicaciones/luminarias/exterior-on-off-p100.png"
+                                preload="none" poster="media/aplicaciones/luminarias/exterior-on-off-p100.webp"
                                 aria-label="Vídeo render 3D Rhino">
                                 <source src="media/aplicaciones/aereos/frisos-aereos-varios.mp4" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
@@ -776,10 +784,10 @@
                     </div>
                     <div class="ba-compare" role="group" aria-label="Comparador de vistas ON y OFF"
                         data-ba-initial="50">
-                        <img class="ba-layer ba-after" src="media/aplicaciones/luminarias/exterior-on-off-p100.png"
-                            alt="Backdrops y photocalls con luz — OFF (Harper's Bazaar Arabia)" decoding="async">
-                        <img class="ba-layer ba-before" src="media/aplicaciones/luminarias/interior-on-off-p100.png"
-                            alt="Backdrops y photocalls con luz — ON (Harper's Bazaar Arabia)" decoding="async">
+                        <img class="ba-layer ba-after" src="media/aplicaciones/luminarias/exterior-on-off-p100.webp"
+                            alt="Backdrops y photocalls con luz — OFF (Harper's Bazaar Arabia)" decoding="async" loading="lazy">
+                        <img class="ba-layer ba-before" src="media/aplicaciones/luminarias/interior-on-off-p100.webp"
+                            alt="Backdrops y photocalls con luz — ON (Harper's Bazaar Arabia)" decoding="async" loading="lazy">
                         <div class="ba-divider" aria-hidden="true">
                             <span class="ba-knob">
                                 <svg class="ba-knob-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -805,7 +813,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>@2026 Print it - MAKE AN IMPRESSION</span>
                     </div>
                     <a href="#catalogue" onclick="goToCatalogueAll(event)">VOLVER A TODOS LOS PRODUCTOS</a>
@@ -820,7 +828,7 @@
                     <div class="nav-brand">
                         <a href="#" class="nav-brand-link" onclick="showPage('home', event)"
                             aria-label="Print It — Inicio">
-                            <img src="media/brand/logo-oficial.png" alt="" class="nav-logo">
+                            <img src="media/brand/logo-oficial.webp" alt="" class="nav-logo">
                         </a>
                     </div>
                     <div class="nav-links">
@@ -833,7 +841,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Roberto Ferrero"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Roberto Ferrero"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Roberto Ferrero</div>
@@ -866,7 +874,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Núria Reche"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Núria Reche"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Núria Reche</div>
@@ -899,7 +907,7 @@
 
                 <div class="profile-card animate-in">
                     <div class="profile-header">
-                        <img src="media/brand/logo-oficial.png" alt="Print It — Miquel Ferrer"
+                        <img src="media/brand/logo-oficial.webp" alt="Print It — Miquel Ferrer"
                             class="profile-avatar profile-avatar--logo">
                         <div>
                             <div class="profile-name">Miquel Ferrer</div>
@@ -932,7 +940,7 @@
 
                 <div class="footer-bar">
                     <div class="footer-bar-left">
-                        <img src="media/brand/logo-oficial.png" alt="" class="footer-logo">
+                        <img src="media/brand/logo-oficial.webp" alt="" class="footer-logo" decoding="async" loading="lazy">
                         <span>&copy; 2026 Print It. Todos los derechos reservados.</span>
                     </div>
                     <a href="#">MAKE AN IMPRESSION</a>
@@ -977,6 +985,18 @@
                         </svg>
                     </span>
                 </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Print%20It%2C%20Passatge%20dels%20Amics%20d%27Argentona%2016%2C%2008310%20Argentona"
+                    class="social-link office-map-link" target="_blank" rel="noopener noreferrer"
+                    aria-label="Abrir la oficina de Print It en Google Maps">
+                    <span>Google Maps: Passatge dels Amics d'Argentona 16, 08310 Argentona</span>
+                    <span class="link-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </span>
+                </a>
                 <a href="https://www.printitbcn.com" class="social-link" target="_blank"
                     rel="noopener noreferrer">
                     <span>Web: www.printitbcn.com</span>
@@ -997,7 +1017,7 @@
             aria-controls="printit-log-drawer">Diagnóstico</button>
         <div id="printit-log-drawer" class="printit-log-drawer" hidden>
             <div class="printit-log-head">
-                <h3 class="printit-log-title">Registro de conexión y errores</h3>
+                <p class="printit-log-title">Registro de conexión y errores</p>
                 <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>. Usa <strong>Exportar .log</strong> para descargar ERROR/WARN y guardar o fusionar en <code>LOGS/errors.log</code>.</p>
             </div>
             <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
@@ -1008,8 +1028,8 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261205maps"></script>
-    <script src="components/home/home.js?v=20261118home" defer></script>
+    <script src="app.js?v=20261210perf" defer></script>
+    <script src="components/home/home.js?v=20261209a11yfast" defer></script>
 </body>
 
 </html>
