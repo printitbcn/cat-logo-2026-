@@ -12,6 +12,16 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
 DST = SRC.parent / "CATALOGO WEB"
+VERCEL_DIST_SKIP = {
+    ".git",
+    ".vercel",
+    ".cursor",
+    "dist",
+    "node_modules",
+    ".venv-optimize",
+    "revisar",
+    "_video-originals",
+}
 
 SKIP_HTML = {
     "projects.html",
@@ -327,6 +337,28 @@ def apply_vercel_web_cta() -> None:
         )
     (SRC / "app.js").write_text(patch_app_js(src_app), encoding="utf-8")
     print("Vercel build: ficha técnica CTAs now open Contacto")
+    emit_vercel_dist()
+
+
+def emit_vercel_dist() -> None:
+    """Copy the patched catalogue into dist/ so Vercel has a real output directory."""
+    dist = SRC / "dist"
+    if dist.exists():
+        shutil.rmtree(dist)
+    dist.mkdir()
+    for item in SRC.iterdir():
+        if item.name in VERCEL_DIST_SKIP:
+            continue
+        dest = dist / item.name
+        if item.is_dir():
+            shutil.copytree(
+                item,
+                dest,
+                ignore=shutil.ignore_patterns(".DS_Store", "*.mov", "*.MOV", "__pycache__"),
+            )
+        elif item.is_file() and item.name != ".DS_Store":
+            shutil.copy2(item, dest)
+    print("Wrote Vercel dist at", dist)
 
 
 def full_build() -> None:
