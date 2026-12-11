@@ -2685,14 +2685,15 @@ function splitContactSocialLinkLabels(scope = document) {
 
 function initSiteFrameBrand() {
   document.body.classList.add('has-site-frame');
-  if (document.querySelector('.site-frame-bottom')) return;
+  if (document.querySelector('.site-frame')) return;
 
   const el = document.createElement('div');
-  el.className = 'site-frame-bottom';
-  el.setAttribute('aria-label', 'Print It web');
+  el.className = 'site-frame';
   el.innerHTML = `
-    <span class="site-frame-bottom-line" aria-hidden="true"></span>
-    <a class="site-frame-url" href="https://www.printitbcn.com" target="_blank" rel="noopener noreferrer">www.printitbcn.com</a>
+    <div class="site-frame-bottom">
+      <span class="site-frame-bottom-line" aria-hidden="true"></span>
+      <a class="site-frame-url" href="https://www.printitbcn.com" target="_blank" rel="noopener noreferrer">www.printitbcn.com</a>
+    </div>
   `;
   document.body.appendChild(el);
 }
