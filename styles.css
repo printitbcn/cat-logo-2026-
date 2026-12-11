@@ -646,6 +646,7 @@ body:has(#page-catalogue.active) .carousel-dots, body.is-catalogue-page .carouse
     top: 50%;
     left: 0;
     right: 0;
+    z-index: 4;
     transform: translateY(-50%);
     display: flex;
     justify-content: space-between;
@@ -720,6 +721,7 @@ body:has(#page-catalogue.active) .carousel-dots, body.is-catalogue-page .carouse
     position: absolute;
     bottom: 20px;
     left: 50%;
+    z-index: 4;
     transform: translateX(-50%);
     display: flex;
     gap: 8px;
@@ -2854,7 +2856,7 @@ html.printit-boot-contact #page-contact {
 
 .catalogue-branch-title {
     font-weight: 500;
-    color: #fff;
+    color: var(--text);
 }
 
 .catalogue-branch-meta {
@@ -7656,8 +7658,19 @@ svg.lighting-feature-badge-icon {
         border-bottom: 1px solid var(--border);
     }
 
-    body:has(#page-catalogue.active) #page-catalogue, body.is-catalogue-page #page-catalogue{
+    body.has-site-frame.is-catalogue-page .app {
         padding-top: calc(138px + env(safe-area-inset-top, 0px));
+    }
+
+    body.has-site-frame.is-catalogue-page .panel-left {
+        top: 0;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+    }
+
+    body.is-catalogue-page .catalogue-section-header {
+        scroll-margin-top: calc(138px + env(safe-area-inset-top, 0px));
     }
 
     body:has(#page-catalogue.active) .panel-right, body.is-catalogue-page .panel-right{

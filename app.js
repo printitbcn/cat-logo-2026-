@@ -1172,7 +1172,7 @@ function bindCatalogueProductLinks() {
   if (list.dataset.catalogueNavBound === '1') return;
   list.dataset.catalogueNavBound = '1';
 
-  /* Capture phase: before onclick=selectCatalogueItem / <summary> toggle.
+  /* Capture phase: before onclick=selectCatalogueItem.
      Always force location.assign — stopPropagation in capture would otherwise
      prevent the event from reaching the <a>, so native href never fires. */
   const activateProductHref = (href, e) => {
@@ -1199,7 +1199,12 @@ function bindCatalogueProductLinks() {
       return;
     }
 
-    const nameEl = t.closest('summary.catalogue-item-name, .catalogue-item-name');
+    // Product text links navigate, but the rest of a disclosure summary
+    // (including its chevron and keyboard activation) expands the specs.
+    const summary = t.closest('summary');
+    if (summary && list.contains(summary)) return;
+
+    const nameEl = t.closest('.catalogue-item-name');
     if (
       nameEl &&
       list.contains(nameEl) &&
@@ -1442,6 +1447,7 @@ const PRODUCT_PAGE_CATALOGUE_FILTER = {
   'product-dali-casambi.html': 'lluminaries',
   'product-dynamic-rgbw.html': 'lluminaries',
   'product-dynamic-white.html': 'totems',
+  'product-forrado-columnas.html': 'vesteix',
   'product-forrado-paredes.html': 'vesteix',
   'product-voile.html': 'vesteix',
   'product-frisos.html': 'aeris',
@@ -3406,7 +3412,12 @@ document.addEventListener('click', function (e) {
 
 // ===== KEYBOARD NAVIGATION =====
 document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target instanceof Element && e.target.closest(
+    'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="dialog"]'
+  )) return;
   if (!document.getElementById('showcase-img')) return;
   if (e.key === 'ArrowRight') nextImage();
-  if (e.key === 'ArrowLeft') prevImage();
+  else prevImage();
 });
