@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+        try {
+            if (localStorage.getItem('printit-theme') === 'light')
+                document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) { }
+        (function () {
+            var path = (location.pathname || '').toLowerCase();
+            var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+            var boot = '';
+            if (/\/product-[^/.]+(?:\.html)?$/.test(path) || hash === 'product') boot = 'product';
+            else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
+            else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
+            if (boot) document.documentElement.classList.add('printit-boot-' + boot);
+        })();
+    </script>
+    <title>Rígidos — impresión y acabados | Print It</title>
+    <meta name="description"
+        content="Rígidos Print It: impresión UVI, barnices selectivos y relieves sobre soporte rígido para retail e interiorismo.">
+    <link rel="stylesheet" href="styles.css?v=20261211showcasewide">
+    <link rel="icon" type="image/png" href="media/brand/logo-oficial.png">
+    <style>
+        /* Misma distribución que Voilé: panel izquierdo 36 % y vídeo 9:16 centrado */
+        body.is-product-page .app {
+            grid-template-columns: minmax(260px, 36%) minmax(0, 1fr);
+        }
+
+        body.is-product-page .panel-left .image-showcase {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            box-sizing: border-box;
+            background: #0a0a0a;
+        }
+
+        body.is-product-page .panel-left .image-showcase video#showcase-img {
+            position: relative;
+            inset: auto;
+            top: 60px;
+            left: auto;
+            right: auto;
+            bottom: auto;
+            width: auto;
+            height: calc(100% - 60px);
+            max-width: 100%;
+            max-height: calc(100% - 60px);
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            object-position: center center;
+            margin: 0;
+            background: #0a0a0a;
+            border-radius: var(--radius-sm, 8px);
+        }
+
+        /* Galería: solo Nyla a todo el ancho del bloque (16:9) */
+        #page-product .sheet-media-gallery--rigidos .product-gallery {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        #page-product .sheet-media-gallery--rigidos {
+            margin-top: 4px;
+        }
+
+        #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9 {
+            width: 100%;
+            min-height: 0;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-sm, 8px);
+            overflow: hidden;
+            background: #0a0a0a;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+        }
+
+        #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9 .gallery-video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        /* Foco exclusivo: un vídeo protagonista */
+        #page-product .sheet-media-gallery--rigidos .sheet-media-gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 20px;
+            flex-wrap: wrap;
+        }
+
+        .dual-focus-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bg-elevated, #1a1a1a) 88%, transparent);
+            border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        }
+
+        .dual-focus-btn {
+            appearance: none;
+            border: 0;
+            margin: 0;
+            cursor: pointer;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font: 600 11px/1.2 system-ui, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary, #9a9a9a);
+            background: transparent;
+            transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dual-focus-btn:hover { color: var(--text-primary, #fff); }
+
+        .dual-focus-btn.is-active {
+            color: var(--text-primary, #fff);
+            background: color-mix(in srgb, var(--text-primary, #fff) 12%, transparent);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary, #fff) 18%, transparent);
+        }
+
+        .dual-focus-btn:focus-visible {
+            outline: 2px solid var(--accent, #fff);
+            outline-offset: 2px;
+        }
+
+        body.is-product-page .panel-left .image-showcase.dual-clip-idle video#showcase-img,
+        #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9.dual-clip-idle .gallery-video {
+            opacity: 1;
+            filter: none;
+            transition: opacity 0.35s ease, filter 0.35s ease;
+        }
+
+        body.is-product-page .panel-left .image-showcase.dual-clip-active video#showcase-img,
+        #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9.dual-clip-active .gallery-video {
+            opacity: 1;
+            filter: none;
+            transition: opacity 0.35s ease, filter 0.35s ease;
+        }
+
+        #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9 {
+            position: relative;
+        }
+
+        .dual-clip-cue {
+            position: absolute;
+            inset: auto 12px 12px auto;
+            z-index: 2;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font: 600 10px/1 system-ui, sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .gallery-item--nyla-16x9.dual-clip-idle .dual-clip-cue,
+        .image-showcase.dual-clip-idle .dual-clip-cue {
+            opacity: 1;
+            transform: none;
+        }
+
+        .image-showcase .dual-clip-cue {
+            left: auto;
+            right: 16px;
+            bottom: 56px;
+        }
+
+    </style>
+
+    <script>
+      window.PRINTIT_PRODUCT_CONTEXT = {
+        category: 'RÍGIDOS',
+        subcategory: 'Impresión, barnices y relieves'
+      };
+      /* Showroom fijo en el escaparate izquierdo; la galería no lo sustituye */
+      window.PRINTIT_FIXED_SHOWCASE =
+        'media/web/aplicaciones/rigidos/rigidos-presentacion-corregida.mp4';
+      if (!location.hash) history.replaceState(history.state, '', '#product');
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#panel-right">Saltar al contenido</a>
+    <h1 class="visually-hidden">Rígidos — impresión y acabados</h1>
+
+
+    <div class="app">
+
+        <!-- ===== LEFT PANEL — Main Image Showcase ===== -->
+        <div class="panel-left">
+            <div class="image-showcase" id="image-showcase">
+
+                <!-- Carousel Controls -->
+                <div class="carousel-controls">
+                    <button type="button" class="carousel-btn" id="prev-btn" aria-label="Vista anterior" onclick="prevImage()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <button type="button" class="carousel-btn" id="next-btn" aria-label="Vista siguiente" onclick="nextImage()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Dots -->
+                <div class="carousel-dots" id="carousel-dots">
+                    <button type="button" class="carousel-dot active" onclick="goToImage(0)" aria-label="Vista 1"></button>
+                    <button type="button" class="carousel-dot" onclick="goToImage(1)" aria-label="Vista 2"></button>
+                </div>
+<span class="selected-label" id="selected-label">MAKE AN IMPRESSION</span>
+            </div>
+        </div>
+
+        <!-- ===== RIGHT PANEL — Content ===== -->
+        <div class="panel-right" id="panel-right" role="main">
+
+            <!-- PAGE: HOME -->
+            <div class="page active" id="page-home">
+
+                <!-- Top Nav -->
+                <nav class="top-nav animate-in">
+                    <div class="nav-brand">
+                        <a href="index.html" class="nav-brand-link" 
+                            aria-label="Print It — Inicio">
+                        </a>
+                    </div>
+                    <div class="nav-links">
+                        <a href="index.html" class="active" >Inicio</a>
+                        <a href="index.html#catalogue">Aplicaciones</a>
+                        <a href="index.html#contact">Contacto</a>
+                        <button type="button" class="nav-theme-toggle" aria-label="Cambiar a modo claro"></button>
+                    </div>
+                </nav>
+
+                <!-- Profile Card -->
+                <div class="profile-card profile-card--home animate-in">
+                    <div class="home-brand-hero">
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It"
+                            class="home-brand-logo"
+                            data-logo-light="media/brand/full-logo-black.webp"
+                            data-logo-dark="media/brand/logo-oficial.webp" decoding="async" loading="lazy">
+                        <p class="home-brand-tagline">MAKE AN IMPRESSION</p>
+                    </div>
+                    <p class="profile-description home-brand-description">Soluciones de impresión visual premium para ferias, retail, interiorismo y eventos. Diseñamos, fabricamos e instalamos sistemas de iluminación de pequeño y gran formato que transforman espacios y generan impacto.</p>
+                </div>
+
+                <!-- Social / Sector Links -->
+                <div class="social-links animate-in">
+                    <a href="mailto:roberto.ferrero@printitbcn.com" class="contact-link">
+                        Contáctanos
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Latest Work / Categories -->
+                <div class="animate-in">
+                    <div class="section-row">
+                        <h3>
+                            Categorías
+                            <span class="arrow-down">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </span>
+                        </h3>
+                        <a href="index.html#catalogue" class="view-all">Ver Todo</a>
+                    </div>
+                    <div class="mini-cards">
+                        <div class="mini-card"
+                            onclick="openCatalogueCategory('lluminaries', 'media/aplicaciones/luminarias/exterior-on-off-p100.webp', 'Luminarias', event)">
+                            <img src="media/aplicaciones/luminarias/luminaria-indice.webp?v=20261021rest" alt="Luminarias" decoding="async" loading="lazy">
+                            <span class="mini-card-label">Luminarias</span>
+                        </div>
+                        <div class="mini-card"
+                            onclick="openCatalogueCategory('lightbox', 'media/aplicaciones/lightbox/lightbox-miniatura.webp', 'Lightbox', event)">
+                            <img src="media/aplicaciones/lightbox/lightbox-miniatura.webp" alt="Lightbox" decoding="async" loading="lazy">
+                            <span class="mini-card-label">Lightbox</span>
+                        </div>
+                        <div class="mini-card"
+                            onclick="openCatalogueCategory('totems', 'media/aplicaciones/totems/2.webp', 'Tótems / Muros / Photocalls', event)">
+                            <img src="media/aplicaciones/totems/2.webp" alt="Tótems / Backdrops / Photocalls" decoding="async" loading="lazy">
+                            <span class="mini-card-label">Tótems / Muros / Photocalls</span>
+                        </div>
+                        <div class="mini-card"
+                            onclick="openCatalogueCategory('aeris', 'media/brand/categories/aeris.png', 'Aeris', event)">
+                            <img src="media/aplicaciones/aereos/exteirior-cubo.webp" alt="Aeris" decoding="async" loading="lazy">
+                            <span class="mini-card-label">Aeris</span>
+                        </div>
+                        <div class="mini-card"
+                            onclick="openCatalogueCategory('vesteix', 'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov', 'Viste tu espacio', event)">
+                            <img src="media/aplicaciones/vestimos/voile-miniatura.webp" alt="Viste tu espacio" decoding="async" loading="lazy">
+                            <span class="mini-card-label">Viste tu espacio</span>
+                        </div>
+                        <div class="mini-card"
+                            onclick="openCatalogueCategory('rigids', 'media/aplicaciones/rigidos/rigidos-miniatura.webp', 'Rígidos', event)">
+                            <img src="media/aplicaciones/rigidos/rigidos-miniatura.webp" alt="Rígidos" decoding="async" loading="lazy">
+                            <span class="mini-card-label">Rígidos</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /page-home -->
+
+            <!-- PAGE: CATALOGUE (Work view) -->
+            <div class="page" id="page-catalogue">
+
+                <nav class="top-nav animate-in">
+                    <div class="nav-brand">
+                        <a href="index.html" class="nav-brand-link" 
+                            aria-label="Print It — Inicio">
+                            <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="nav-logo">
+                        </a>
+                    </div>
+                    <div class="nav-links">
+                        <a href="index.html" >Inicio</a>
+                        <a href="index.html#catalogue" class="active">Aplicaciones</a>
+                        <a href="index.html#contact">Contacto</a>
+                        <button type="button" class="nav-theme-toggle" aria-label="Cambiar a modo claro"></button>
+                    </div>
+                </nav>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar animate-in">
+<a class="filter-pill" data-filter="lluminaries" href="index.html#luminarias"><span class="filter-pill-icon"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><ellipse cx="20" cy="27" rx="11" ry="4.5" fill="rgba(255,255,255,.22)"/><path d="M20 5v7" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-linecap="round"/><path d="M11 22V14a9 9 0 0 1 18 0v8H11Z" fill="rgba(255,255,255,.94)" stroke="rgba(0,0,0,.1)" stroke-width="0.8"/></svg></span><span class="filter-pill-label">Luminarias</span></a>
+                    <a class="filter-pill" data-filter="lightbox" href="index.html#lightbox"><span class="filter-pill-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="24" rx="3.5" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.48)" stroke-width="1.2"/><rect x="8.5" y="10.5" width="23" height="17" rx="2" fill="rgba(255,255,255,.96)"/><rect x="11" y="19" width="18" height="2.5" rx="1.2" fill="rgba(0,150,199,.28)"/></svg></span><span class="filter-pill-label">Lightbox</span></a>
+                    <a class="filter-pill" data-filter="totems" href="index.html#totems"><span class="filter-pill-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5" width="16" height="28" rx="2.5" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.72)" stroke-width="1.3"/><rect x="14.5" y="7.5" width="11" height="16" rx="1.5" fill="rgba(255,255,255,.92)"/><rect x="8" y="34" width="24" height="3.5" rx="1" fill="rgba(255,255,255,.92)"/></svg></span><span class="filter-pill-label">Tótems</span></a>
+                    <a class="filter-pill" data-filter="aeris" href="index.html#aereos"><span class="filter-pill-icon"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3v5" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.8" stroke-linecap="round"/><path d="M14 12h12l-6 3.2-6-3.2z" fill="rgba(255,255,255,.38)"/><path d="M14 12v14.5l6 3.8V15.2" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.65)" stroke-width="1.15"/><path d="M26 12v14.5l-6 3.8V15.2" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.55)" stroke-width="1.15"/><path d="M14 26.5l6 3.8 6-3.8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.1"/></svg></span><span class="filter-pill-label">Aéreos</span></a>
+                    <a class="filter-pill" data-filter="vesteix" href="index.html#revestimientos"><span class="filter-pill-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="9" height="24" rx="1.5" fill="rgba(255,255,255,.32)" stroke="rgba(255,255,255,.42)" stroke-width="1"/><rect x="15.5" y="6" width="9" height="28" rx="1.5" fill="rgba(255,255,255,.52)" stroke="rgba(255,255,255,.52)" stroke-width="1"/><rect x="26" y="9" width="9" height="23" rx="1.5" fill="rgba(255,255,255,.36)" stroke="rgba(255,255,255,.42)" stroke-width="1"/></svg></span><span class="filter-pill-label">Viste tu espacio</span></a>
+                    <a class="filter-pill" data-filter="rigids" href="index.html#rigidos"><span class="filter-pill-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="23" width="26" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="9" y="15" width="22" height="9" rx="1.5" fill="rgba(255,255,255,.48)" stroke="rgba(255,255,255,.5)" stroke-width="1"/><rect x="11" y="7" width="18" height="9" rx="1.5" fill="rgba(255,255,255,.95)" stroke="rgba(255,255,255,.55)" stroke-width="1"/></svg></span><span class="filter-pill-label">Rígidos</span></a>
+                </div>
+
+                <div class="catalogue-list animate-in" id="catalogue-list">
+
+                    <!-- ── LLUMINÀRIES ── -->
+                    <div class="catalogue-section-header" id="luminarias" data-category="lluminaries">
+                        <span class="section-header-title">LUMINARIAS</span>
+                        <span class="section-header-tags">Interiorismo · Showroom</span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/aplicaciones/luminarias/exterior-on-off-p100.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/aplicaciones/luminarias/dimmer-def-def-def.mp4" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-dali-casambi.html">Dimmer</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="__printit_empty__" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-dynamic-rgbw.html">Dynamic RGBW</a></span>
+                    </div>
+                    
+                    
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-custom.html">Custom</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed" data-category="lluminaries"
+                        data-img="media/brand/products/luminaria-p100.png" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></summary>
+                        </details>
+                    </div>
+
+                    <!-- ── LIGHTBOX ── -->
+                    <div class="catalogue-section-header" id="lightbox" data-category="lightbox">
+                        <span class="section-header-title">LIGHTBOX</span>
+                        <span class="section-header-tags">Ferias · Retail · Showroom · Interiorismo</span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
+                        data-img="media/aplicaciones/lightbox/lux-exterior.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-luxpanel.html">Luxpanel</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
+                        data-img="media/aplicaciones/lightbox/exterior-p50-a-pared.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-lightbox-pared.html">Lightbox a pared</a></span>
+                    </div>
+                    
+                    <div class="catalogue-item catalogue-item-detailed" data-category="lightbox"
+                        data-img="media/aplicaciones/lightbox/lux-exterior.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name"><a href="product-luxpanel.html">Luxpanel</a></summary>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                    </svg>
+                                    Opciones de perfileria
+                                </span>
+                                <span class="catalogue-item-ref">P30, P35, P36</span>
+                            </div>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
+                                    </svg>
+                                    Sistema de iluminacion
+                                </span>
+                                <span class="catalogue-item-ref">Panel LED</span>
+                            </div>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-temp" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 6v8a3 3 0 1 1-2 2.8V6a2 2 0 1 1 4 0v10.8" />
+                                    </svg>
+                                    Temperatura de luz
+                                </span>
+                                <span class="catalogue-item-ref">2700K to 6000K</span>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed" data-category="lightbox"
+                        data-img="media/aplicaciones/lightbox/exterior-p50-a-pared.jpg" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name"><a href="product-lightbox-pared.html">Lightbox a pared</a></summary>
+                            <div class="tech-pack">
+                                <div class="tech-pack-title">Slim</div>
+                                <div class="tech-spec-line">
+                                    <span class="tech-spec-label">
+                                        <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                        </svg>
+                                        Opciones de perfileria
+                                    </span>
+                                    <span class="catalogue-item-ref">P50 - P70</span>
+                                </div>
+                                <div class="tech-spec-line">
+                                    <span class="tech-spec-label">
+                                        <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
+                                        </svg>
+                                        Sistema de iluminacion
+                                    </span>
+                                    <span class="catalogue-item-ref">LED S12 / S12R</span>
+                                </div>
+                            </div>
+                            <div class="tech-pack tech-pack-wide">
+                                <div class="tech-pack-title">Wide</div>
+                                <div class="tech-spec-line">
+                                    <span class="tech-spec-label">
+                                        <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                        </svg>
+                                        Opciones de perfileria
+                                    </span>
+                                    <span class="catalogue-item-ref">P120</span>
+                                </div>
+                                <div class="tech-spec-line">
+                                    <span class="tech-spec-label">
+                                        <svg class="tech-icon tech-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M9 18h6M10 21h4M8 10a4 4 0 1 1 8 0c0 2-1 3-2 4v2h-4v-2c-1-1-2-2-2-4z" />
+                                        </svg>
+                                        Sistema de iluminacion
+                                    </span>
+                                    <span class="catalogue-item-ref">CORTINAS LED</span>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                    
+
+                    <!-- ── TÒTEMS / BACKDROPS / PHOTOCALLS ── -->
+                    <div class="catalogue-item catalogue-item-simple" data-category="lightbox"
+                        data-img="media/brand/products/luminaria-p100.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-pixel-led.html">Pixel Led</a></span>
+                    </div><div class="catalogue-section-header" id="totems" data-category="totems">
+                        <span class="section-header-title">TÓTEMS / BACKDROPS / PHOTOCALLS</span>
+                        <span class="section-header-tags">Ferias · Eventos · Retail · Interiorismo</span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="totems"
+                        data-img="media/aplicaciones/lightbox/lightbox-completo-def.jpg" data-label="Tótems" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details" open>
+                            <summary class="catalogue-item-name catalogue-item-name--branch">
+                                <span class="catalogue-branch-title">Tótems</span>
+                                <span class="catalogue-branch-meta" aria-hidden="true">
+                                    <span class="catalogue-branch-pills">
+                                        <span class="catalogue-branch-pill">Con luz</span>
+                                        <span class="catalogue-branch-pill">Sin luz</span>
+                                    </span>
+                                </span>
+                            </summary>
+                            <div class="catalogue-branch-groups">
+                                <div class="catalogue-branch-group">
+                                    <p class="catalogue-branch-group-label">Con luz</p>
+                                    <ul class="catalogue-branch-options" role="list">
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-lightbox-doble-cara.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Lightbox a doble cara</span>
+                                                    <span class="catalogue-branch-link-sub">Dos caras · cortinas LED</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-dynamic-white.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Dynamic White</span>
+                                                    <span class="catalogue-branch-link-sub">Parallel Pixel · P120</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="catalogue-branch-group">
+                                    <p class="catalogue-branch-group-label">Sin luz</p>
+                                    <ul class="catalogue-branch-options" role="list">
+                                        <li>
+                                            <a class="catalogue-branch-link" href="product-sin-luz.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Tótems, backdrops y photocalls</span>
+                                                    <span class="catalogue-branch-link-sub">Una o dos caras · sin iluminación</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- ── AERIS ── -->
+                    <div class="catalogue-section-header" id="aereos" data-category="aeris">
+                        <span class="section-header-title">AÉREOS</span>
+                        <span class="section-header-tags">Ferias · Eventos · Retail · Interiorismo</span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="aeris" data-img="media/brand/categories/aeris.png"
+                        data-label="Aeris" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-cubos.html">Cubos</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="aeris" data-img="media/brand/categories/aeris.png"
+                        data-label="Aeris" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-frisos.html">Frisos</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="aeris" data-img="media/brand/categories/aeris.png"
+                        data-label="Aeris" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name catalogue-item-name--branch">
+                                <span class="catalogue-branch-title">Circulares</span>
+                                <span class="catalogue-branch-meta" aria-hidden="true">
+                                    <span class="catalogue-branch-pills">
+                                        <span class="catalogue-branch-pill">CON LUZ</span>
+                                        <span class="catalogue-branch-pill">SIN LUZ</span>
+                                    </span>
+                                </span>
+                            </summary>
+                            <ul class="catalogue-branch-options" role="list">
+                                <li>
+                                    <a class="catalogue-branch-link" href="product-circulares-con-luz.html">
+                                        <span class="catalogue-branch-link-main">
+                                            <span class="catalogue-branch-link-title">Aéreos circulares CON LUZ</span>
+                                            <span class="catalogue-branch-link-sub">Aéreos · con iluminación</span>
+                                        </span>
+                                        <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="catalogue-branch-link" href="product-circulares-sin-luz.html">
+                                        <span class="catalogue-branch-link-main">
+                                            <span class="catalogue-branch-link-title">Aéreos Circulares SIN LUZ</span>
+                                            <span class="catalogue-branch-link-sub">Aéreos · sin iluminación</span>
+                                        </span>
+                                        <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <div class="catalogue-item catalogue-item-detailed" data-category="aeris" data-img="media/brand/categories/aeris.png"
+                        data-label="Aeris" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name">Aereos</summary>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                    </svg>
+                                    Opcion
+                                </span>
+                                <span class="catalogue-item-ref">Cubos</span>
+                            </div>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                    </svg>
+                                    Opcion
+                                </span>
+                                <span class="catalogue-item-ref">Frisos</span>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- ── VESTEIX EL TEU ESPAI ── -->
+                    
+<!-- ── VESTEIX EL TEU ESPAI ── -->
+
+<!-- ── VESTEIX EL TEU ESPAI ── -->
+
+<!-- ── VESTEIX EL TEU ESPAI ── -->
+                    <div class="catalogue-section-header" id="revestimientos" data-category="vesteix">
+                        <span class="section-header-title">VISTE TU ESPACIO</span>
+                        <span class="section-header-tags">Ferias · Retail · Showroom · Interiorismo</span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="vesteix" data-img="media/aplicaciones/vestimos/viste%20tu%20espacio%20PRINT%20IT.mov"
+                        data-label="Revestimientos" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-forrado-paredes.html">Forrado de paredes y columnas</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="vesteix" data-img="media/aplicaciones/vestimos/voile-tecnico-def-def.mov"
+                        data-label="VOILÉ" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-voile.html">Voilé</a></span>
+                    </div>
+
+                    <div class="catalogue-item catalogue-item-detailed" data-category="vesteix" data-img="media/aplicaciones/vestimos/viste%20tu%20espacio%20PRINT%20IT.mov"
+                        data-label="Revestimientos" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name"><a href="product-forrado-paredes.html">Forrado de paredes y columnas</a></summary>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                    </svg>
+                                    Impresión
+                                </span>
+                                <span class="catalogue-item-ref">UV / Sublimación · textil PES</span>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed" data-category="vesteix" data-img="media/aplicaciones/vestimos/voile-tecnico-def-def.mov"
+                        data-label="VOILÉ" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name"><a href="product-voile.html">Voilé</a></summary>
+                            <div class="tech-spec-line">
+                                <span class="tech-spec-label">
+                                    <svg class="tech-icon tech-icon-ruler" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 16l8-8 8 8-4 4H8zM9 11l1.5 1.5M12 8l1.5 1.5M14.5 10.5l1.5 1.5" />
+                                    </svg>
+                                    Impresión
+                                </span>
+                                <span class="catalogue-item-ref">UV / Sublimación · textil PES · Voilé</span>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- ── RÍGIDS ── -->
+                    <div class="catalogue-section-header" id="rigidos" data-category="rigids">
+                        <span class="section-header-title">RÍGIDOS</span>
+                        <span class="section-header-tags">Retail · Interiorismo · Aplicaciones especiales</span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="rigids" data-img="media/brand/products/luminaria-p100.png"
+                        data-label="Rígidos" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-rigidos.html">Impresión UVI, barnices y relieves · soporte rígido</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed" data-category="rigids" data-img="media/brand/products/luminaria-p100.png"
+                        data-label="Rígidos" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details">
+                            <summary class="catalogue-item-name"><a href="product-rigidos.html">Rígidos — impresión, barnices y relieves</a></summary>
+                            <p class="catalogue-item-cluster-lead">Ficha única del catálogo: UVI, barnices gloss/semi mate y relieves CMYK o Braille sobre rígido. Producción y oficina técnica Print It — <a href="https://printitbcn.com" target="_blank" rel="noopener noreferrer">printitbcn.com</a>.</p>
+                            <p class="catalogue-item-cluster-sub">Aplicaciones incluidas en esta familia</p>
+                            <ul class="catalogue-item-cluster-list catalogue-item-cluster-list--plain">
+                                <li><a href="product-impresion-uvi.html">Impresión UVI HQ</a></li>
+                                <li><a href="product-barniz-drop-gloss.html">Barniz Drop Gloss</a></li>
+                                <li><a href="product-barniz-semi-mate.html">Barniz semi mate</a></li>
+                                <li><a href="product-relieve-cmyk.html">Relieve CMYK</a></li>
+                                <li><a href="product-relieve-braille.html">Relieve Braille</a></li>
+                            </ul>
+                        </details>
+                    </div>
+
+                </div>
+
+                <div class="footer-bar">
+                    <div class="footer-bar-left">
+                        <span>&copy; 2027 PRINT IT · ALL RIGHTS RESERVED</span>
+                    </div>
+                    <a href="index.html" onclick="showPage('home', event)">MAKE AN IMPRESSION</a>
+                </div>
+
+            </div><!-- /page-catalogue -->
+
+            <!-- PAGE: PRODUCT DETAIL (Blog-style) -->
+            <div class="page" id="page-product">
+
+                <nav class="top-nav animate-in">
+                    <div class="nav-brand">
+                        <a href="index.html" class="nav-brand-link" 
+                            aria-label="Print It — Inicio">
+                            <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="nav-logo">
+                        </a>
+                    </div>
+                    <div class="nav-links">
+                        <a href="index.html" >Inicio</a>
+                        <a href="index.html#catalogue">Aplicaciones</a>
+                        <a href="index.html#contact">Contacto</a>
+                        <button type="button" class="nav-theme-toggle" aria-label="Cambiar a modo claro"></button>
+                    </div>
+                </nav>
+
+                <div class="product-top-actions animate-in">
+                    <a class="product-home-btn" href="index.html#catalogue">← VOLVER A APLICACIONES</a>
+                </div>
+
+                <div class="product-gallery-intro animate-in">
+                    <nav class="product-breadcrumb" aria-label="Migas de pan">
+                        <ol class="product-breadcrumb-list">
+                            <li class="product-breadcrumb-item">
+                                <a href="index.html#catalogue" class="product-breadcrumb-link">Aplicaciones</a>
+                            </li>
+                            <li class="product-breadcrumb-item" aria-current="page">
+                                RÍGIDOS — impresión y acabados
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="sheet-media-gallery sheet-media-gallery--rigidos animate-in" aria-label="Galería de familia Rígidos">
+                    <div class="sheet-media-gallery-header">
+                        <span class="sheet-media-gallery-label">Galería</span>
+                        <div class="dual-focus-switch" role="tablist" aria-label="Elegir vídeo protagonista">
+                            <button type="button" class="dual-focus-btn is-active" role="tab" aria-selected="true"
+                                data-dual-focus="primary">Showroom</button>
+                            <button type="button" class="dual-focus-btn" role="tab" aria-selected="false"
+                                data-dual-focus="gallery">Impresión</button>
+                        </div>
+                    </div>
+                    <div class="product-gallery">
+                        <div class="gallery-item gallery-item--nyla-16x9 dual-clip-idle" data-dual-stage="gallery">
+                            <span class="dual-clip-cue" aria-hidden="true">Reproducir</span>
+                            <video class="gallery-video" id="dual-video-gallery" muted loop playsinline controls preload="none"
+                                src="media/web/aplicaciones/rigidos/Nyala rectificado presenta.mp4"
+                                aria-label="Rígidos — Impresión Nyala"
+                                data-dual-clip="gallery">
+                                <source src="media/web/aplicaciones/rigidos/Nyala rectificado presenta.mp4" type="video/quicktime">
+                                Tu navegador no soporta vídeo HTML5.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="technical-sheet animate-in product-spec-sheet product-spec-sheet--rigidos">
+                    <h3 class="product-doc-h1">Rígidos Print It — arquitectura visual</h3>
+                    <p class="rigidos-lead">Retail · Interiorismo · Aplicaciones especiales</p>
+
+                    <div class="rigidos-section-head">
+                        <span class="rigidos-section-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                        </span>
+                        <h4 class="product-doc-h2 rigidos-section-title">Más allá de la señalética</h4>
+                    </div>
+                    <p class="rigidos-section-intro">Impresión y acabado sobre soporte rígido para espacios donde la pieza es parte del diseño — no solo un cartel.</p>
+                    <ul class="rigidos-chip-row" aria-label="Ambientes y aplicaciones">
+                        <li class="rigidos-chip">Retail</li>
+                        <li class="rigidos-chip">Interiorismo</li>
+                        <li class="rigidos-chip">Aplicaciones especiales</li>
+                        <li class="rigidos-chip">Mobiliario</li>
+                        <li class="rigidos-chip">Paredes · columnas</li>
+                        <li class="rigidos-chip">Prototipos</li>
+                    </ul>
+
+                    <div class="rigidos-section-head">
+                        <span class="rigidos-section-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                        <h4 class="product-doc-h2 rigidos-section-title">Tecnología al tacto y a la vista</h4>
+                    </div>
+                    <p class="rigidos-section-intro rigidos-section-intro--recursos">Recursos de impresión y acabado que combinamos según proyecto — cada uno resuelve un aspecto distinto del rígido.</p>
+                    <div class="rigidos-resource-grid rigidos-resource-grid--bento" role="list" aria-label="Recursos de impresión sobre rígidos">
+                        <article class="rigidos-resource-card rigidos-resource-card--hero" role="listitem">
+                            <span class="rigidos-resource-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M7 13h4M7 17h6"/></svg>
+                            </span>
+                            <div class="rigidos-resource-body">
+                                <span class="rigidos-resource-tag">Base</span>
+                                <h5 class="rigidos-resource-title"><a href="product-impresion-uvi.html">Impresión UVI HQ</a></h5>
+                                <p class="rigidos-resource-desc">Alta definición UV directa sobre rígido: color estable, fotorrealismo y acabado duradero para piezas de exposición.</p>
+                            </div>
+                        </article>
+                        <article class="rigidos-resource-card rigidos-resource-card--compact" role="listitem">
+                            <div class="rigidos-resource-head">
+                                <span class="rigidos-resource-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.32 0L12 2.69z"/><path d="M12 12v6"/></svg>
+                                </span>
+                                <h5 class="rigidos-resource-title"><a href="product-barniz-drop-gloss.html">Barniz Drop Gloss</a></h5>
+                            </div>
+                            <p class="rigidos-resource-desc">Barniz selectivo en volumen: focos de brillo, contraste táctil y lectura del logotipo o detalle bajo luz.</p>
+                        </article>
+                        <article class="rigidos-resource-card rigidos-resource-card--compact" role="listitem">
+                            <div class="rigidos-resource-head">
+                                <span class="rigidos-resource-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8" opacity="0.35"/></svg>
+                                </span>
+                                <h5 class="rigidos-resource-title"><a href="product-barniz-semi-mate.html">Barniz Semi Mate</a></h5>
+                            </div>
+                            <p class="rigidos-resource-desc">Acabado mate uniforme que reduce reflejos y mejora la legibilidad en retail, museos y espacios con luz directa.</p>
+                        </article>
+                        <article class="rigidos-resource-card rigidos-resource-card--compact" role="listitem">
+                            <div class="rigidos-resource-head">
+                                <span class="rigidos-resource-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l3-8 4 6 3-10 2 12"/><path d="M8 20v-4M16 20v-4"/></svg>
+                                </span>
+                                <h5 class="rigidos-resource-title"><a href="product-relieve-cmyk.html">Relieve CMYK</a></h5>
+                            </div>
+                            <p class="rigidos-resource-desc">Volumen cromático en superficie: texturas, relieves y capas integradas en la misma impresión rígida.</p>
+                        </article>
+                        <article class="rigidos-resource-card rigidos-resource-card--compact" role="listitem">
+                            <div class="rigidos-resource-head">
+                                <span class="rigidos-resource-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="7" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="7" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="11" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="11" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="11" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r="1.2" fill="currentColor" stroke="none"/><rect x="3" y="4" width="16" height="16" rx="2"/></svg>
+                                </span>
+                                <h5 class="rigidos-resource-title"><a href="product-relieve-braille.html">Relieve Braille</a></h5>
+                            </div>
+                            <p class="rigidos-resource-desc">Señalización accesible con puntos Braille en la misma pieza — integrado con gráfica e impresión UV.</p>
+                        </article>
+                    </div>
+
+                    <div class="rigidos-section-head">
+                        <span class="rigidos-section-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                        </span>
+                        <h4 class="product-doc-h2 rigidos-section-title">De la idea al espacio</h4>
+                    </div>
+                    <p class="rigidos-section-intro">Combinamos los recursos anteriores en un flujo controlado — desde el briefing hasta el montaje en sitio.</p>
+                    <ol class="rigidos-flow-steps rigidos-flow-steps--timeline" aria-label="Proceso Print It en rígidos">
+                        <li class="rigidos-timeline-step">
+                            <div class="rigidos-timeline-marker" aria-hidden="true">
+                                <span class="rigidos-timeline-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                                </span>
+                                <span class="rigidos-timeline-line"></span>
+                            </div>
+                            <div class="rigidos-timeline-content">
+                                <p class="rigidos-timeline-title">Briefing</p>
+                                <p class="rigidos-timeline-desc">Definimos soporte, acabados (UVI, barniz, relieve) y viabilidad de la pieza.</p>
+                            </div>
+                        </li>
+                        <li class="rigidos-timeline-step">
+                            <div class="rigidos-timeline-marker" aria-hidden="true">
+                                <span class="rigidos-timeline-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M16 4v4M8 4v4M4 8h4M16 8h4"/></svg>
+                                </span>
+                                <span class="rigidos-timeline-line"></span>
+                            </div>
+                            <div class="rigidos-timeline-content">
+                                <p class="rigidos-timeline-title">Producción</p>
+                                <p class="rigidos-timeline-desc">Impresión UVI HQ y mecanizado CNC en taller, bajo control interno.</p>
+                            </div>
+                        </li>
+                        <li class="rigidos-timeline-step">
+                            <div class="rigidos-timeline-marker" aria-hidden="true">
+                                <span class="rigidos-timeline-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 19l1 2M19 19l-1 2"/></svg>
+                                </span>
+                                <span class="rigidos-timeline-line"></span>
+                            </div>
+                            <div class="rigidos-timeline-content">
+                                <p class="rigidos-timeline-title">Acabado</p>
+                                <p class="rigidos-timeline-desc">Drop Gloss, semi mate, relieve CMYK o Braille según el proyecto.</p>
+                            </div>
+                        </li>
+                        <li class="rigidos-timeline-step rigidos-timeline-step--last">
+                            <div class="rigidos-timeline-marker" aria-hidden="true">
+                                <span class="rigidos-timeline-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                                </span>
+                            </div>
+                            <div class="rigidos-timeline-content">
+                                <p class="rigidos-timeline-title">Montaje</p>
+                                <p class="rigidos-timeline-desc">Opcional en retail, hoteles, museos e interiorismo.</p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <p class="rigidos-motto">MAKE AN IMPRESSION</p>
+                </div>
+
+                <div class="product-cta-row animate-in">
+                    <a class="product-cta-btn product-cta-btn--primary"
+                        href="mailto:roberto.ferrero@printitbcn.com?subject=Solicitud%20%E2%80%94%20R%C3%ADgidos%20Print%20It">Solicitar presupuesto</a>
+                    <a class="product-cta-btn product-cta-btn--secondary" href="index.html#contact">Hablar con un comercial</a>
+                </div>
+
+                <div class="footer-bar">
+                    <div class="footer-bar-left">
+                        <span>&copy; 2027 PRINT IT · ALL RIGHTS RESERVED</span>
+                    </div>
+                    <a href="index.html#catalogue">VOLVER A TODOS LOS PRODUCTOS</a>
+                </div>
+
+            </div><!-- /page-product -->
+
+            <!-- PAGE: CONTACT -->
+            <div class="page" id="page-contact">
+
+                <nav class="top-nav animate-in">
+                    <div class="nav-brand">
+                        <a href="index.html" class="nav-brand-link" 
+                            aria-label="Print It — Inicio">
+                            <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="" class="nav-logo">
+                        </a>
+                    </div>
+                    <div class="nav-links">
+                        <a href="index.html" >Inicio</a>
+                        <a href="index.html#catalogue">Aplicaciones</a>
+                        <a href="index.html#contact" class="active">Contacto</a>
+                        <button type="button" class="nav-theme-toggle" aria-label="Cambiar a modo claro"></button>
+                    </div>
+                </nav>
+
+                <div class="profile-card animate-in">
+                    <div class="profile-header">
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It — Roberto Ferrero"
+                            class="profile-avatar profile-avatar--logo">
+                        <div>
+                            <div class="profile-name">Roberto Ferrero</div>
+                            <div class="profile-role">Gerente</div>
+                        </div>
+                    </div>
+                    <p class="profile-description" style="margin-bottom:20px;">Cuéntanos tu proyecto y te asesoraremos
+                        sobre la mejor solución de impresión visual para tu espacio. Sin compromiso.</p>
+                    <div class="social-links">
+                        <a href="mailto:roberto.ferrero@printitbcn.com" class="social-link">
+                            <span>E-mail: roberto.ferrero@printitbcn.com</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="tel:+34937541207" class="social-link">
+                            <span>Tel.: +34 937 541 207</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.69 2.34a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.74.33 1.53.56 2.34.69A2 2 0 0122 16.92z" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="tel:+34654687201" class="social-link">
+                            <span>Móvil: +34 654 687 201</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.69 2.34a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.74.33 1.53.56 2.34.69A2 2 0 0122 16.92z" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="https://www.printitbcn.com" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            <span>Web: www.printitbcn.com</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-card animate-in">
+                    <div class="profile-header">
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It — Núria Reche"
+                            class="profile-avatar profile-avatar--logo">
+                        <div>
+                            <div class="profile-name">Núria Reche</div>
+                            <div class="profile-role">SENIOR PROJECT MANAGER</div>
+                        </div>
+                    </div>
+                    <p class="profile-description" style="margin-bottom:20px;">Cuéntanos tu proyecto y te ayudaremos a
+                        elegir la mejor solución de impresión visual para tu espacio.</p>
+                    <div class="social-links">
+                        <a href="mailto:reche@printitbcn.com" class="social-link">
+                            <span>E-mail: reche@printitbcn.com</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="tel:+34652077753" class="social-link">
+                            <span>Móvil: +34 652 077 753</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.69 2.34a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.74.33 1.53.56 2.34.69A2 2 0 0122 16.92z" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-card animate-in">
+                    <div class="profile-header">
+                        <img src="media/brand/logo-oficial.webp?v=20261021rest" alt="Print It — Miquel Ferrer"
+                            class="profile-avatar profile-avatar--logo">
+                        <div>
+                            <div class="profile-name">Miquel Ferrer</div>
+                            <div class="profile-role">Strategic Solutions Lead | Technical Partnerships</div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="mailto:m.ferrer@printitbcn.com" class="social-link">
+                            <span>E-mail: m.ferrer@printitbcn.com</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="tel:+34622137553" class="social-link">
+                            <span>Móvil: +34 622 137 553</span>
+                            <span class="link-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.69 2.34a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.74.33 1.53.56 2.34.69A2 2 0 0122 16.92z" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-bar">
+                    <div class="footer-bar-left">
+                        <span>&copy; 2027 PRINT IT · ALL RIGHTS RESERVED</span>
+                    </div>
+                    <a href="index.html" onclick="showPage('home', event)">MAKE AN IMPRESSION</a>
+                </div>
+
+            </div><!-- /page-contact -->
+
+        </div><!-- /panel-right -->
+
+    </div><!-- /app -->
+
+    <aside id="printit-log-dock" class="printit-log-dock" aria-label="Registro de diagnóstico">
+        <button type="button" class="printit-log-tab" id="printit-log-toggle" aria-expanded="false"
+            aria-controls="printit-log-drawer">Diagnóstico</button>
+        <div id="printit-log-drawer" class="printit-log-drawer" hidden>
+            <div class="printit-log-head">
+                <p class="printit-log-title">Registro de conexión y errores</p>
+                <p class="printit-log-hint">Si ves «connection failed», comprueba que abres el sitio con <code>http://localhost:…</code> (servidor local activo), no como archivo <code>file://</code>. El navegador integrado a veces no alcanza <code>localhost</code>.</p>
+            </div>
+            <pre id="printit-log-output" class="printit-log-output" role="log" aria-live="polite"></pre>
+            <div class="printit-log-actions">
+                <button type="button" class="printit-log-btn" id="printit-log-clear">Limpiar</button>
+                <button type="button" class="printit-log-btn printit-log-btn-primary" id="printit-log-copy">Copiar registro</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="app.js?v=20261211welcomeToPrintIt" defer></script>
+    <script src="scripts/dual-video-focus.js?v=20261210poster3" defer></script>
+</body>
+
+</html>

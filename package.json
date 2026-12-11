@@ -1,0 +1,8 @@
+{
+  "name": "printit-catalogo",
+  "private": true,
+  "description": "Print It product catalog (static HTML)",
+  "engines": {
+    "node": "26.x"
+  }
+}

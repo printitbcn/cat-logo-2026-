@@ -1,0 +1,30 @@
+---
+description: Mirror catalog changes into CATALOGO WEB; ficha técnica → Contacto is web-only
+alwaysApply: true
+---
+
+# Sync to CATALOGO WEB
+
+This repo (`PRINT-IT-PROP-CATALOGO`) is the working catalog. **CATALOGO WEB** is the web copy. After a change here that affects pages, styles, scripts, or media, apply it to CATALOGO WEB **in the same turn**.
+
+## Destination
+
+`/Users/printitprojects/Desktop/STEPH - PRINT IT/Design & Web/Brochure 2026 /CATALOGO WEB`
+
+```bash
+python3 scripts/build-catalogo-web.py --sync
+```
+
+## Ficha técnica (do not mix the two catalogs)
+
+- **This repo (PRINT-IT-PROP-CATALOGO):** keep PDF download. `Descargar ficha técnica` must stay `href` + `download` to `media/fichas/…`. Never point it to Contacto here.
+- **CATALOGO WEB only:** `Descargar ficha técnica` opens Contacto (`#contact` / `index.html#contact`). That rewrite happens in `scripts/build-catalogo-web.py`, not in this repo’s HTML/JS.
+
+## Also web-only
+
+- Videos: `media/web` MP4; do not copy `.mov` masters.
+- Live pages only; do not add `projects.html`.
+
+## Do not sync
+
+`revisar/`, `AUDIT-DIAGNOSIS.md`, `.cursor/`, `.git/`, `miniaturas.zip`, `*.mov`.
