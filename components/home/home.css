@@ -57,7 +57,8 @@ body.is-home-page .panel-left .image-showcase {
   flex: none;
   width: min(100%, 56.25cqh);
   aspect-ratio: 9 / 16;
-  align-self: flex-start;
+  align-self: center;
+  margin-block: auto;
   border: none;
   border-radius: 0;
   overflow: hidden;
@@ -644,12 +645,6 @@ body.is-home-page #page-home .mini-card.home-pantone.home-reveal.is-inview:activ
   body.is-home-page #page-home .mini-cards.home-pantone-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-  }
-}
-
-@media (max-width: 767px) {
-  body.is-home-page .panel-left .image-showcase {
-    align-self: center;
   }
 }
 
