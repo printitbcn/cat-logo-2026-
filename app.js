@@ -790,7 +790,7 @@ function getProductFallbackShowcase() {
   if (page === 'product-tunable-white.html')
     return 'media/aplicaciones/luminarias/tunable-action-def-916.mp4';
   if (page === 'product-rigidos.html')
-    return 'media/aplicaciones/lightbox/rigidos presentación corregido print it .mov';
+    return 'media/web/aplicaciones/rigidos/rigidos-presentacion-corregida.mp4';
   return PRODUCT_SHOWCASE_IMAGE;
 }
 

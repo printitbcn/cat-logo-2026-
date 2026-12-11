@@ -38,7 +38,7 @@ EXTRA_VIDEO_MAP = {
         "media/web/aplicaciones/vestimos/voile-tecnico-def-def.mp4"
     ),
     "media/aplicaciones/lightbox/rigidos presentación corregido print it .mov": (
-        "media/web/aplicaciones/rigidos/Nyala rectificado presenta.mp4"
+        "media/web/aplicaciones/rigidos/rigidos-presentacion-corregida.mp4"
     ),
     "media/aplicaciones/luminarias/TUNABLE WHITE TECHNICAL VIDEO.mov": (
         "media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4"
@@ -191,7 +191,7 @@ def patch_html(text: str, filename: str, video_map: dict[str, str]) -> str:
         text,
         flags=re.I,
     )
-    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261211webthumbs', text)
+    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261211webrigidos', text)
     return rewrite_mov_to_web(text, video_map)
 
 
