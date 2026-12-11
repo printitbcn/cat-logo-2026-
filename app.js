@@ -206,12 +206,15 @@ function withPrintitMediaCache(url) {
     return `${file}?v=20261210cuboPl`;
   }
   if (/welcome-print-it-video\.mp4$/i.test(file) || /WELCOME PRINT IT VIDEO \.mov$/i.test(path)) {
-    return `${file}?v=20261210welcome`;
+    return `${file}?v=20261211welcomeToPrintIt`;
   }
   if (/viste-tu-espacio-2\.0\.mp4$/i.test(file) || /Viste tu espacio 2\.0\.mov$/i.test(path)) {
     return `${file}?v=20261210viste20`;
   }
-  if (/welcome-print-it-poster\.webp$/i.test(file) || /\.webp$/i.test(file)) {
+  if (/welcome-print-it-poster\.webp$/i.test(file)) {
+    return `${file}?v=20261211welcomeToPrintIt`;
+  }
+  if (/\.webp$/i.test(file)) {
     return `${file}?v=20261210perf`;
   }
   return `${file}?v=${PRINTIT_MEDIA_CACHE}`;

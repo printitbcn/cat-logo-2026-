@@ -191,7 +191,7 @@ def patch_html(text: str, filename: str, video_map: dict[str, str]) -> str:
         text,
         flags=re.I,
     )
-    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261211webvideocolor', text)
+    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261211webwelcomeToPrintIt', text)
     return rewrite_mov_to_web(text, video_map)
 
 
