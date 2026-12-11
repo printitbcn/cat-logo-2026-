@@ -136,7 +136,7 @@ function printitPreferWebpPath(path) {
     /exterior-on-off-p100\.png$/i.test(path) ||
     /interior-on-off-p100\.png$/i.test(path) ||
     /luminaria-showroom-1\.jpe?g$/i.test(path) ||
-    /(^|\/)miniaturas\//i.test(path)
+    /(^|\/)miniaturas\/[^/]+$/i.test(path)
   ) {
     return path.replace(/\.(png|jpe?g)$/i, '.webp');
   }
@@ -1590,45 +1590,20 @@ function filterCatalogue(category, btn) {
   setAppRoute(category === 'all' ? 'catalogue' : filterCategoryKeyToHashAnchor(category));
 }
 
-/** Iconos de categoría (mismos que home Pantone): light = para dark mode, dark = para light mode. */
-const FILTER_CATEGORY_ICONS = {
-  lluminaries: {
-    forDark: 'media/home/luminaria-disco.jpg',
-    forLight: 'media/home/luminaria-disco.jpg',
-    fit: 'zoom'
-  },
-  lightbox: {
-    forDark: 'media/home/lightbox-lancha.jpg',
-    forLight: 'media/home/lightbox-lancha.jpg',
-    fit: 'fit'
-  },
-  totems: {
-    forDark: 'media/aplicaciones/totems/2.jpg',
-    forLight: 'media/aplicaciones/totems/2.jpg',
-    fit: 'fit'
-  },
-  aeris: {
-    forDark: 'media/aplicaciones/aereos/exteirior-cubo.jpg',
-    forLight: 'media/aplicaciones/aereos/exteirior-cubo.jpg',
-    fit: 'cube'
-  },
-  vesteix: {
-    forDark: 'media/home/viste-terracota-gris.jpg',
-    forLight: 'media/home/viste-terracota-gris.jpg',
-    fit: 'fit'
-  },
-  rigids: {
-    forDark: 'media/home/rigidos-degvid-12.png',
-    forLight: 'media/home/rigidos-degvid-12.png',
-    fit: 'fill'
-  }
+/** Miniaturas de alta densidad con el encuadre ya aplicado, iguales en ambos temas. */
+const FILTER_CATEGORY_THUMBS = {
+  lluminaries: 'miniaturas/filtros/luminarias.png',
+  lightbox: 'miniaturas/filtros/lightbox.png',
+  totems: 'miniaturas/filtros/totems.png',
+  aeris: 'miniaturas/filtros/aereos.png',
+  vesteix: 'miniaturas/filtros/viste-tu-espacio.png',
+  rigids: 'miniaturas/filtros/rigidos.png'
 };
 
 function buildFilterCategoryIconMarkup(filter) {
-  const icons = FILTER_CATEGORY_ICONS[filter];
-  if (!icons) return '';
-  const fit = icons.fit ? ` filter-pill-thumb-img--${icons.fit}` : '';
-  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark${fit}" src="${icons.forDark}" alt="" decoding="async" loading="lazy">`;
+  const thumb = FILTER_CATEGORY_THUMBS[filter];
+  if (!thumb) return '';
+  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit" src="${thumb}" width="384" height="384" alt="" decoding="async" loading="lazy">`;
 }
 
 function initGlobalCatalogueFilterNav() {
