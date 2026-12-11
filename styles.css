@@ -1145,20 +1145,6 @@ body:has(#page-catalogue.active) .carousel-dots, body.is-catalogue-page .carouse
     color: var(--text-muted);
 }
 
-body.is-home-page .image-showcase::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, transparent 45%, rgba(0, 0, 0, 0.14) 100%);
-    transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body.is-home-page .image-showcase:hover::before {
-    opacity: 0;
-}
-
 body.is-home-page .image-showcase img#showcase-img {
     width: 100%;
     height: 100%;
@@ -1316,6 +1302,10 @@ body.is-home-page .carousel-dots {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#page-home .pantone-chip-swatch img {
     filter: grayscale(1) brightness(0.74) contrast(1.06);
     transition:
         filter 0.75s cubic-bezier(0.4, 0, 0.2, 1),
@@ -1323,9 +1313,7 @@ body.is-home-page .carousel-dots {
 }
 
 #page-home .mini-card.pantone-chip:hover .pantone-chip-swatch img,
-#page-home .mini-card.pantone-chip:hover .pantone-chip-swatch video,
-#page-home .mini-card.pantone-chip:focus-within .pantone-chip-swatch img,
-#page-home .mini-card.pantone-chip:focus-within .pantone-chip-swatch video {
+#page-home .mini-card.pantone-chip:focus-within .pantone-chip-swatch img {
     filter: grayscale(0) brightness(1.03) contrast(1);
     transform: scale(1.035);
 }
@@ -5359,20 +5347,81 @@ body.page-layout-custom-solo .app:has(#page-product.active) #page-product .foote
     transform: none !important;
 }
 
-/* Controles nativos: play/pausa sí; volumen y fullscreen no (sin audio; ya hay escaparate) */
-video::-webkit-media-controls-mute-button,
-video::-webkit-media-controls-toggle-closed-captions-button,
-video::-webkit-media-controls-volume-slider,
-video::-webkit-media-controls-volume-control-container,
-video::-webkit-media-controls-volume-control-hover-background,
-video::-webkit-media-controls-fullscreen-button {
-    display: none !important;
+.printit-video-host--relative {
+    position: relative;
 }
 
-video::-moz-media-controls-mute-button,
-video::-moz-media-controls-volume-slider,
-video::-moz-media-controls-fullscreen-button {
-    display: none !important;
+/* Solo los controles tienen fondo: el fotograma no recibe filtros ni capas de sombra. */
+.printit-video-controls {
+    position: absolute;
+    inset: auto 8px 8px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.printit-video-host:hover > .printit-video-controls,
+.printit-video-controls:focus-within {
+    opacity: 1;
+}
+
+.printit-video-host:hover > .printit-video-controls > *,
+.printit-video-controls:focus-within > * {
+    pointer-events: auto;
+}
+
+.printit-video-toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: #171719;
+    color: #fff;
+    cursor: pointer;
+}
+
+.printit-video-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.printit-video-controls.is-playing .printit-video-play,
+.printit-video-controls:not(.is-playing) .printit-video-pause,
+.printit-video-seek:disabled,
+video[data-printit-exclusive-off="1"] + .printit-video-controls .printit-video-seek {
+    display: none;
+}
+
+.printit-video-seek {
+    width: min(45%, 160px);
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.printit-video-controls :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    body:not(.page-layout-custom-solo) #page-product .product-gallery video:not([data-dual-clip])
+        + .printit-video-controls .printit-video-seek {
+        display: none;
+    }
+}
+
+@media (hover: none) or (pointer: coarse) {
+    .printit-video-controls { opacity: 1; }
+    .printit-video-controls > * { pointer-events: auto; }
+    .printit-video-toggle { width: 44px; height: 44px; }
 }
 
 /* DALI / Casambi — diagrama de sistema en galería (encuadre 4/5) */

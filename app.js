@@ -320,6 +320,7 @@ function releaseDetachedMedia(el) {
   if (!el) return;
   try { el.pause(); } catch (_) {}
   if (el.tagName === 'VIDEO') {
+    removePrintitVideoControls(el);
     el.removeAttribute('src');
     el.querySelectorAll('source').forEach((source) => source.remove());
     try { el.load(); } catch (_) {}
@@ -352,6 +353,7 @@ function clearShowcaseMediaKeepBox() {
   const mediaEl = document.getElementById('showcase-img');
   if (!mediaEl) return;
   if (mediaEl.tagName === 'VIDEO') {
+    removePrintitVideoControls(mediaEl);
     try { mediaEl.pause(); } catch (_) {}
     mediaEl.removeAttribute('src');
     mediaEl.querySelectorAll('source').forEach((s) => s.remove());
@@ -556,7 +558,7 @@ function updateShowcaseImage(src, label) {
       }
       if (incoming.tagName === 'VIDEO') {
         bindOrganicVideoLoop(incoming);
-        bindPrintitVideoHoverControls(incoming);
+        printitEnsureVideoUiControls(incoming);
         observePrintitVideoAutoplayWhenVisible(incoming);
         incoming.play().catch(() => {});
       }
@@ -1958,28 +1960,104 @@ function initSoftLoopVideos(scope = document) {
   });
 }
 
-/** Vídeos del catálogo: barra nativa play/pausa (muted; sin volumen ni fullscreen). */
+const printitVideoControls = new WeakMap();
+
+function removePrintitVideoControls(video) {
+  const ui = printitVideoControls.get(video);
+  if (!ui) return;
+  ui.abort.abort();
+  ui.controls.remove();
+  printitVideoControls.delete(video);
+}
+
+/** Controles propios para evitar que la barra nativa oscurezca el fotograma. */
 function printitEnsureVideoUiControls(video) {
-  if (!video || video.tagName !== 'VIDEO') return;
-  if (video.id === 'showcase-img' && document.body.classList.contains('is-home-page')) {
-    video.controls = false;
-    video.removeAttribute('controls');
+  const host = video?.parentElement;
+  if (video?.tagName !== 'VIDEO' || !host) return;
+  video.controls = false;
+  if (host.id === 'image-showcase' && (video.id !== 'showcase-img' ||
+      document.body.classList.contains('is-home-page'))) {
+    removePrintitVideoControls(video);
     return;
   }
+  if (video.closest('button, a') || (!video.getAttribute('src') && !video.querySelector('source[src]'))) return;
   video.muted = true;
   video.defaultMuted = true;
   video.volume = 0;
-  video.controls = true;
-  video.setAttribute('controls', '');
-  video.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback noplaybackrate novolume');
   video.disablePictureInPicture = true;
-  video.setAttribute('disablePictureInPicture', '');
-}
+  video.disableRemotePlayback = true;
+  if (printitVideoControls.has(video)) return;
 
-function bindPrintitVideoHoverControls(video) {
-  if (!video || video.tagName !== 'VIDEO' || video.dataset.printitHoverCtl === '1') return;
-  video.dataset.printitHoverCtl = '1';
-  printitEnsureVideoUiControls(video);
+  const controls = document.createElement('div');
+  controls.className = 'printit-video-controls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', video.getAttribute('aria-label') || 'Controles de video');
+  controls.innerHTML = `
+    <button class="printit-video-toggle" type="button" aria-label="Reproducir video">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="printit-video-play" d="M8 5v14l11-7z"/>
+        <path class="printit-video-pause" d="M7 5h4v14H7zM14 5h4v14h-4z"/>
+      </svg>
+    </button>
+    <input class="printit-video-seek" type="range" min="0" max="0" step="0.1" value="0"
+      aria-label="Posición de reproducción (segundos)" disabled>
+  `;
+  const toggle = controls.querySelector('button');
+  const seek = controls.querySelector('input');
+  const abort = new AbortController();
+  const { signal } = abort;
+  printitVideoControls.set(video, { controls, abort });
+  host.classList.add('printit-video-host');
+  if (getComputedStyle(host).position === 'static') host.classList.add('printit-video-host--relative');
+  video.after(controls);
+
+  const sync = () => {
+    const playing = !video.paused && !video.ended;
+    controls.classList.toggle('is-playing', playing);
+    toggle.setAttribute('aria-label', isShowcaseDrivenGalleryVideo(video)
+      ? 'Ver video en el escaparate'
+      : (playing ? 'Pausar video' : 'Reproducir video'));
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    seek.disabled = duration <= 0;
+    seek.max = String(Math.max(0, duration));
+    seek.value = String(video.currentTime);
+  };
+  const togglePlayback = () => {
+    const clip = video.dataset.dualClip;
+    if (clip && video.dataset.printitExclusiveOff === '1') {
+      document.querySelector(`[data-dual-focus="${clip}"]`)?.click();
+    } else if (video.paused || video.ended) {
+      video.play().catch(sync);
+    } else {
+      video.pause();
+    }
+  };
+
+  controls.addEventListener('keydown', (event) => event.stopPropagation(), { signal });
+  controls.addEventListener('click', (event) => event.stopPropagation(), { signal });
+  toggle.addEventListener('click', () => {
+    if (isShowcaseDrivenGalleryVideo(video)) video.closest('.gallery-item')?.click();
+    else togglePlayback();
+  }, { signal });
+  seek.addEventListener('input', () => {
+    if (!seek.disabled) video.currentTime = Number(seek.value);
+  }, { signal });
+  video.addEventListener('click', () => {
+    if (!isShowcaseDrivenGalleryVideo(video)) togglePlayback();
+  }, { signal });
+  ['play', 'pause', 'ended', 'emptied', 'durationchange', 'timeupdate'].forEach(type => {
+    video.addEventListener(type, sync, { signal });
+  });
+  if (video.closest('#page-product .product-gallery')) {
+    window.matchMedia('(max-width: 767px)').addEventListener('change', () => {
+      if (isShowcaseDrivenGalleryVideo(video)) {
+        holdProductGalleryVideo(video);
+        video.pause();
+      }
+      sync();
+    }, { signal });
+  }
+  sync();
 }
 
 let printitVideoIo = null;
@@ -2061,7 +2139,7 @@ function holdProductGalleryVideo(video) {
   setTimeout(() => { armRedirect = true; }, 700);
 
   video.addEventListener('play', () => {
-    if (video.dataset.printitPosterBusy === '1') return;
+    if (video.dataset.printitPosterBusy === '1' || !isShowcaseDrivenGalleryVideo(video)) return;
     const src = String(video.currentSrc || video.getAttribute('src') || '').split('?')[0];
     try { video.pause(); } catch (_) {}
     if (!armRedirect || !src) return;
@@ -2172,7 +2250,6 @@ const PRINTIT_POSTER_MAX = 1;
 function videoShouldStayPausedAfterPoster(video) {
   if (!video) return false;
   if (video.dataset.printitExclusiveOff === '1') return true;
-  if (video.dataset.printitGalleryHold === '1') return true;
   return isShowcaseDrivenGalleryVideo(video);
 }
 
@@ -2354,7 +2431,6 @@ function initPrintitGalleryVideoSequences(scope = document) {
 function refreshPrintitVideoBindings(scope = document) {
   scope.querySelectorAll('video').forEach(v => {
     printitEnsureVideoUiControls(v);
-    bindPrintitVideoHoverControls(v);
     observePrintitVideoAutoplayWhenVisible(v);
   });
 }
