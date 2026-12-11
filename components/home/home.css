@@ -46,23 +46,18 @@ body.is-home-page #page-home {
   padding-bottom: clamp(24px, 3vw, 40px);
 }
 
-/* ----- Vídeo de inicio: marco 9:16 desde el póster hasta la reproducción ----- */
+/* ----- Vídeo de inicio: clip 9:16 centrado dentro del marco ampliado ----- */
 body.is-home-page .panel-left {
   background: transparent;
-  container-type: size;
 }
 
 body.is-home-page .panel-left .image-showcase {
   position: relative;
-  flex: none;
-  width: min(100%, 56.25cqh);
-  aspect-ratio: 9 / 16;
-  align-self: center;
   margin-block: auto;
   border: none;
   border-radius: 0;
   overflow: hidden;
-  background: transparent;
+  background: var(--bg-card);
   box-shadow: none;
 }
 
@@ -82,12 +77,10 @@ body.is-home-page .panel-left .image-showcase::after {
   pointer-events: none;
 }
 
-html[data-theme="light"] body.is-home-page .panel-left .image-showcase {
-  background: transparent;
-}
-
-body.is-home-page .image-showcase video#showcase-img,
-body.is-home-page .image-showcase > video {
+body.is-home-page .panel-left .image-showcase > video#showcase-img,
+body.is-home-page .panel-left .image-showcase > video {
+  width: var(--showcase-portrait-width);
+  margin: auto;
   object-fit: contain;
   object-position: center center;
   background: transparent;
