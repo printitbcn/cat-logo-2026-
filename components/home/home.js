@@ -15,22 +15,6 @@
     }
   }
 
-  function isHomeActive() {
-    return document.body.classList.contains('is-home-page');
-  }
-
-  function runShowcaseMotion() {
-    const showcase = document.getElementById('image-showcase');
-    if (!showcase) return;
-    showcase.classList.remove('home-showcase-ready');
-    if (!isHomeActive() || reduce) return;
-    // Force reflow so animation retriggers on theme/home enter
-    void showcase.offsetWidth;
-    requestAnimationFrame(() => {
-      showcase.classList.add('home-showcase-ready');
-    });
-  }
-
   function setupReveal() {
     const home = document.getElementById('page-home');
     if (!home) return;
@@ -89,29 +73,5 @@
   onReady(() => {
     setupReveal();
     bindKeyboardChips();
-    runShowcaseMotion();
-
-    // Re-run showcase motion when theme toggles (existing app.js sets data-theme)
-    const root = document.documentElement;
-    const mo = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === 'attributes' && m.attributeName === 'data-theme') {
-          runShowcaseMotion();
-          break;
-        }
-      }
-    });
-    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-
-    // Re-run when returning to home (body class toggle)
-    const bodyMo = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === 'attributes' && m.attributeName === 'class') {
-          if (isHomeActive()) runShowcaseMotion();
-          break;
-        }
-      }
-    });
-    bodyMo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   });
 })();
