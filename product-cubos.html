@@ -14,7 +14,7 @@
             var path = (location.pathname || '').toLowerCase();
             var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
             var boot = '';
-            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            if (/\/product-[^/.]+(?:\.html)?$/.test(path) || hash === 'product') boot = 'product';
             else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
             else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
             if (boot) document.documentElement.classList.add('printit-boot-' + boot);
@@ -32,7 +32,7 @@
         subcategory: 'Cubos',
         breadcrumb: 'AÉREOS - Cubo'
       };
-      window.location.hash = 'product';
+      if (!location.hash) history.replaceState(history.state, '', '#product');
     </script>
     <style>
         /* Cubo: fotos 3:4 — comparador en proporción, sin estirar ni recortar el cubo */
@@ -1186,7 +1186,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261210perf" defer></script>
+    <script src="app.js?v=20261211nav" defer></script>
 </body>
 
 </html>

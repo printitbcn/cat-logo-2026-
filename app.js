@@ -50,6 +50,7 @@ const PRINTIT_DELIVERY_VIDEO = {
   'media/aplicaciones/aereos/CIRCULARES CON LUZ print it .mov': 'media/web/aplicaciones/aereos/CIRCULARES CON LUZ print it .mp4',
   'media/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mov': 'media/web/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mp4',
   'media/aplicaciones/aereos/FRISO tecnico PRINT IT .mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
+  'media/aplicaciones/aereos/FRISO DEF MONTAJE defdef.mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
   'media/aplicaciones/aereos/FRISO DEF MONTAJE DEF BLUE .mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
   'media/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mov': 'media/web/aplicaciones/aereos/frisos-placements-pendiente.mp4',
   'media/aplicaciones/aereos/FRISOS PLACEMENTS PENDIENTE.mov': 'media/web/aplicaciones/aereos/frisos-placements-pendiente.mp4',
@@ -635,10 +636,15 @@ function goToImage(index) {
 /** Evita bucles cuando applyHashRoute() llama a showPage / goToCatalogueAll. */
 let printitApplyingHashRoute = false;
 
+/** Use the same keys for local .html pages and Vercel clean URLs. */
+function productPageFilename(pathname = window.location.pathname) {
+  const leaf = pathname.split('/').filter(Boolean).pop() || '';
+  const match = /^(product-[^/.]+)(?:\.html)?$/i.exec(leaf);
+  return match ? `${match[1].toLowerCase()}.html` : '';
+}
+
 function isDedicatedProductPageUrl() {
-  const path = window.location.pathname || '';
-  const leaf = path.split('/').filter(Boolean).pop() || '';
-  return /^product-[^/]+\.html$/i.test(leaf);
+  return Boolean(productPageFilename());
 }
 
 /** True when an <a href> can navigate without JS (not bare # / javascript:). */
@@ -649,21 +655,12 @@ function isNavigableAnchorHref(href) {
   return true;
 }
 
-function replaceAppHashForPage(pageName) {
+function setAppRoute(hash) {
+  if (printitApplyingHashRoute) return;
+  const fragment = hash ? `#${hash}` : '';
+  if (window.location.hash === fragment) return;
   const path = `${window.location.pathname}${window.location.search}`;
-  const allowed = ['home', 'catalogue', 'product', 'contact'];
-  if (!allowed.includes(pageName)) return;
-  if (pageName === 'home') {
-    if (window.location.hash) {
-      history.replaceState(null, '', path);
-    }
-    return;
-  }
-  const nextUrl = `${path}#${pageName}`;
-  const cur = `${window.location.pathname}${window.location.search}${window.location.hash || ''}`;
-  if (cur !== nextUrl) {
-    history.replaceState(null, '', nextUrl);
-  }
+  history.pushState(null, '', `${path}${fragment}`);
 }
 
 function showPage(pageName, event) {
@@ -734,7 +731,7 @@ function showPage(pageName, event) {
     /* Si hay escaparate fijo (p. ej. Rígidos showroom), no lo pisa la galería. */
     if (!fixedShowcase) {
       const productSources = getProductGallerySources();
-      const page = (window.location.pathname || '').split('/').pop() || '';
+      const page = productPageFilename();
       if (productSources.length) {
         let startIndex = 0;
         if (page === 'product-dynamic-white.html' && productSources.length > 1) {
@@ -763,8 +760,8 @@ function showPage(pageName, event) {
     initContactPageLayout();
   }
 
-  if (!printitApplyingHashRoute) {
-    replaceAppHashForPage(pageName);
+  if (pageName === 'home' || pageName === 'contact' || pageName === 'product') {
+    setAppRoute(pageName === 'home' ? '' : pageName);
   }
 
   repositionCatalogueFilterNav(pageName);
@@ -785,7 +782,7 @@ function showPage(pageName, event) {
 function getProductFallbackShowcase() {
   const fixed = String(window.PRINTIT_FIXED_SHOWCASE || '').trim();
   if (fixed) return fixed;
-  const page = (window.location.pathname || '').split('/').pop() || '';
+  const page = productPageFilename();
   if (page === 'product-dynamic-rgbw.html') return '__printit_empty__';
   if (page === 'product-dali-casambi.html') return DALI_SHOWCASE_VIDEO;
   if (page === 'product-pixel-led.html')
@@ -798,8 +795,7 @@ function getProductFallbackShowcase() {
 }
 
 function initDaliCasambiUseCaseLightbox() {
-  const page = (window.location.pathname || '').split('/').pop() || '';
-  if (page !== 'product-dali-casambi.html') return;
+  if (productPageFilename() !== 'product-dali-casambi.html') return;
   const lb = document.getElementById('dali-use-lightbox');
   const img = lb && lb.querySelector('.dali-use-lightbox-img');
   const btnClose = lb && lb.querySelector('.dali-use-lightbox-close');
@@ -846,8 +842,7 @@ function initDaliCasambiUseCaseLightbox() {
 }
 
 function initDaliCasambiSchemaShowcase() {
-  const page = (window.location.pathname || '').split('/').pop() || '';
-  if (page !== 'product-dali-casambi.html') return;
+  if (productPageFilename() !== 'product-dali-casambi.html') return;
   const schemaBlock = document.querySelector('#page-product .product-extra-schema');
   const schemaImg = schemaBlock && schemaBlock.querySelector('img');
   if (!schemaBlock || !schemaImg || schemaBlock.dataset.showcaseBound === '1') return;
@@ -926,7 +921,7 @@ function syncProductGalleryToShowcase() {
   if (!galleryItems.length && !fixedShowcase) return;
   if (!sources.length && !fixedShowcase) return;
 
-  const page = (window.location.pathname || '').split('/').pop() || '';
+  const page = productPageFilename();
   let startIndex = 0;
   if (page === 'product-dynamic-white.html' && sources.length > 1) {
     startIndex = 1;
@@ -1057,9 +1052,7 @@ function navigateToProductUrl(url) {
    * clicks stuck on index. Native browsers accept assign() here.
    */
   try {
-    const curBase = String(window.location.href || '').split('#')[0];
-    const nextBase = String(href).split('#')[0];
-    if (curBase === nextBase) return true;
+    if (String(window.location.href) === href) return true;
   } catch (_) {}
 
   if (printitNavigating) {
@@ -1416,10 +1409,10 @@ function openCatalogueCategory(category, imgSrc, label, event) {
   showPage('catalogue', null);
   const pill = document.querySelector(`.filter-pill[data-filter="${category}"]`);
   if (pill) filterCatalogue(category, pill);
-  else applyCatalogueShowcaseCarousel();
-  const slug = filterCategoryKeyToHashAnchor(category);
-  const path = `${window.location.pathname}${window.location.search}`;
-  history.replaceState(null, '', `${path}#${slug}`);
+  else {
+    applyCatalogueShowcaseCarousel();
+    setAppRoute(filterCategoryKeyToHashAnchor(category));
+  }
 }
 
 // ===== PRODUCT DETAIL =====
@@ -1467,8 +1460,7 @@ const PRODUCT_PAGE_CATALOGUE_FILTER = {
 };
 
 function highlightProductFilterPill() {
-  const page = (window.location.pathname || '').split('/').pop() || '';
-  const filter = PRODUCT_PAGE_CATALOGUE_FILTER[page];
+  const filter = PRODUCT_PAGE_CATALOGUE_FILTER[productPageFilename()];
   document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
   if (!filter) return;
   const pill = document.querySelector(`.filter-pill[data-filter="${filter}"]`);
@@ -1589,14 +1581,7 @@ function filterCatalogue(category, btn) {
     applyCatalogueShowcaseCarousel();
   }
 
-  if (!printitApplyingHashRoute) {
-    const path = `${window.location.pathname}${window.location.search}`;
-    if (category === 'all') {
-      history.replaceState(null, '', `${path}#catalogue`);
-    } else {
-      history.replaceState(null, '', `${path}#${filterCategoryKeyToHashAnchor(category)}`);
-    }
-  }
+  setAppRoute(category === 'all' ? 'catalogue' : filterCategoryKeyToHashAnchor(category));
 }
 
 /** Iconos de categoría (mismos que home Pantone): light = para dark mode, dark = para light mode. */
@@ -2823,8 +2808,13 @@ function initWhatsAppLinks(scope = document) {
   });
 }
 
+function profilePeekControl(thumb) {
+  return thumb.closest('button.sheet-profile-card') || thumb;
+}
+
 function closeProfilePeekLightbox() {
   const lb = document.getElementById('sheet-profile-peek-lightbox');
+  const wasOpen = lb && !lb.hidden;
   if (lb) {
     lb.hidden = true;
     lb.classList.remove(
@@ -2843,7 +2833,9 @@ function closeProfilePeekLightbox() {
   document.body.classList.remove('sheet-profile-peek-lightbox-open');
   document.querySelectorAll('.sheet-profile-thumb--peek.is-enlarged').forEach((thumb) => {
     thumb.classList.remove('is-enlarged');
-    thumb.setAttribute('aria-expanded', 'false');
+    const control = profilePeekControl(thumb);
+    control.setAttribute('aria-expanded', 'false');
+    if (wasOpen) control.focus({ preventScroll: true });
   });
 }
 
@@ -2939,12 +2931,12 @@ function openProfilePeekLightbox(thumb) {
   document.querySelectorAll('.sheet-profile-thumb--peek.is-enlarged').forEach((t) => {
     if (t !== thumb) {
       t.classList.remove('is-enlarged');
-      t.setAttribute('aria-expanded', 'false');
+      profilePeekControl(t).setAttribute('aria-expanded', 'false');
     }
   });
 
   thumb.classList.add('is-enlarged');
-  thumb.setAttribute('aria-expanded', 'true');
+  profilePeekControl(thumb).setAttribute('aria-expanded', 'true');
   lb.hidden = false;
   document.body.classList.add('sheet-profile-peek-lightbox-open');
   lb.querySelector('.sheet-profile-peek-lightbox__close').focus();
@@ -2957,11 +2949,16 @@ function initProfilePeekThumbs(scope = document) {
   scope.querySelectorAll('.sheet-profile-thumb--peek').forEach((thumb) => {
     if (thumb.dataset.peekBound === '1') return;
     thumb.dataset.peekBound = '1';
-    thumb.setAttribute('role', 'button');
-    thumb.setAttribute('tabindex', '0');
-    if (!thumb.getAttribute('aria-label')) {
-      thumb.setAttribute('aria-label', 'Ampliar vista técnica');
+    const control = profilePeekControl(thumb);
+    if (control === thumb) {
+      thumb.setAttribute('role', 'button');
+      thumb.setAttribute('tabindex', '0');
+      if (!thumb.hasAttribute('aria-label')) thumb.setAttribute('aria-label', 'Ampliar vista técnica');
+    } else {
+      thumb.removeAttribute('aria-expanded');
     }
+    control.setAttribute('aria-expanded', 'false');
+    control.setAttribute('aria-haspopup', 'dialog');
 
     if (!thumb.querySelector('.sheet-profile-peek-loupe')) {
       const loupe = document.createElement('span');
@@ -2982,15 +2979,12 @@ function initProfilePeekThumbs(scope = document) {
       }
     };
 
-    thumb.addEventListener('click', toggle);
-    thumb.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        toggle(e);
-      }
-      if (e.key === 'Escape') {
-        closeProfilePeekLightbox();
-      }
-    });
+    control.addEventListener('click', toggle);
+    if (control === thumb) {
+      thumb.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') toggle(e);
+      });
+    }
   });
 
   if (!document.body.dataset.profilePeekDismissBound) {
@@ -3073,7 +3067,8 @@ function initProductPageLinkNavigation() {
         const t = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
         if (!t || typeof t.closest !== 'function') return;
         const a = t.closest('a[href]');
-        if (!a || a.hasAttribute('data-printit-nav')) return;
+        if (!a || a.hasAttribute('data-printit-nav') || a.hasAttribute('download')) return;
+        if (a.target && a.target.toLowerCase() !== '_self') return;
         const raw = (a.getAttribute('href') || '').trim();
         if (!raw || raw === '#' || /^javascript:/i.test(raw)) return;
         let abs;
@@ -3082,21 +3077,20 @@ function initProductPageLinkNavigation() {
         } catch (_) {
           return;
         }
-        const leaf = (abs.pathname || '').split('/').pop() || '';
-        const sameProductPage =
-          leaf.toLowerCase() ===
-          ((window.location.pathname || '').split('/').pop() || '').toLowerCase();
+        if (abs.origin !== window.location.origin) return;
+        const leaf = abs.pathname.split('/').pop() || '';
+        const product = productPageFilename(abs.pathname);
+        const sameProductPage = product === productPageFilename();
         const hashOnlySpa =
           /^#(?:catalogue|contact|home|inicio|all|luminarias|lightbox|totems|aereos|revestimientos|rigidos)$/i.test(
             raw
           );
         const leavesToIndex =
           leaf === 'index.html' ||
+          leaf === 'index' ||
           leaf === '' ||
-          abs.pathname.endsWith('/') ||
           (sameProductPage && hashOnlySpa);
-        const isProductHop =
-          /^product-[^/]+\.html$/i.test(leaf) && !sameProductPage;
+        const isProductHop = product && !sameProductPage;
         if (!leavesToIndex && !isProductHop) return;
         e.preventDefault();
         e.stopPropagation();
@@ -3114,8 +3108,7 @@ function initPrintitIdlePrefetch() {
   const prefetch = (href) => {
     const url = String(href || '').split('#')[0].trim();
     if (!url || seen.has(url) || seen.size >= 8) return;
-    const leaf = (url.split('?')[0].split('/').pop() || '');
-    if (!/^product-[^/]+\.html$/i.test(leaf)) return;
+    if (!productPageFilename(url.split('?')[0])) return;
     seen.add(url);
     const link = document.createElement('link');
     link.rel = 'prefetch';
@@ -3299,9 +3292,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => toggleTheme());
   });
 
-  const initialHash = (window.location.hash || '').replace('#', '');
-  const dedicatedProduct = isDedicatedProductPageUrl();
-
   const catalogueRoot = document.getElementById('catalogue-list');
   if (catalogueRoot) {
     // Mark non-simple catalogue rows as detailed for filter behavior.
@@ -3313,10 +3303,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     bindCatalogueProductLinks();
     bindCatalogueHeaderToggles();
-  }
-
-  if (!initialHash && !dedicatedProduct && document.getElementById('page-home')) {
-    showPage('home', null);
   }
 
   applyHashRoute();
@@ -3363,19 +3349,21 @@ Object.assign(window, {
 function applyHashRoute() {
   printitApplyingHashRoute = true;
   try {
-    const hash = (window.location.hash || '').replace('#', '');
-    if ((hash === 'catalogue' || hash === 'all') && document.getElementById('page-catalogue')) {
+    const hash = (window.location.hash || '').slice(1).toLowerCase();
+    if (['catalogue', 'catalogo', 'catalog', 'all'].includes(hash) && document.getElementById('page-catalogue')) {
       goToCatalogueAll(null);
     } else if (isDedicatedProductPageUrl() && document.getElementById('page-product')) {
-      /* Real product-*.html fichas only — never trap index.html on #product. */
+      /* Dedicated fichas only — never trap the index on a direct #product link. */
       if (!window.PRINTIT_PRODUCT_CONTEXT) {
         window.PRINTIT_PRODUCT_CONTEXT = { ...DEFAULT_PRODUCT_CONTEXT };
       }
       showPage('product', null);
     } else if (hash === 'product' && document.getElementById('page-catalogue')) {
       goToCatalogueAll(null);
-    } else if (hash === 'contact' && document.getElementById('page-contact')) {
+    } else if ((hash === 'contact' || hash === 'contacto') && document.getElementById('page-contact')) {
       showPage('contact', null);
+    } else if ((!hash || hash === 'home' || hash === 'inicio') && document.getElementById('page-home')) {
+      showPage('home', null);
     } else if (document.getElementById('page-catalogue')) {
       const anchorToFilter = {
         luminarias: 'lluminaries',

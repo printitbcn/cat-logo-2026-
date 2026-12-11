@@ -14,7 +14,7 @@
             var path = (location.pathname || '').toLowerCase();
             var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
             var boot = '';
-            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            if (/\/product-[^/.]+(?:\.html)?$/.test(path) || hash === 'product') boot = 'product';
             else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
             else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
             if (boot) document.documentElement.classList.add('printit-boot-' + boot);
@@ -165,7 +165,7 @@
         subcategory: 'a 1 o 2 caras',
         breadcrumb: 'TÓTEMS / BACKDROPS / PHOTOCALLS - a 1 o 2 caras'
       };
-      window.location.hash = 'product';
+      if (!location.hash) history.replaceState(history.state, '', '#product');
     </script>
 </head>
 
@@ -1121,7 +1121,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261210perf" defer></script>
+    <script src="app.js?v=20261211nav" defer></script>
 </body>
 
 </html>

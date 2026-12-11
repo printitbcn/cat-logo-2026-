@@ -31,9 +31,6 @@ EXTRA_VIDEO_MAP = {
     "media/aplicaciones/luminarias/def-p100-hex-on-off.mov": (
         "media/web/aplicaciones/luminarias/on-off-s12-tecnico.mp4"
     ),
-    "media/aplicaciones/aereos/FRISO DEF MONTAJE defdef.mov": (
-        "media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4"
-    ),
     "media/aplicaciones/luminarias/ACTION DYNAMIC RGBW .mov": (
         "media/web/aplicaciones/luminarias/dynamic-rgb-gym.mp4"
     ),
@@ -194,7 +191,7 @@ def patch_html(text: str, filename: str, video_map: dict[str, str]) -> str:
         text,
         flags=re.I,
     )
-    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261210webperf', text)
+    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261211webnav', text)
     return rewrite_mov_to_web(text, video_map)
 
 
@@ -347,14 +344,21 @@ def emit_vercel_dist() -> None:
         shutil.rmtree(dist)
     dist.mkdir()
     for item in SRC.iterdir():
-        if item.name in VERCEL_DIST_SKIP:
+        if item.name in VERCEL_DIST_SKIP or item.name in SKIP_HTML:
             continue
         dest = dist / item.name
         if item.is_dir():
             shutil.copytree(
                 item,
                 dest,
-                ignore=shutil.ignore_patterns(".DS_Store", "*.mov", "*.MOV", "__pycache__"),
+                ignore=shutil.ignore_patterns(
+                ".DS_Store",
+                "*.mov",
+                "*.MOV",
+                "__pycache__",
+                "*offline*",
+                "serve-offline.*",
+            ),
             )
         elif item.is_file() and item.name != ".DS_Store":
             shutil.copy2(item, dest)

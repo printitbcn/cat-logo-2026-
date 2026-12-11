@@ -14,7 +14,7 @@
             var path = (location.pathname || '').toLowerCase();
             var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
             var boot = '';
-            if (/product-[^/]+\.html$/.test(path) || hash === 'product') boot = 'product';
+            if (/\/product-[^/.]+(?:\.html)?$/.test(path) || hash === 'product') boot = 'product';
             else if (hash === 'catalogue' || hash === 'catalogo' || hash === 'catalog') boot = 'catalogue';
             else if (hash === 'contact' || hash === 'contacto') boot = 'contact';
             if (boot) document.documentElement.classList.add('printit-boot-' + boot);
@@ -195,7 +195,7 @@
       /* Vídeo fijo en escaparate izquierdo (misma lógica que Rígidos showroom) */
       window.PRINTIT_FIXED_SHOWCASE =
         'media/aplicaciones/vestimos/VOILE TECNICO print it.mov';
-      window.location.hash = 'product';
+      if (!location.hash) history.replaceState(history.state, '', '#product');
     </script>
 </head>
 
@@ -955,7 +955,7 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20261210perf" defer></script>
+    <script src="app.js?v=20261211nav" defer></script>
     <script src="scripts/dual-video-focus.js?v=20261210poster3" defer></script>
     <script>
       (function initVoilePartsActive() {
