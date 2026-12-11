@@ -294,7 +294,7 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-custom.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
   'product-luxpanel.html': 'media/web/aplicaciones/luminarias/luxpanel-placements-soft.mp4',
   'product-lightbox-pared.html': 'media/aplicaciones/lightbox/p50-placements-update.mov',
-  'product-lightbox-pared-cortinas-led.html': 'media/aplicaciones/lightbox/p120-lightboxes-soft.mp4',
+  'product-lightbox-pared-cortinas-led.html': 'media/web/aplicaciones/lightbox/p120-lightboxes-placements.mp4',
   'product-pixel-led.html': 'media/aplicaciones/lightbox/PIXEL%20LED%20PLACEMENTS%20DEF.mp4',
   'product-lightbox-doble-cara.html': 'media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov',
   'product-dynamic-white.html': 'media/aplicaciones/lightbox/DYNAIMC%20WHITE%20PLACEMENTS%20PRINT%20IT.mov',
