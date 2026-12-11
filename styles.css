@@ -2074,11 +2074,6 @@ body.is-contact-page .app-office-contact-banner {
         flex-shrink: 0;
     }
 
-    body:has(#page-contact.active) #page-contact .footer-bar, body.is-contact-page #page-contact .footer-bar,
-    body.is-contact-page #page-contact .footer-bar {
-        display: none;
-    }
-
     body.is-contact-page #page-contact > .app-office-contact-banner,
     body:has(#page-contact.active) #page-contact > .app-office-contact-banner,
     body.is-contact-page #page-contact > .app-office-contact-banner {
@@ -7085,15 +7080,6 @@ svg.lighting-feature-badge-icon {
     min-width: 0;
 }
 
-.footer-logo {
-    height: 22px;
-    width: auto;
-    max-width: 100px;
-    object-fit: contain;
-    flex-shrink: 0;
-    opacity: 0.92;
-}
-
 .footer-bar a {
     color: var(--text-muted);
     transition: var(--transition);
@@ -8084,11 +8070,6 @@ svg.lighting-feature-badge-icon {
     .footer-bar {
         flex-wrap: wrap;
         gap: 10px;
-    }
-
-    .footer-logo {
-        height: 18px;
-        max-width: 88px;
     }
 
     .carousel-btn {
