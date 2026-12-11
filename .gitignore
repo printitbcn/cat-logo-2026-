@@ -19,6 +19,7 @@ review/data/
 _video-originals/
 revisar/
 .venv-optimize/
+.offline-cache/
 dist/
 scripts/video-optimization.log
 scripts/__pycache__/
