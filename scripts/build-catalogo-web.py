@@ -28,26 +28,9 @@ SKIP_HTML = {
     "projects.html",
 }
 
-EXTRA_VIDEO_MAP = {
-    "media/aplicaciones/luminarias/printit-luminarias-on-off-tecnico.mov": (
-        "media/web/aplicaciones/luminarias/printit-luminarias-on-off-tecnico-s12.mp4"
-    ),
-    "media/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-accion.mov": (
-        "media/web/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-accion.mp4"
-    ),
-    "media/aplicaciones/vestimos/VOILE TECNICO print it.mov": (
-        "media/web/aplicaciones/vestimos/printit-viste-voile-tecnico.mp4"
-    ),
-    "media/aplicaciones/lightbox/rigidos presentación corregido print it .mov": (
-        "media/web/aplicaciones/rigidos/printit-rigidos-presentacion.mp4"
-    ),
-    "media/aplicaciones/luminarias/TUNABLE WHITE TECHNICAL VIDEO.mov": (
-        "media/web/aplicaciones/luminarias/printit-luminarias-tunable-white-dedo.mp4"
-    ),
-    "media/aplicaciones/aereos/tecnico-cubos.mov": (
-        "media/web/aplicaciones/aereos/printit-aereos-cubos-placements.mp4"
-    ),
-}
+# Ya no quedan referencias a .mov en el catalogo (enlaces directos a MP4 en media/web/).
+# Los 5 alias antiguos (.mov que ya no existen) se retiraron el 14 dic 2026.
+EXTRA_VIDEO_MAP: dict[str, str] = {}
 
 CTA_JS = r'''
 function isSheetDownloadCta(el) {

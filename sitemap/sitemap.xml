@@ -86,11 +86,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.printitbcn.com/product-banners-y-circulares.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.printitbcn.com/product-forrado-paredes.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -101,37 +96,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.printitbcn.com/product-forrado-columnas.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.printitbcn.com/product-rigidos.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.printitbcn.com/product-impresion-uvi.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.printitbcn.com/product-barniz-drop-gloss.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.printitbcn.com/product-barniz-semi-mate.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.printitbcn.com/product-relieve-cmyk.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.printitbcn.com/product-relieve-braille.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

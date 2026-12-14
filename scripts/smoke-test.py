@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = os.environ.get("PRINTIT_SMOKE_BASE", "http://127.0.0.1:8080").rstrip("/")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
-SKIP_HTML = {"product-banners-y-circulares.html"}
+SKIP_HTML: set[str] = set()
 REQUIRED_HEADERS = (
     "X-Content-Type-Options",
     "Referrer-Policy",
