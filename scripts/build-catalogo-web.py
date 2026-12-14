@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
-DST = SRC.parent / "CATALOGO WEB"
+DST = SRC.parent / "ENTREGAS" / "WEB"
 VERCEL_DIST_SKIP = {
     ".git",
     ".vercel",
@@ -20,6 +20,7 @@ VERCEL_DIST_SKIP = {
     "node_modules",
     ".venv-optimize",
     "revisar",
+    "media revision",
     "_video-originals",
 }
 
@@ -28,23 +29,23 @@ SKIP_HTML = {
 }
 
 EXTRA_VIDEO_MAP = {
-    "media/aplicaciones/luminarias/def-p100-hex-on-off.mov": (
-        "media/web/aplicaciones/luminarias/on-off-s12-tecnico.mp4"
+    "media/aplicaciones/luminarias/printit-luminarias-on-off-tecnico.mov": (
+        "media/web/aplicaciones/luminarias/printit-luminarias-on-off-tecnico-s12.mp4"
     ),
-    "media/aplicaciones/luminarias/ACTION DYNAMIC RGBW .mov": (
-        "media/web/aplicaciones/luminarias/dynamic-rgb-gym.mp4"
+    "media/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-accion.mov": (
+        "media/web/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-accion.mp4"
     ),
     "media/aplicaciones/vestimos/VOILE TECNICO print it.mov": (
-        "media/web/aplicaciones/vestimos/voile-tecnico-def-def.mp4"
+        "media/web/aplicaciones/vestimos/printit-viste-voile-tecnico.mp4"
     ),
     "media/aplicaciones/lightbox/rigidos presentación corregido print it .mov": (
-        "media/web/aplicaciones/rigidos/rigidos-presentacion-corregida.mp4"
+        "media/web/aplicaciones/rigidos/printit-rigidos-presentacion.mp4"
     ),
     "media/aplicaciones/luminarias/TUNABLE WHITE TECHNICAL VIDEO.mov": (
-        "media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4"
+        "media/web/aplicaciones/luminarias/printit-luminarias-tunable-white-dedo.mp4"
     ),
     "media/aplicaciones/aereos/tecnico-cubos.mov": (
-        "media/web/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mp4"
+        "media/web/aplicaciones/aereos/printit-aereos-cubos-placements.mp4"
     ),
 }
 
@@ -95,11 +96,13 @@ Copia de entrega web del catálogo comercial: **solo páginas live**, vídeos en
 ## Abrir en local
 
 ```bash
-cd "CATALOGO WEB"
+cd "ENTREGAS/WEB"   # o la carpeta «CATALOGO WEB» (enlace a la misma)
 ./scripts/serve-lan.sh
 ```
 
 Abre `http://127.0.0.1:8080/` (o la IP LAN que imprima el script). Usa **http**, no https.
+
+En Brochure 2026, `CATALOGO WEB` es un enlace a `ENTREGAS/WEB`. Fuente de verdad: `PRINT-IT-PROP-CATALOGO` → sync con este script.
 
 ## Qué incluye
 
@@ -203,12 +206,13 @@ def load_video_map(app_text: str) -> dict[str, str]:
 
 
 def patch_app_js(text: str) -> str:
-    closing = "  'media/aplicaciones/vestimos/Viste tu espacio 2.0.mov': 'media/web/aplicaciones/vestimos/viste-tu-espacio-2.0.mp4',\n};"
     extra_lines = [f"  {src!r}: {dst!r}," for src, dst in EXTRA_VIDEO_MAP.items() if src not in text]
-    if extra_lines and closing in text:
-        text = text.replace(closing, closing[:-3] + "\n" + "\n".join(extra_lines) + "\n};", 1)
-    elif extra_lines:
-        raise SystemExit("PRINTIT_DELIVERY_VIDEO closing block not found in app.js")
+    if extra_lines:
+        start = text.find("const PRINTIT_DELIVERY_VIDEO = {")
+        if start < 0:
+            raise SystemExit("PRINTIT_DELIVERY_VIDEO block not found in app.js")
+        end = text.find("};", start)
+        text = text[:end] + "\n".join(extra_lines) + "\n" + text[end:]
 
     if "function initSheetDownloadToContact(" not in text:
         fn_needle = "function initProductSheetDownloadCtaRow(scope = document) {"

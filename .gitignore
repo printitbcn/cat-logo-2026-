@@ -18,6 +18,7 @@ review/data/
 # Backups / cuarentena local (pesado; no versionar)
 _video-originals/
 revisar/
+media revision/
 .venv-optimize/
 .offline-cache/
 dist/
@@ -41,3 +42,8 @@ bodegones indice /
 bodegones indice  copia/
 miniaturas.zip
 AUDIT-DIAGNOSIS.md
+
+# Revisión / copias locales (14 dic 2026)
+Paginas LIVE/
+REVISION (no borrar)/
+_revision/

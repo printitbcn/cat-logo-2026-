@@ -14,7 +14,7 @@ When the user says **lift project** (or clearly the same intent: levantar el pro
 1. Run the static server **in the background** (the script does not exit):
 
 ```bash
-cd "/Users/printitprojects/Desktop/PRINT-IT-PROP-CATALOGO"
+cd "/Users/printitprojects/Desktop/STEPH - PRINT IT/Design & Web/Brochure 2026 /PRINT-IT-PROP-CATALOGO"
 ./scripts/serve-lan.sh
 ```
 

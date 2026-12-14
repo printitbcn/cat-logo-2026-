@@ -1,0 +1,26 @@
+PRINT-IT-PROP-CATALOGO - base del catálogo (futura versión PENDRIVE)
+Actualizado: 14 dic 2026
+
+Qué hay en esta carpeta
+-----------------------
+index.html          Inicio / Aplicaciones / Contacto
+product-*.html      Páginas de producto
+app.js / styles.css Lógica y estilos
+components/home/    Piezas de la home
+media/              Imágenes, vídeos (media/web = MP4), fichas PDF (media/fichas), perfiles, marca
+miniaturas/         Miniaturas de filtros
+sitemap/            Mapa del sitio
+scripts/            build-catalogo-web.py (genera la versión WEB en ../ENTREGAS/WEB y la usa Vercel),
+                    serve-lan.sh / serve-dev.py (servidor local), smoke-test.py, dual-video-focus.js
+vercel.json / package.json   Publicación web
+
+Lo que NO es catálogo
+---------------------
+Todo lo retirado está en:  ../REVISION (no borrar)/de PRINT-IT-PROP-CATALOGO/
+(media revision, Paginas LIVE, capturas, scripts de un solo uso, copia del código antes de la limpieza).
+La lista de cada movimiento está en ../REVISION (no borrar)/_MOVIMIENTOS.txt
+
+Versiones finales
+-----------------
+../ENTREGAS/PENDRIVE   versión para clientes (offline, WELCOME y fichas técnicas)
+../ENTREGAS/WEB        versión web (sin fichas técnicas)

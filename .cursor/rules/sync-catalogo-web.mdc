@@ -3,13 +3,16 @@ description: Mirror catalog changes into CATALOGO WEB; ficha técnica → Contac
 alwaysApply: true
 ---
 
-# Sync to CATALOGO WEB
+# Sync to CATALOGO WEB (ENTREGAS/WEB)
 
-This repo (`PRINT-IT-PROP-CATALOGO`) is the working catalog. **CATALOGO WEB** is the web copy. After a change here that affects pages, styles, scripts, or media, apply it to CATALOGO WEB **in the same turn**.
+> PROP es la versión editada/mejorada. WEB debe ser la misma (salvo ficha→Contacto y sin .mov). Tras cambios en PROP, sync a WEB.
+
+This repo (`PRINT-IT-PROP-CATALOGO`) is the working catalog (edited/improved source). **ENTREGAS/WEB** (= symlink `CATALOGO WEB`) is the matching web copy.
 
 ## Destination
 
-`/Users/printitprojects/Desktop/STEPH - PRINT IT/Design & Web/Brochure 2026 /CATALOGO WEB`
+`/Users/printitprojects/Desktop/STEPH - PRINT IT/Design & Web/Brochure 2026 /ENTREGAS/WEB`  
+(también accesible como `…/CATALOGO WEB` → symlink)
 
 ```bash
 python3 scripts/build-catalogo-web.py --sync

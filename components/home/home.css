@@ -77,11 +77,17 @@ body.is-home-page .panel-left .image-showcase::after {
   pointer-events: none;
 }
 
+/* Welcome / intro: llena toda la caja del escaparate (sin bandas laterales). */
 body.is-home-page .panel-left .image-showcase > video#showcase-img,
 body.is-home-page .panel-left .image-showcase > video {
-  width: var(--showcase-portrait-width);
-  margin: auto;
-  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
   object-position: center center;
   background: transparent;
 }

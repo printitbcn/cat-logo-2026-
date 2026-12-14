@@ -28,77 +28,23 @@
 })();
 
 // ===== IMAGE CAROUSEL =====
-const HOME_CAROUSEL_IMAGE = 'media/WELCOME PRINT IT VIDEO .mov';
+const HOME_CAROUSEL_IMAGE = 'media/web/brand/printit-brand-welcome.mp4';
 /** Velocidad lenta del vídeo intro de home (1 = normal). */
 const HOME_SHOWCASE_PLAYBACK_RATE = 0.5;
 let carouselImages = [HOME_CAROUSEL_IMAGE];
 const CATALOGUE_SHOWCASE_IMAGE =
-  'media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png';
-const AERIS_SHOWCASE_IMAGE = 'media/aplicaciones/aereos/exteirior-cubo.jpg';
-const PRODUCT_SHOWCASE_IMAGE = 'media/brand/products/luminaria-p100.png';
-const DALI_SHOWCASE_VIDEO = 'media/aplicaciones/luminarias/dimmer-def-def-def.mp4';
-const CONTACT_SHOWCASE_IMAGE = 'media/brand/products/showroom-indu-2.jpg';
+  'media/aplicaciones/totems/printit-totems-backdrops-con-luz.png';
+const AERIS_SHOWCASE_IMAGE = 'media/aplicaciones/aereos/printit-aereos-cubo-exterior.jpg';
+const PRODUCT_SHOWCASE_IMAGE = 'media/brand/products/printit-brand-luminaria-p100.png';
+const DALI_SHOWCASE_VIDEO = 'media/web/aplicaciones/luminarias/printit-luminarias-dimmer-showcase.mp4';
+const CONTACT_SHOWCASE_IMAGE = 'media/brand/products/printit-brand-showroom-indu.jpg';
 let currentImageIndex = 0;
 const FIXED_SHOWCASE_LABEL = 'MAKE AN IMPRESSION';
 /** Cache bust para imágenes/vídeos en móvil (Safari cachea agresivamente sin query). */
 const PRINTIT_MEDIA_CACHE = '20261210perf';
-const HOME_SHOWCASE_POSTER = 'media/web/brand/welcome-print-it-poster.webp';
+const HOME_SHOWCASE_POSTER = 'media/web/brand/printit-brand-welcome-poster.webp';
 /** Copias de entrega 1080p. Los másteres originales no se tocan. */
 const PRINTIT_DELIVERY_VIDEO = {
-  'media/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mov': 'media/web/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mp4',
-  'media/aplicaciones/aereos/CIRCULAR SIN LUZ PLACEMENTS PRINT IT.mp4': 'media/web/aplicaciones/aereos/CIRCULAR SIN LUZ PLACEMENTS PRINT IT.mp4',
-  'media/aplicaciones/aereos/CIRCULARES CON LUZ print it .mov': 'media/web/aplicaciones/aereos/CIRCULARES CON LUZ print it .mp4',
-  'media/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mov': 'media/web/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mp4',
-  'media/aplicaciones/aereos/FRISO tecnico PRINT IT .mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
-  'media/aplicaciones/aereos/FRISO DEF MONTAJE defdef.mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
-  'media/aplicaciones/aereos/FRISO DEF MONTAJE DEF BLUE .mov': 'media/web/aplicaciones/aereos/friso-def-montaje-blue.mp4',
-  'media/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mov': 'media/web/aplicaciones/aereos/frisos-placements-pendiente.mp4',
-  'media/aplicaciones/aereos/FRISOS PLACEMENTS PENDIENTE.mov': 'media/web/aplicaciones/aereos/frisos-placements-pendiente.mp4',
-  'media/aplicaciones/aereos/TECNICO AEREO P36 M1614.mov': 'media/web/aplicaciones/aereos/aereo-p36-red.mp4',
-  'media/aplicaciones/aereos/aereo p36 RED.mov': 'media/web/aplicaciones/aereos/aereo-p36-red.mp4',
-  'media/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mov': 'media/web/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mp4',
-  'media/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mov': 'media/web/aplicaciones/lightbox/luxpanel-tecnico-soft.mp4',
-  'media/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4': 'media/web/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4',
-  'media/aplicaciones/lightbox/lightbox PIXEL LED TECNICO.mov': 'media/web/aplicaciones/lightbox/lightbox PIXEL LED TECNICO.mp4',
-  'media/aplicaciones/lightbox/lightbox a pared p50 s12.mov': 'media/web/aplicaciones/lightbox/lightbox a pared p50 s12.mp4',
-  'media/aplicaciones/lightbox/lightbox-tecnico-doble-cara.mov': 'media/web/aplicaciones/lightbox/lightbox-tecnico-doble-cara.mp4',
-  'media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov': 'media/web/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mp4',
-  'media/aplicaciones/lightbox/p50-placements-update.mov': 'media/web/aplicaciones/lightbox/p50-placements-update.mp4',
-  'media/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mov': 'media/web/aplicaciones/lightbox/lightbox-a-pared-short-l6.mp4',
-  'media/aplicaciones/lightbox/LIGHTBOX A PARED SHORT L6.mov': 'media/web/aplicaciones/lightbox/lightbox-a-pared-short-l6.mp4',
-  'media/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mov': 'media/web/aplicaciones/luminarias/dynamic-rgb-gym.mp4',
-  'media/aplicaciones/luminarias/DYNAMIC RGB GYM .mov': 'media/web/aplicaciones/luminarias/dynamic-rgb-gym.mp4',
-  'media/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mov': 'media/web/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mp4',
-  'media/aplicaciones/luminarias/DYNAMIC RGBw/Tecnico Dynamic RGB.mov': 'media/web/aplicaciones/luminarias/DYNAMIC RGBw/tecnico-dynamic-rgb.mp4',
-  'media/aplicaciones/luminarias/TECH DYNAMIC RGB.mov': 'media/web/aplicaciones/luminarias/tech-dynamic-rgb.mp4',
-  'media/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mov': 'media/web/aplicaciones/luminarias/on-off-s12-tecnico.mp4',
-  'media/aplicaciones/luminarias/LUMINARIA SUSPENDIDA ON OFF s12.mov': 'media/web/aplicaciones/luminarias/on-off-s12-suspendida.mp4',
-  'media/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mov': 'media/web/aplicaciones/luminarias/luxpanel-placements-soft.mp4',
-  'media/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mov': 'media/web/aplicaciones/luminarias/tunable-square-round.mp4',
-  'media/aplicaciones/luminarias/TUNABLE SQUARE ROUND.mov': 'media/web/aplicaciones/luminarias/tunable-square-round.mp4',
-  'media/aplicaciones/luminarias/dimmer-def-def-def.mp4': 'media/web/aplicaciones/luminarias/dimmer-def-def-def.mp4',
-  'media/aplicaciones/luminarias/Dimmer placements DEF .mov': 'media/web/aplicaciones/luminarias/dimmer-placements-def.mp4',
-  'media/aplicaciones/luminarias/tunable-dedo-arreglo.mov': 'media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4',
-  'media/aplicaciones/luminarias/Luminaria tunable white S TW18.mov': 'media/web/aplicaciones/luminarias/tunable-white-s-tw18.mp4',
-  'media/aplicaciones/rigidos/Nyala rectificado presenta.mov': 'media/web/aplicaciones/rigidos/Nyala rectificado presenta.mp4',
-  'media/aplicaciones/totems/totem dynamic white p120.mov': 'media/web/aplicaciones/totems/totem dynamic white p120.mp4',
-  'media/aplicaciones/totems/totem sin lux TECNICO .mov': 'media/web/aplicaciones/totems/totem sin lux TECNICO .mp4',
-  'media/aplicaciones/totems/totem-placements.mov': 'media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4',
-  'media/aplicaciones/totems/totems sin luz DE MOM.mov': 'media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4',
-  'media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov': 'media/web/aplicaciones/vestimos/viste tu espacio PRINT IT.mp4',
-  'media/aplicaciones/vestimos/DRESS SPACE 1.0.mov': 'media/web/aplicaciones/vestimos/dress-space-1.0.mp4',
-  'media/aplicaciones/vestimos/voile-tecnico-def-def.mov': 'media/web/aplicaciones/vestimos/voile-tecnico-def-def.mp4',
-  'media/aplicaciones/vestimos/voile-top.mov': 'media/web/aplicaciones/vestimos/voile-top.mp4',
-  'media/aplicaciones/vestimos/VOILE top cut.mov': 'media/web/aplicaciones/vestimos/voile-top-cut.mp4',
-  'media/aplicaciones/custOM PIXEL .mov': 'media/web/aplicaciones/custom-pixel.mp4',
-  'media/aplicaciones/luminarias/CUSTOM PASTILLA GRANDE .mov': 'media/web/aplicaciones/luminarias/custom-pastilla-grande.mp4',
-  'media/luminaria Tecnico Tunable white .mov': 'media/web/aplicaciones/luminarias/luminaria-tecnico-tunable-white.mp4',
-  'media/Luminaria Tecnico On off- s12 .mov': 'media/web/aplicaciones/luminarias/luminaria-tecnico-on-off-s12.mp4',
-  'media/aplicaciones/luminarias/Luminaria placements Dynamic RGBW.mov': 'media/web/aplicaciones/luminarias/luminaria-placements-dynamic-rgbw.mp4',
-  'media/AEREO Cubo tecnico def.mov': 'media/web/aplicaciones/aereos/aereo-cubo-tecnico-def.mp4',
-  'media/AEREO Cubos placements def.mov': 'media/web/aplicaciones/aereos/aereo-cubos-placements-def.mp4',
-  'media/WELCOME PRINT IT VIDEO .mov': 'media/web/brand/welcome-print-it-video.mp4',
-  'media/aplicaciones/vestimos/Viste tu espacio 2.0.mov': 'media/web/aplicaciones/vestimos/viste-tu-espacio-2.0.mp4',
 };
 
 let catalogueCarouselTimer = null;
@@ -125,16 +71,16 @@ function printitPreferWebpPath(path) {
   if (!/\.(png|jpe?g)$/i.test(path)) return path;
   if (
     /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(png|jpe?g)$/i.test(path) ||
-    /logo-oficial\.png$/i.test(path) ||
-    /full-logo-black\.png$/i.test(path) ||
-    /luminaria-indice\.png$/i.test(path) ||
-    /lightbox-miniatura\.png$/i.test(path) ||
-    /voile-miniatura\.png$/i.test(path) ||
+    /printit-brand-logo-oficial\.png$/i.test(path) ||
+    /printit-brand-logo-full-black\.png$/i.test(path) ||
+    /printit-luminarias-indice\.png$/i.test(path) ||
+    /printit-lightbox-miniatura\.webp$/i.test(path) || /printit-lightbox-miniatura\.png$/i.test(path) ||
+    /printit-viste-voile-miniatura\.webp$/i.test(path) || /printit-viste-voile-miniatura\.png$/i.test(path) ||
     /rigidos-miniatura\.jpe?g$/i.test(path) ||
     /totems\/2\.jpe?g$/i.test(path) ||
-    /exteirior-cubo\.jpe?g$/i.test(path) ||
-    /exterior-on-off-p100\.png$/i.test(path) ||
-    /interior-on-off-p100\.png$/i.test(path) ||
+    /printit-aereos-cubo-exterior\.jpe?g$/i.test(path) ||
+    /printit-luminarias-on-off-exterior\.png$/i.test(path) ||
+    /printit-luminarias-on-off-interior\.png$/i.test(path) ||
     /luminaria-showroom-1\.jpe?g$/i.test(path) ||
     /(^|\/)miniaturas\/[^/]+$/i.test(path)
   ) {
@@ -163,55 +109,66 @@ function withPrintitMediaCache(url) {
   if (/TUNABLE WHITE TECHNICAL VIDEO\.mov$/i.test(path)) {
     return `${file}?v=20261202tunable`;
   }
-  if (/on-off-s12-tecnico\.mp4$/i.test(file) || /on-off-s12-tecnico\.mp4$/i.test(path)) {
+  if (/printit-luminarias-on-off-tecnico-s12\.mp4$/i.test(file) || /printit-luminarias-on-off-tecnico-s12\.mp4$/i.test(path)) {
     return `${file}?v=20261210onoffXfade`;
   }
-  if (/on-off-s12-suspendida\.mp4$/i.test(file) || /LUMINARIA SUSPENDIDA ON OFF s12\.mov$/i.test(path)) {
+  if (/printit-luminarias-on-off-suspendida\.mp4$/i.test(file) || /LUMINARIA SUSPENDIDA ON OFF s12\.mov$/i.test(path)) {
     return `${file}?v=20261210suspendida`;
   }
-  if (/dimmer-placements-def\.mp4$/i.test(file) || /Dimmer placements DEF \.mov$/i.test(path)) {
+  if (/printit-luminarias-dimmer-placements\.mp4$/i.test(file) || /Dimmer placements DEF \.mov$/i.test(path)) {
     return `${file}?v=20261210dimmerPl`;
   }
-  if (/tunable-white-s-tw18\.mp4$/i.test(file) || /Luminaria tunable white S TW18\.mov$/i.test(path)) {
+  if (/printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) || /Luminaria tunable white S TW18\.mov$/i.test(path)) {
     return `${file}?v=20261210tw18`;
   }
-  if (/tecnico-dynamic-rgb\.mp4$/i.test(file) || /Tecnico Dynamic RGB\.mov$/i.test(path)) {
+  if (/printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) || /Tecnico Dynamic RGB\.mov$/i.test(path)) {
     return `${file}?v=20261210rgbTec`;
   }
-  if (/tech-dynamic-rgb\.mp4$/i.test(file) || /TECH DYNAMIC RGB\.mov$/i.test(path)) {
+  if (/printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) || /TECH DYNAMIC RGB\.mov$/i.test(path)) {
     return `${file}?v=20261210techRgb`;
   }
-  if (/custom-pixel\.mp4$/i.test(file) || /custOM PIXEL \.mov$/i.test(path)) {
+  if (/printit-luminarias-custom-pixel\.mp4$/i.test(file) || /custOM PIXEL \.mov$/i.test(path)) {
     return `${file}?v=20261210customPx`;
   }
-  if (/custom-pastilla-grande\.mp4$/i.test(file) || /CUSTOM PASTILLA GRANDE \.mov$/i.test(path)) {
+  if (/printit-luminarias-custom-pastilla\.mp4$/i.test(file) || /CUSTOM PASTILLA GRANDE \.mov$/i.test(path)) {
     return `${file}?v=20261210pastilla`;
   }
-  if (/indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png)$/i.test(file) || /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png)$/i.test(path)) {
-    return `${file}?v=20261210indiceHQ`;
+  if (
+    /printit-aplicaciones-indice\.(jpe?g|webp|png)$/i.test(file) ||
+    /printit-(luminarias|lightbox|totems|aereos|viste|rigidos)-indice\.(jpe?g|webp|png)$/i.test(file) ||
+    /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png|webp)$/i.test(file) ||
+    /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png|webp)$/i.test(path)
+  ) {
+    return `${file}?v=20261214indiceFullFrame`;
   }
-  if (/luminaria-tecnico-tunable-white\.mp4$/i.test(file) || /luminaria Tecnico Tunable white \.mov$/i.test(path)) {
+  if (/printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) || /luminaria Tecnico Tunable white \.mov$/i.test(path)) {
     return `${file}?v=20261210twTec`;
   }
-  if (/luminaria-tecnico-on-off-s12\.mp4$/i.test(file) || /Luminaria Tecnico On off- s12 \.mov$/i.test(path)) {
+  if (/printit-luminarias-on-off-tecnico\.mp4$/i.test(file) || /Luminaria Tecnico On off- s12 \.mov$/i.test(path)) {
     return `${file}?v=20261210onoffTec`;
   }
-  if (/luminaria-placements-dynamic-rgbw\.mp4$/i.test(file) || /Luminaria placements Dynamic RGBW\.mov$/i.test(path)) {
-    return `${file}?v=20261210rgbPl`;
+  if (/printit-luminarias-dynamic-rgbw-accion\.mp4$/i.test(file) || /action-dynamic-rgbw\.mov$/i.test(path)) {
+    return `${file}?v=20261214rgbAccion`;
   }
-  if (/aereo-cubo-tecnico-def\.mp4$/i.test(file) || /AEREO Cubo tecnico def\.mov$/i.test(path)) {
+  if (
+    /printit-luminarias-dynamic-rgbw-placements(-alt)?\.mp4$/i.test(file) ||
+    /Luminaria placements Dynamic RGBW\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261214rgbPl`;
+  }
+  if (/printit-aereos-cubo-tecnico\.mp4$/i.test(file) || /AEREO Cubo tecnico def\.mov$/i.test(path)) {
     return `${file}?v=20261210cuboTec`;
   }
-  if (/aereo-cubos-placements-def\.mp4$/i.test(file) || /AEREO Cubos placements def\.mov$/i.test(path)) {
+  if (/printit-aereos-cubos-placements-alt\.mp4$/i.test(file) || /AEREO Cubos placements def\.mov$/i.test(path)) {
     return `${file}?v=20261210cuboPl`;
   }
-  if (/welcome-print-it-video\.mp4$/i.test(file) || /WELCOME PRINT IT VIDEO \.mov$/i.test(path)) {
+  if (/printit-brand-welcome\.mp4$/i.test(file) || /WELCOME PRINT IT VIDEO \.mov$/i.test(path)) {
     return `${file}?v=20261211welcomeToPrintIt`;
   }
-  if (/viste-tu-espacio-2\.0\.mp4$/i.test(file) || /Viste tu espacio 2\.0\.mov$/i.test(path)) {
+  if (/printit-viste-aplicacion-v2\.mp4$/i.test(file) || /Viste tu espacio 2\.0\.mov$/i.test(path)) {
     return `${file}?v=20261210viste20`;
   }
-  if (/welcome-print-it-poster\.webp$/i.test(file)) {
+  if (/printit-brand-welcome-poster\.webp$/i.test(file)) {
     return `${file}?v=20261211welcomeToPrintIt`;
   }
   if (/\.webp$/i.test(file)) {
@@ -290,28 +247,28 @@ function bustPrintitGalleryMediaCache() {
  * Solo clips que están ahora en la galería de la ficha. Sin fotos.
  */
 const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
-  'product-on-off.html': 'media/aplicaciones/luminarias/on-off-4k-action.mp4',
-  'product-tunable-white.html': 'media/aplicaciones/luminarias/tunable-action-def-916.mp4',
-  'product-dali-casambi.html': 'media/aplicaciones/luminarias/dimmer-def-def-def.mp4',
-  'product-dynamic-rgbw.html': 'media/aplicaciones/luminarias/ACTION%20DYNAMIC%20RGBW%20.mov',
-  'product-custom.html': 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4',
-  'product-luxpanel.html': 'media/web/aplicaciones/luminarias/luxpanel-placements-soft.mp4',
-  'product-lightbox-pared.html': 'media/aplicaciones/lightbox/p50-placements-update.mov',
-  'product-lightbox-pared-cortinas-led.html': 'media/web/aplicaciones/lightbox/p120-lightboxes-placements-def.mp4',
-  'product-pixel-led.html': 'media/aplicaciones/lightbox/PIXEL%20LED%20PLACEMENTS%20DEF.mp4',
-  'product-lightbox-doble-cara.html': 'media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov',
-  'product-dynamic-white.html': 'media/web/aplicaciones/lightbox/lightbox-dynamic-placements-2.mp4',
-  'product-sin-luz.html': 'media/web/aplicaciones/totems/totems-sin-luz-de-mom.mp4',
-  'product-cubos.html': 'media/aplicaciones/aereos/CUBOS%20PLACEMENTS%20PRINT%20IT.mov',
-  'product-circulares-sin-luz.html': 'media/aplicaciones/aereos/CIRCULAR%20SIN%20LUZ%20PLACEMENTS%20PRINT%20IT.mp4',
-  'product-forrado-paredes.html': 'media/aplicaciones/vestimos/Viste tu espacio 2.0.mov',
-  'product-voile.html': 'media/web/aplicaciones/vestimos/voile-top-cut.mp4',
-  'product-rigidos.html': 'media/aplicaciones/rigidos/Nyala%20rectificado%20presenta.mov'
+  'product-on-off.html': 'media/aplicaciones/luminarias/printit-luminarias-on-off-accion.mp4',
+  'product-tunable-white.html': 'media/aplicaciones/luminarias/printit-luminarias-tunable-white-accion.mp4',
+  'product-dali-casambi.html': 'media/web/aplicaciones/luminarias/printit-luminarias-dimmer-showcase.mp4',
+  'product-dynamic-rgbw.html': 'media/web/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-accion.mp4',
+  'product-custom.html': 'media/aplicaciones/luminarias/printit-luminarias-custom-led-dynamic.mp4',
+  'product-luxpanel.html': 'media/web/aplicaciones/luminarias/printit-luminarias-luxpanel-placements.mp4',
+  'product-lightbox-pared.html': 'media/web/aplicaciones/lightbox/printit-lightbox-p50-placements.mp4',
+  'product-lightbox-pared-cortinas-led.html': 'media/web/aplicaciones/lightbox/printit-lightbox-p120-placements.mp4',
+  'product-pixel-led.html': 'media/web/aplicaciones/lightbox/printit-lightbox-pixel-led-placements.mp4',
+  'product-lightbox-doble-cara.html': 'media/web/aplicaciones/lightbox/printit-lightbox-doble-cara-placements.mp4',
+  'product-dynamic-white.html': 'media/web/aplicaciones/lightbox/printit-lightbox-dynamic-white-placements.mp4',
+  'product-sin-luz.html': 'media/web/aplicaciones/totems/printit-totems-sin-luz-placements.mp4',
+  'product-cubos.html': 'media/web/aplicaciones/aereos/printit-aereos-cubos-placements.mp4',
+  'product-circulares-sin-luz.html': 'media/web/aplicaciones/aereos/printit-aereos-circular-sin-luz-placements.mp4',
+  'product-forrado-paredes.html': 'media/web/aplicaciones/vestimos/printit-viste-aplicacion-v2.mp4',
+  'product-voile.html': 'media/web/aplicaciones/vestimos/printit-viste-voile-top.mp4',
+  'product-rigidos.html': 'media/web/aplicaciones/rigidos/printit-rigidos-nyala-presentacion.mp4'
 };
 
 let showcaseLastCleanSrc = '';
 
-const ONOFF_CORRECTED_MOV_POSTER = 'media/aplicaciones/luminarias/exterior-on-off-p100.png';
+const ONOFF_CORRECTED_MOV_POSTER = 'media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.png';
 const PROFILE_IMAGE_OVERRIDES = {
   P120: 'media/perfiles/p120.png',
   P30: 'media/perfiles/p30.png',
@@ -791,11 +748,11 @@ function getProductFallbackShowcase() {
   if (page === 'product-dynamic-rgbw.html') return '__printit_empty__';
   if (page === 'product-dali-casambi.html') return DALI_SHOWCASE_VIDEO;
   if (page === 'product-pixel-led.html')
-    return 'media/aplicaciones/luminarias/special-project-led-dynamic.mp4';
+    return 'media/aplicaciones/luminarias/printit-luminarias-custom-led-dynamic.mp4';
   if (page === 'product-tunable-white.html')
-    return 'media/aplicaciones/luminarias/tunable-action-def-916.mp4';
+    return 'media/aplicaciones/luminarias/printit-luminarias-tunable-white-accion.mp4';
   if (page === 'product-rigidos.html')
-    return 'media/web/aplicaciones/rigidos/rigidos-presentacion-corregida.mp4';
+    return 'media/web/aplicaciones/rigidos/printit-rigidos-presentacion.mp4';
   return PRODUCT_SHOWCASE_IMAGE;
 }
 
@@ -1296,13 +1253,13 @@ function startCatalogueCarouselAutoplay() {
 }
 
 const CATALOGUE_INDEX_STILLS = {
-  all: 'media/aplicaciones/indice-aplicaciones.jpg',
-  lluminaries: 'media/aplicaciones/luminarias/indice-stand.png',
-  lightbox: 'media/aplicaciones/lightbox/indice-lightbox.png',
-  totems: 'media/aplicaciones/totems/indice-totems.png',
-  aeris: 'media/aplicaciones/aereos/indice-aereos.png',
-  vesteix: 'media/aplicaciones/vestimos/indice-vesteix.png',
-  rigids: 'media/aplicaciones/rigidos/indice-rigidos.png'
+  all: 'media/aplicaciones/printit-aplicaciones-indice.webp',
+  lluminaries: 'media/aplicaciones/luminarias/printit-luminarias-indice.webp',
+  lightbox: 'media/aplicaciones/lightbox/printit-lightbox-indice.webp',
+  totems: 'media/aplicaciones/totems/printit-totems-indice.webp',
+  aeris: 'media/aplicaciones/aereos/printit-aereos-indice.webp',
+  vesteix: 'media/aplicaciones/vestimos/printit-viste-indice.webp',
+  rigids: 'media/aplicaciones/rigidos/printit-rigidos-indice.webp'
 };
 const CATALOGUE_INDEX_STILL_DEFAULT = CATALOGUE_INDEX_STILLS.all;
 
@@ -1597,12 +1554,12 @@ function filterCatalogue(category, btn) {
 
 /** Miniaturas de alta densidad con el encuadre ya aplicado, iguales en ambos temas. */
 const FILTER_CATEGORY_THUMBS = {
-  lluminaries: 'miniaturas/filtros/luminarias.png',
-  lightbox: 'miniaturas/filtros/lightbox.png',
-  totems: 'miniaturas/filtros/totems.png',
-  aeris: 'miniaturas/filtros/aereos.png',
-  vesteix: 'miniaturas/filtros/viste-tu-espacio.png',
-  rigids: 'miniaturas/filtros/rigidos.png'
+  lluminaries: 'miniaturas/filtros/printit-filtro-luminarias.png',
+  lightbox: 'miniaturas/filtros/printit-filtro-lightbox.png',
+  totems: 'miniaturas/filtros/printit-filtro-totems.png',
+  aeris: 'miniaturas/filtros/printit-filtro-aereos.png',
+  vesteix: 'miniaturas/filtros/printit-filtro-viste.png',
+  rigids: 'miniaturas/filtros/printit-filtro-rigidos.png'
 };
 
 function buildFilterCategoryIconMarkup(filter) {
@@ -1742,8 +1699,8 @@ function selectVariant(profile, _el) {
 
 // ===== TEMA CLARO / OSCURO =====
 const THEME_STORAGE_KEY = 'printit-theme';
-const NAV_LOGO_DARK_MODE_SRC = 'media/brand/logo-oficial.png';
-const NAV_LOGO_LIGHT_MODE_SRC = 'media/brand/full-logo-black.png';
+const NAV_LOGO_DARK_MODE_SRC = 'media/brand/printit-brand-logo-oficial.png';
+const NAV_LOGO_LIGHT_MODE_SRC = 'media/brand/printit-brand-logo-full-black.png';
 
 function applyTheme(theme) {
   const isLight = theme === 'light';
