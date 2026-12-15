@@ -136,7 +136,7 @@ function withPrintitMediaCache(url) {
     /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png|webp)$/i.test(file) ||
     /indice-(aplicaciones|stand|lightbox|totems|aereos|vesteix|rigidos)\.(jpe?g|png|webp)$/i.test(path)
   ) {
-    return `${file}?v=20261214indiceFullFrame`;
+    return `${file}?v=20261214indiceRgbMax`;
   }
   if (/printit-luminarias-on-off-tecnico\.mp4$/i.test(file) || /Luminaria Tecnico On off- s12 \.mov$/i.test(path)) {
     return `${file}?v=20261210onoffTec`;
