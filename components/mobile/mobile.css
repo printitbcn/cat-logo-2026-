@@ -781,14 +781,24 @@
     margin-inline: auto;
   }
 
-  /* Filter thumbs: avoid empty/? circles when image fails */
+  /* Filter thumbs: hide broken img (Safari ?) instead of forcing it visible */
   #catalogue-filter-nav .filter-pill-thumb {
     overflow: hidden;
     background: #111;
   }
 
   #catalogue-filter-nav .filter-pill-thumb-img {
-    display: block !important;
+    opacity: 1 !important;
+  }
+
+  #catalogue-filter-nav .filter-pill-thumb.is-thumb-missing .filter-pill-thumb-img,
+  #catalogue-filter-nav .filter-pill-thumb-img[style*="display: none"] {
+    display: none !important;
+  }
+
+  /* Catalogue hero: keep stills visible even during crossfade (incoming lacks #id) */
+  body.is-catalogue-page .panel-left .image-showcase img,
+  body:has(#page-catalogue.active) .panel-left .image-showcase img {
     opacity: 1 !important;
   }
 

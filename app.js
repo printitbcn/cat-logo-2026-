@@ -540,6 +540,31 @@ function updateShowcaseImage(src, label) {
     window.setTimeout(arm, 1200);
     incoming.play().catch(() => {});
   } else if (incoming.tagName === 'IMG') {
+    incoming.addEventListener(
+      'error',
+      () => {
+        const cur = String(incoming.getAttribute('src') || '').split('?')[0];
+        if (!incoming.dataset.stillFb && /\.webp$/i.test(cur)) {
+          incoming.dataset.stillFb = '1';
+          incoming.src = withPrintitMediaCache(cur.replace(/\.webp$/i, '-sm.jpg'));
+          return;
+        }
+        if (!incoming.dataset.stillFb2) {
+          incoming.dataset.stillFb2 = '1';
+          const mini =
+            FILTER_CATEGORY_THUMBS[
+              (document.querySelector('#catalogue-filter-nav .filter-pill.active') || {})
+                .dataset?.filter
+            ] || 'miniaturas/printit-miniatura-luminarias.webp';
+          incoming.src = withPrintitMediaCache(mini);
+          return;
+        }
+        incoming.removeAttribute('src');
+        incoming.alt = '';
+        arm();
+      },
+      { once: false }
+    );
     if (incoming.complete && incoming.naturalWidth) arm();
     else incoming.addEventListener('load', arm, { once: true });
     window.setTimeout(arm, 1800);
@@ -1259,10 +1284,23 @@ const CATALOGUE_INDEX_STILLS = {
 };
 const CATALOGUE_INDEX_STILL_DEFAULT = CATALOGUE_INDEX_STILLS.all;
 
+/** Phone: 1200px JPEGs (~100–180KB) instead of 2400×3000 WebP (~2–3MB) that Safari often fails to decode. */
+function catalogueIndexStillForViewport(src) {
+  if (!src) return src;
+  try {
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      return String(src).replace(/\.webp$/i, '-sm.jpg');
+    }
+  } catch (_) { /* ignore */ }
+  return src;
+}
+
 function catalogueIndexStillSrc() {
   const active = document.querySelector('#catalogue-filter-nav .filter-pill.active');
   const cat = (active && active.dataset.filter) || 'all';
-  return CATALOGUE_INDEX_STILLS[cat] || CATALOGUE_INDEX_STILL_DEFAULT;
+  return catalogueIndexStillForViewport(
+    CATALOGUE_INDEX_STILLS[cat] || CATALOGUE_INDEX_STILL_DEFAULT
+  );
 }
 
 function applyCatalogueShowcaseCarousel() {
@@ -1543,8 +1581,17 @@ function filterCatalogue(category, btn) {
   setAppRoute(category === 'all' ? 'catalogue' : filterCategoryKeyToHashAnchor(category));
 }
 
-/** Miniaturas de alta densidad con el encuadre ya aplicado, iguales en ambos temas. */
+/** Phone-safe WebP thumbs (filtros PNG kept as secondary fallback). */
 const FILTER_CATEGORY_THUMBS = {
+  lluminaries: 'miniaturas/printit-miniatura-luminarias.webp',
+  lightbox: 'miniaturas/printit-miniatura-lightbox.webp',
+  totems: 'miniaturas/printit-miniatura-totems.webp',
+  aeris: 'miniaturas/printit-miniatura-aereos.webp',
+  vesteix: 'miniaturas/printit-miniatura-viste.webp',
+  rigids: 'miniaturas/printit-miniatura-rigidos.webp'
+};
+
+const FILTER_CATEGORY_THUMB_FALLBACKS = {
   lluminaries: 'miniaturas/filtros/printit-filtro-luminarias.png',
   lightbox: 'miniaturas/filtros/printit-filtro-lightbox.png',
   totems: 'miniaturas/filtros/printit-filtro-totems.png',
@@ -1556,8 +1603,18 @@ const FILTER_CATEGORY_THUMBS = {
 function buildFilterCategoryIconMarkup(filter) {
   const thumb = FILTER_CATEGORY_THUMBS[filter];
   if (!thumb) return '';
-  const src = typeof withMediaCacheBust === 'function' ? withMediaCacheBust(thumb) : thumb;
-  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit" src="${src}" width="384" height="384" alt="" decoding="async" loading="lazy" onerror="this.style.display='none'; this.parentElement&&this.parentElement.classList.add('is-thumb-missing');">`;
+  const primary =
+    typeof withPrintitMediaCache === 'function' ? withPrintitMediaCache(thumb) : thumb;
+  const fallbackRaw = FILTER_CATEGORY_THUMB_FALLBACKS[filter] || '';
+  const fallback = fallbackRaw
+    ? typeof withPrintitMediaCache === 'function'
+      ? withPrintitMediaCache(fallbackRaw)
+      : fallbackRaw
+    : '';
+  const onerr = fallback
+    ? `if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallback.replace(/'/g, "\\'")}';return;}this.style.display='none';this.parentElement&&this.parentElement.classList.add('is-thumb-missing');`
+    : `this.style.display='none';this.parentElement&&this.parentElement.classList.add('is-thumb-missing');`;
+  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit" src="${primary}" width="384" height="384" alt="" decoding="async" loading="eager" fetchpriority="low" onerror="${onerr}">`;
 }
 
 function initGlobalCatalogueFilterNav() {
