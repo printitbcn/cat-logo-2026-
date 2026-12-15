@@ -217,6 +217,7 @@
     summary.appendChild(chevron);
 
     details.appendChild(summary);
+    /* Keep original heading for desktop (summary hidden ≥768). Phone CSS hides it. */
     details.appendChild(titleNode);
     bodyNodes.forEach(function (bn) {
       details.appendChild(bn);
@@ -497,6 +498,10 @@
       if (pageName === 'catalogue') {
         setTimeout(restoreCatalogueScroll, 50);
       }
+      if (pageName === 'product') {
+        setTimeout(ensureProductMobileHero, 50);
+        setTimeout(ensureProductMobileHero, 500);
+      }
       return result;
     };
     window.showPage.__printitMobilePatched = true;
@@ -511,6 +516,76 @@
     if (!isPhone()) closeZoom();
   }
 
+  function ensureProductMobileHero() {
+    if (!isPhone()) {
+      var existing = document.getElementById('printit-mobile-product-hero');
+      if (existing) existing.hidden = true;
+      return;
+    }
+    var page = document.getElementById('page-product');
+    if (!page || !page.classList.contains('active')) return;
+
+    var hero = document.getElementById('printit-mobile-product-hero');
+    if (!hero) {
+      hero = document.createElement('div');
+      hero.id = 'printit-mobile-product-hero';
+      hero.setAttribute('aria-hidden', 'true');
+      var anchor =
+        page.querySelector('.product-gallery-intro') ||
+        page.querySelector('.sheet-media-gallery') ||
+        page.querySelector('.top-nav');
+      if (anchor) anchor.insertAdjacentElement('beforebegin', hero);
+      else page.insertBefore(hero, page.firstChild);
+    }
+    hero.hidden = false;
+
+    function mediaUrl(el) {
+      if (!el) return '';
+      if (el.tagName === 'IMG') return el.currentSrc || el.getAttribute('src') || '';
+      if (el.tagName === 'VIDEO') {
+        var poster = el.getAttribute('poster') || '';
+        if (poster) return poster;
+        var source = el.querySelector('source');
+        return el.currentSrc || (source && source.getAttribute('src')) || el.getAttribute('src') || '';
+      }
+      return '';
+    }
+
+    var showcase = document.getElementById('showcase-img');
+    var galVideo = page.querySelector('#dual-video-gallery, .product-gallery video.gallery-video, .product-gallery video');
+    var galImg = page.querySelector('.product-gallery img, .ba-compare img, .sheet-profile-peek-frame img');
+    var src = mediaUrl(showcase) || mediaUrl(galVideo) || mediaUrl(galImg);
+    var isVideo = false;
+    if (src && /\.(mp4|webm|mov)(\?|$)/i.test(src)) isVideo = true;
+    if (!src) {
+      hero.innerHTML = '';
+      hero.hidden = true;
+      return;
+    }
+
+    if (isVideo) {
+      hero.innerHTML =
+        '<video muted playsinline preload="metadata" src="' +
+        src.replace(/"/g, '&quot;') +
+        '"></video>';
+      var v = hero.querySelector('video');
+      if (v) {
+        v.addEventListener(
+          'loadeddata',
+          function () {
+            try {
+              v.currentTime = Math.min(0.12, (v.duration || 1) * 0.05);
+            } catch (e) { /* ignore */ }
+          },
+          { once: true }
+        );
+      }
+    } else {
+      hero.innerHTML =
+        '<img alt="" decoding="async" src="' + src.replace(/"/g, '&quot;') + '">';
+    }
+  }
+
   function init() {
     setPhoneClass();
     ensureTabBar();
@@ -522,6 +597,9 @@
     ensureZoomModal();
     patchShowPage();
     syncTabActive();
+    ensureProductMobileHero();
+    setTimeout(ensureProductMobileHero, 400);
+    setTimeout(ensureProductMobileHero, 1200);
 
     if (document.getElementById('page-catalogue') &&
         document.getElementById('page-catalogue').classList.contains('active')) {

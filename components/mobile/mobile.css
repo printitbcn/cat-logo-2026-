@@ -259,23 +259,100 @@
     opacity: 0.55;
   }
 
-  /* Phone: single column — hide left showcase (home / catalogue / product) */
-  body.is-phone .panel-left,
+  /* Phone layout: stack showcase above content (keep #showcase-img visible) */
+  body.is-phone .app,
+  body.is-catalogue-page .app,
+  body:has(#page-catalogue.active) .app,
+  body.is-product-page .app,
+  body:has(#page-product.active) .app {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Home keeps cover-only (no left showcase) */
   body.is-home-page .panel-left,
-  body:has(#page-home.active) .panel-left,
-  body.is-catalogue-page .panel-left,
-  body:has(#page-catalogue.active) .panel-left,
+  body:has(#page-home.active) .panel-left {
+    display: none !important;
+  }
+
+  body.is-home-page .app,
+  body:has(#page-home.active) .app {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Product: no left column (gallery lives in-page). Catalogue: show indice hero. */
   body.is-product-page .panel-left,
   body:has(#page-product.active) .panel-left {
     display: none !important;
   }
 
-  body.is-phone .app,
-  body.is-home-page .app,
-  body:has(#page-home.active) .app,
-  body.is-catalogue-page .app,
-  body:has(#page-catalogue.active) .app {
-    grid-template-columns: 1fr !important;
+  body.is-catalogue-page .panel-left,
+  body:has(#page-catalogue.active) .panel-left {
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: min(42vh, 300px) !important;
+    max-height: min(42vh, 300px) !important;
+    min-height: 200px !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    z-index: 1;
+  }
+
+  body.is-catalogue-page .panel-left .image-showcase,
+  body:has(#page-catalogue.active) .panel-left .image-showcase {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  body.is-catalogue-page .panel-left .image-showcase img#showcase-img,
+  body.is-catalogue-page .panel-left .image-showcase video#showcase-img,
+  body:has(#page-catalogue.active) .panel-left .image-showcase img#showcase-img,
+  body:has(#page-catalogue.active) .panel-left .image-showcase video#showcase-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    opacity: 1 !important;
+  }
+
+  body.is-catalogue-page .panel-left .carousel-controls,
+  body:has(#page-catalogue.active) .panel-left .carousel-controls {
+    display: none !important;
+  }
+
+  /* In-page mobile hero for product (uses current showcase still when available) */
+  #printit-mobile-product-hero {
+    display: none;
+  }
+
+  body.is-product-page #printit-mobile-product-hero,
+  body:has(#page-product.active) #printit-mobile-product-hero {
+    display: block;
+    width: 100%;
+    max-height: min(42vh, 300px);
+    min-height: 180px;
+    margin: 0 0 10px;
+    overflow: hidden;
+    border-radius: 0;
+    background: #0a0a0a;
+  }
+
+  #printit-mobile-product-hero img,
+  #printit-mobile-product-hero video {
+    display: block;
+    width: 100%;
+    height: min(42vh, 300px);
+    object-fit: cover;
+    object-position: center;
   }
 
   body.has-site-frame .app {
@@ -284,6 +361,7 @@
 
   body.has-site-frame .panel-right {
     max-height: none;
+    overflow: visible;
   }
 
   body.is-home-page #page-home .home-cover {
@@ -464,6 +542,7 @@
     margin-right: 0;
   }
 
+  /* Multi-item galleries: horizontal swipe. Single-item (Rígidos, etc.): full width. */
   #page-product .product-gallery {
     display: flex;
     flex-wrap: nowrap;
@@ -485,6 +564,38 @@
     scroll-snap-align: start;
     border-radius: 12px;
     overflow: hidden;
+  }
+
+  #page-product .product-gallery > .gallery-item:only-child,
+  #page-product .sheet-media-gallery--rigidos .product-gallery,
+  #page-product .sheet-media-gallery--rigidos .product-gallery > .gallery-item {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+
+  #page-product .sheet-media-gallery--rigidos .product-gallery {
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    touch-action: pan-y !important;
+  }
+
+  #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9 {
+    aspect-ratio: 16 / 9 !important;
+    min-height: 180px !important;
+    height: auto !important;
+  }
+
+  #page-product .sheet-media-gallery--rigidos .gallery-item--nyla-16x9 .gallery-video,
+  #page-product .sheet-media-gallery--rigidos #dual-video-gallery {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 180px !important;
+    object-fit: cover !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
   #page-product .sheet-download-cta,
@@ -593,7 +704,17 @@
 
   /* Hide duplicate h4 inside accordion body when summary already shows title */
   #page-product .product-spec-acc > .product-doc-h2 {
-    display: none;
+    display: none !important;
+  }
+
+  /* Avoid “doubled” chrome: inactive SPA pages must stay hidden on phone */
+  body.is-phone .page:not(.active) {
+    display: none !important;
+  }
+
+  body.is-phone #page-product.active {
+    display: flex !important;
+    flex-direction: column;
   }
 
   /* Profiles / plans full width + zoom affordance */
@@ -622,18 +743,45 @@
     cursor: zoom-in;
   }
 
-  /* BA / comparator thumbs */
-  #page-product .ba-slider,
-  #page-product .comparator,
-  #page-product [class*="before-after"] {
-    width: 100%;
-    touch-action: pan-y;
+  /* Before/after compare — keep horizontal drag working on iOS */
+  #page-product .ba-compare {
+    width: 100% !important;
+    max-width: 100% !important;
+    touch-action: none !important;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
-  #page-product .ba-slider .ba-handle,
-  #page-product .comparator-handle {
+  #page-product .ba-compare .ba-range,
+  #page-product .ba-compare .ba-range--a,
+  #page-product .ba-compare .ba-range--b {
+    touch-action: none !important;
+    pointer-events: auto !important;
+    /* iOS often ignores fully transparent range inputs */
+    opacity: 0.02 !important;
+    z-index: 6;
+  }
+
+  #page-product .ba-compare .ba-knob,
+  #page-product .ba-compare [data-ba-handle] {
     min-width: 48px;
     min-height: 48px;
+    touch-action: none;
+  }
+
+  #page-product .product-embed-section .ba-compare {
+    margin-inline: auto;
+  }
+
+  /* Filter thumbs: avoid empty/? circles when image fails */
+  #catalogue-filter-nav .filter-pill-thumb {
+    overflow: hidden;
+    background: #111;
+  }
+
+  #catalogue-filter-nav .filter-pill-thumb-img {
+    display: block !important;
+    opacity: 1 !important;
   }
 
   /* ----- Plan zoom lightbox ----- */

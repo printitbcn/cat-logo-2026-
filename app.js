@@ -1556,7 +1556,8 @@ const FILTER_CATEGORY_THUMBS = {
 function buildFilterCategoryIconMarkup(filter) {
   const thumb = FILTER_CATEGORY_THUMBS[filter];
   if (!thumb) return '';
-  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit" src="${thumb}" width="384" height="384" alt="" decoding="async" loading="lazy">`;
+  const src = typeof withMediaCacheBust === 'function' ? withMediaCacheBust(thumb) : thumb;
+  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit" src="${src}" width="384" height="384" alt="" decoding="async" loading="lazy" onerror="this.style.display='none'; this.parentElement&&this.parentElement.classList.add('is-thumb-missing');">`;
 }
 
 function initGlobalCatalogueFilterNav() {
@@ -1752,10 +1753,14 @@ function initTheme() {
 function initBeforeAfterComparators() {
   document.querySelectorAll('.ba-compare').forEach(root => {
     if (root.classList.contains('ba-compare--triple')) return;
+    if (root.dataset.baBound === '1') return;
+    root.dataset.baBound = '1';
     const initial = parseInt(root.dataset.baInitial || '50', 10);
     const range = root.querySelector('.ba-range');
     if (!range) return;
     range.value = String(Math.min(100, Math.max(0, initial)));
+    root.style.touchAction = 'none';
+    range.style.touchAction = 'none';
 
     const apply = () => {
       const v = Number(range.value);
@@ -1765,6 +1770,31 @@ function initBeforeAfterComparators() {
     apply();
     range.addEventListener('input', apply);
     range.addEventListener('change', apply);
+
+    /* Pointer fallback: some mobile browsers mishandle transparent range inputs */
+    const setFromClientX = (clientX) => {
+      const rect = root.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+      range.value = String(Math.round(pct));
+      apply();
+    };
+    root.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a,button')) return;
+      e.preventDefault();
+      root.setPointerCapture?.(e.pointerId);
+      setFromClientX(e.clientX);
+      const onMove = (ev) => setFromClientX(ev.clientX);
+      const onUp = () => {
+        root.releasePointerCapture?.(e.pointerId);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    });
   });
 }
 

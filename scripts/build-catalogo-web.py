@@ -218,6 +218,8 @@ SHARED = (
     "styles.css",
     "components/home/home.js",
     "components/home/home.css",
+    "components/mobile/mobile.css",
+    "components/mobile/mobile.js",
     "scripts/dual-video-focus.js",
     "scripts/serve-lan.sh",
     "scripts/serve-dev.py",
