@@ -647,47 +647,9 @@ body.is-home-page #page-home .mini-card.home-pantone.home-reveal.is-inview:activ
   }
 }
 
+/* Phone pantone grid (2-col) lives in components/mobile/mobile.css @ ≤767px.
+   Keep only non-grid tweaks here for very narrow viewports; do not redefine columns. */
 @media (max-width: 720px) {
-  /* Las seis categorías se ven a la vez, en dos filas, como en el escritorio estrecho. */
-  body.is-home-page #page-home .mini-cards.home-pantone-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    overflow: visible;
-    scroll-snap-type: none;
-    padding-bottom: 0;
-  }
-
-  body.is-home-page #page-home .mini-card.home-pantone {
-    flex: none;
-    width: 100%;
-    min-width: 0;
-    scroll-snap-align: unset;
-    aspect-ratio: 3 / 4.6;
-  }
-
-  body.is-home-page #page-home .home-pantone-meta {
-    gap: 2px;
-    padding: 8px 6px 10px;
-  }
-
-  body.is-home-page #page-home .home-pantone-brand {
-    font-size: 8px;
-    letter-spacing: 0.08em;
-  }
-
-  body.is-home-page #page-home .home-pantone-code {
-    font-size: 9px;
-    letter-spacing: 0.06em;
-  }
-
-  body.is-home-page #page-home .mini-card.home-pantone .mini-card-label {
-    font-size: 11px;
-    line-height: 1.2;
-    min-height: 2.4em;
-    letter-spacing: 0;
-  }
-
   body.is-home-page #page-home .home-cover-headline {
     letter-spacing: 0.12em;
   }

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark light">
     <script>
         try {
@@ -24,6 +24,7 @@
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
     <link rel="stylesheet" href="styles.css?v=20261214welcomeFull">
+    <link rel="stylesheet" href="components/mobile/mobile.css?v=20261215mobile3">
     <link rel="icon" type="image/png" href="media/brand/printit-brand-logo-oficial.png">
 
     <script>
@@ -453,30 +454,20 @@
                         data-img="media/brand/products/printit-brand-luminaria-p100.png" data-label="Lightbox" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-pixel-led.html">Pixel Led</a></span>
                     </div><div class="catalogue-section-header" id="totems" data-category="totems">
-                        <span class="section-header-title">TÓTEMS / BACKDROPS / PHOTOCALLS</span>
+                        <span class="section-header-title">TÓTEMS - LIGHTBOXES & PHOTOCALLS</span>
                         <span class="section-header-tags">Ferias · Eventos · Retail · Interiorismo</span>
                     </div>
                     <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="totems"
                         data-img="media/aplicaciones/lightbox/printit-lightbox-completo.jpg" data-label="Tótems" onclick="selectCatalogueItem(this)">
                         <details class="tech-details" open>
                             <summary class="catalogue-item-name catalogue-item-name--branch">
-                                <span class="catalogue-branch-title">Tótems</span>
-                                <span class="catalogue-branch-meta" aria-hidden="true">
-                                    <span class="catalogue-branch-pills">
-                                        <span class="catalogue-branch-pill">Con luz</span>
-                                        <span class="catalogue-branch-pill">Sin luz</span>
-                                    </span>
-                                </span>
+                                <span class="catalogue-branch-title">Tótems - Lightboxes</span>
                             </summary>
-                            <div class="catalogue-branch-groups">
-                                <div class="catalogue-branch-group">
-                                    <p class="catalogue-branch-group-label">Con luz</p>
-                                    <ul class="catalogue-branch-options" role="list">
-                                        <li>
+                            <div class="catalogue-branch-groups"><div class="catalogue-branch-group"><ul class="catalogue-branch-options" role="list"><li>
                                             <a class="catalogue-branch-link" href="product-lightbox-doble-cara.html">
                                                 <span class="catalogue-branch-link-main">
-                                                    <span class="catalogue-branch-link-title">Lightbox a doble cara</span>
-                                                    <span class="catalogue-branch-link-sub">Dos caras · cortinas LED</span>
+                                                    <span class="catalogue-branch-link-title">Tótem - lightbox a una o dos caras</span>
+                                                    <span class="catalogue-branch-link-sub">cortinas LED</span>
                                                 </span>
                                                 <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
                                             </a>
@@ -484,21 +475,35 @@
                                         <li>
                                             <a class="catalogue-branch-link" href="product-dynamic-white.html">
                                                 <span class="catalogue-branch-link-main">
-                                                    <span class="catalogue-branch-link-title">Dynamic White</span>
+                                                    <span class="catalogue-branch-link-title">Tótem dynamic white</span>
                                                     <span class="catalogue-branch-link-sub">Parallel Pixel · P120</span>
                                                 </span>
                                                 <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
                                             </a>
-                                        </li>
-                                    </ul>
-                                </div>
+                                        </li></ul></div></div>
+                        </details>
+                    </div>
+                    <div class="catalogue-item catalogue-item-detailed catalogue-item--branch" data-category="totems"
+                        data-img="media/aplicaciones/totems/printit-totems-miniatura.webp" data-label="Photocalls" onclick="selectCatalogueItem(this)">
+                        <details class="tech-details" open>
+                            <summary class="catalogue-item-name catalogue-item-name--branch">
+                                <span class="catalogue-branch-title">Tótems & Photocalls</span>
+                            </summary>
+                            <div class="catalogue-branch-groups">
                                 <div class="catalogue-branch-group">
-                                    <p class="catalogue-branch-group-label">Sin luz</p>
                                     <ul class="catalogue-branch-options" role="list">
                                         <li>
-                                            <a class="catalogue-branch-link" href="product-sin-luz.html">
+                                            <a class="catalogue-branch-link" href="product-photocalls.html">
                                                 <span class="catalogue-branch-link-main">
-                                                    <span class="catalogue-branch-link-title">Tótems, backdrops y photocalls</span>
+                                                    <span class="catalogue-branch-link-title">Photocalls</span>
+                                                    <span class="catalogue-branch-link-sub">Una o dos caras · sin iluminación</span>
+                                                </span>
+                                                <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
+                                            </a>
+                                        </li><li>
+                                            <a class="catalogue-branch-link" href="product-totems.html">
+                                                <span class="catalogue-branch-link-main">
+                                                    <span class="catalogue-branch-link-title">Tótems</span>
                                                     <span class="catalogue-branch-link-sub">Una o dos caras · sin iluminación</span>
                                                 </span>
                                                 <span class="catalogue-branch-link-go" aria-hidden="true">→</span>
@@ -509,6 +514,7 @@
                             </div>
                         </details>
                     </div>
+
 
                     <!-- ── AERIS ── -->
                     <div class="catalogue-section-header" id="aereos" data-category="aeris">
@@ -1148,6 +1154,7 @@
     </aside>
 
     <script src="app.js?v=20261211welcomeToPrintIt" defer></script>
+    <script src="components/mobile/mobile.js?v=20261215mobile3" defer></script>
 </body>
 
 </html>

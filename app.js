@@ -253,6 +253,8 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-lightbox-doble-cara.html': 'media/web/aplicaciones/lightbox/printit-lightbox-doble-cara-placements.mp4',
   'product-dynamic-white.html': 'media/web/aplicaciones/lightbox/printit-lightbox-dynamic-white-placements.mp4',
   'product-sin-luz.html': 'media/web/aplicaciones/totems/printit-totems-sin-luz-placements.mp4',
+  'product-photocalls.html': 'media/web/aplicaciones/totems/printit-totems-sin-luz-placements.mp4',
+  'product-totems.html': 'media/web/aplicaciones/totems/printit-totems-sin-luz-placements.mp4',
   'product-cubos.html': 'media/web/aplicaciones/aereos/printit-aereos-cubos-placements.mp4',
   'product-circulares-sin-luz.html': 'media/web/aplicaciones/aereos/printit-aereos-circular-sin-luz-placements.mp4',
   'product-forrado-paredes.html': 'media/web/aplicaciones/vestimos/printit-viste-aplicacion-v2.mp4',
@@ -1411,6 +1413,8 @@ const PRODUCT_PAGE_CATALOGUE_FILTER = {
   'product-pixel-led.html': 'lightbox',
   'product-rigidos.html': 'rigids',
   'product-sin-luz.html': 'totems',
+  'product-photocalls.html': 'totems',
+  'product-totems.html': 'totems',
   'product-tunable-white.html': 'lluminaries'
 };
 
@@ -1598,12 +1602,18 @@ function repositionCatalogueFilterNav(pageName) {
   const page = document.getElementById(`page-${pageName}`);
   if (!page) return;
 
+  /* Phone: keep category strip in-page (sticky under header + bottom tab bar).
+     Avoid body-level fixed dock that fights the mobile tab bar. */
   if (pageName === 'product' && isMobileProductFilterDock()) {
     bar.classList.add('catalogue-filter-nav--mobile-dock');
-    if (bar.parentElement !== document.body) {
-      document.body.appendChild(bar);
+    const insertAfterPhone =
+      page.querySelector('.product-top-actions') || page.querySelector('.top-nav');
+    if (insertAfterPhone) {
+      if (bar.parentElement !== page || bar.previousElementSibling !== insertAfterPhone) {
+        insertAfterPhone.insertAdjacentElement('afterend', bar);
+      }
+      return;
     }
-    return;
   }
 
   bar.classList.remove('catalogue-filter-nav--mobile-dock');
