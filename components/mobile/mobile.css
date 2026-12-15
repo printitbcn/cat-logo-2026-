@@ -501,6 +501,14 @@
     align-items: center;
   }
 
+  /* Respect family filter: do not override .hidden with display:flex above */
+  #page-catalogue .catalogue-item.hidden,
+  #page-catalogue .catalogue-section-header.hidden,
+  #page-catalogue .catalogue-item-simple.hidden,
+  #page-catalogue .catalogue-item-detailed.hidden {
+    display: none !important;
+  }
+
   #page-catalogue .catalogue-item-name,
   #page-catalogue .catalogue-item-name a {
     font-size: 15px;
