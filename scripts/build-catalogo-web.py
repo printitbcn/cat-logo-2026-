@@ -177,7 +177,8 @@ def patch_html(text: str, filename: str, video_map: dict[str, str]) -> str:
         text,
         flags=re.I,
     )
-    text = re.sub(r'app\.js\?v=[^"\s]+', 'app.js?v=20261211webwelcomeToPrintIt', text)
+    # Keep app.js?v=… from PROP HTML — do not pin an old immutable cache key
+    # (Vercel serves JS as immutable; a stale ?v= leaves phones on broken app.js).
     return rewrite_mov_to_web(text, video_map)
 
 
