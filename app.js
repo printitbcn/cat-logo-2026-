@@ -1600,9 +1600,9 @@ const FILTER_CATEGORY_THUMB_FALLBACKS = {
   rigids: 'miniaturas/filtros/printit-filtro-rigidos.png'
 };
 
-function buildFilterCategoryIconMarkup(filter) {
+function buildFilterCategoryThumbImg(filter) {
   const thumb = FILTER_CATEGORY_THUMBS[filter];
-  if (!thumb) return '';
+  if (!thumb) return null;
   const primary =
     typeof withPrintitMediaCache === 'function' ? withPrintitMediaCache(thumb) : thumb;
   const fallbackRaw = FILTER_CATEGORY_THUMB_FALLBACKS[filter] || '';
@@ -1611,10 +1611,30 @@ function buildFilterCategoryIconMarkup(filter) {
       ? withPrintitMediaCache(fallbackRaw)
       : fallbackRaw
     : '';
-  const onerr = fallback
-    ? `if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallback.replace(/'/g, "\\'")}';return;}this.style.display='none';this.parentElement&&this.parentElement.classList.add('is-thumb-missing');`
-    : `this.style.display='none';this.parentElement&&this.parentElement.classList.add('is-thumb-missing');`;
-  return `<img class="filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit" src="${primary}" width="384" height="384" alt="" decoding="async" loading="eager" fetchpriority="low" onerror="${onerr}">`;
+
+  const img = document.createElement('img');
+  img.className =
+    'filter-pill-thumb-img filter-pill-thumb-img--for-dark filter-pill-thumb-img--fit';
+  img.width = 384;
+  img.height = 384;
+  img.alt = '';
+  img.decoding = 'async';
+  img.loading = 'eager';
+  try {
+    img.fetchPriority = 'low';
+  } catch (_) { /* ignore */ }
+  img.src = primary;
+  img.addEventListener('error', function onThumbErr() {
+    if (!img.dataset.fb && fallback && img.src.indexOf(fallback.split('?')[0]) === -1) {
+      img.dataset.fb = '1';
+      img.src = fallback;
+      return;
+    }
+    img.style.display = 'none';
+    if (img.parentElement) img.parentElement.classList.add('is-thumb-missing');
+    img.removeEventListener('error', onThumbErr);
+  });
+  return img;
 }
 
 function initGlobalCatalogueFilterNav() {
@@ -1702,13 +1722,21 @@ function initFilterPillIcons() {
       ? labelEl.textContent.trim()
       : (pill.textContent || '').trim();
 
-    const thumbMarkup = buildFilterCategoryIconMarkup(filter);
-    if (!thumbMarkup) return;
+    const img = buildFilterCategoryThumbImg(filter);
+    if (!img) return;
 
-    pill.innerHTML = `
-      <span class="filter-pill-thumb" aria-hidden="true">${thumbMarkup}</span>
-      <span class="filter-pill-label">${label}</span>
-    `;
+    pill.textContent = '';
+    const thumbWrap = document.createElement('span');
+    thumbWrap.className = 'filter-pill-thumb';
+    thumbWrap.setAttribute('aria-hidden', 'true');
+    thumbWrap.appendChild(img);
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'filter-pill-label';
+    labelSpan.textContent = label;
+
+    pill.appendChild(thumbWrap);
+    pill.appendChild(labelSpan);
     pill.dataset.thumbReady = '1';
     pill.dataset.iconReady = '1';
     pill.dataset.catIconReady = '1';

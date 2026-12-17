@@ -112,19 +112,11 @@
     z-index: 80;
   }
 
-  body.is-catalogue-page #catalogue-filter-nav,
-  body:has(#page-catalogue.active) #catalogue-filter-nav,
-  #page-catalogue #catalogue-filter-nav {
+  /* Wrapper keeps equal pills + swipe cue outside the scroll track */
+  .printit-filter-swipe-wrap {
     position: sticky;
     top: 52px;
     z-index: 75;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
-    padding: 10px var(--printit-phone-pad-x) 12px;
     margin: 0;
     border-bottom: 1px solid var(--border);
     background: color-mix(in srgb, var(--bg) 94%, transparent);
@@ -132,28 +124,161 @@
     -webkit-backdrop-filter: blur(12px);
   }
 
+  body.is-catalogue-page #catalogue-filter-nav,
+  body:has(#page-catalogue.active) #catalogue-filter-nav,
+  #page-catalogue #catalogue-filter-nav,
+  .printit-filter-swipe-wrap > #catalogue-filter-nav {
+    position: relative;
+    top: auto;
+    z-index: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding: 10px var(--printit-phone-pad-x) 12px;
+    padding-right: calc(var(--printit-phone-pad-x) + 28px);
+    margin: 0;
+    border-bottom: none;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   #catalogue-filter-nav::-webkit-scrollbar {
     display: none;
   }
 
-  #catalogue-filter-nav .filter-pill {
-    flex: 0 0 auto;
-    min-height: 48px;
-    min-width: 48px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+  /* Same box size for every category pill */
+  #catalogue-filter-nav .filter-pill,
+  .printit-filter-swipe-wrap #catalogue-filter-nav .filter-pill {
+    flex: 0 0 72px;
+    box-sizing: border-box;
+    width: 72px;
+    min-width: 72px;
+    max-width: 72px;
+    height: 88px;
+    min-height: 88px;
+    max-height: 88px;
+    padding: 6px 4px 5px;
+    border-radius: 14px;
+    font-size: 10px;
+    gap: 4px;
     touch-action: manipulation;
   }
 
+  #catalogue-filter-nav .filter-pill-thumb,
+  .printit-filter-swipe-wrap #catalogue-filter-nav .filter-pill-thumb {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+
+  #catalogue-filter-nav .filter-pill-label,
+  .printit-filter-swipe-wrap #catalogue-filter-nav .filter-pill-label {
+    font-size: 10px;
+    line-height: 1.15;
+    max-height: 2.3em;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* Swipe affordance — phone only */
+  .printit-filter-swipe-hint {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      color-mix(in srgb, var(--bg) 55%, transparent) 38%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 100%
+    );
+    opacity: 1;
+    transition: opacity 0.35s ease;
+  }
+
+  .printit-filter-swipe-hint.is-hidden {
+    opacity: 0;
+  }
+
+  .printit-filter-swipe-hint-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 8px 5px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 88%, #0096c7);
+    border: 1px solid color-mix(in srgb, var(--border) 70%, #0096c7);
+    color: color-mix(in srgb, var(--text) 88%, #0096c7);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    animation: printit-swipe-nudge 1.6s ease-in-out infinite;
+  }
+
+  .printit-filter-swipe-hint-chip svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @keyframes printit-swipe-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .printit-filter-swipe-hint-chip {
+      animation: none;
+    }
+  }
+
   /* Product: filter dock under safe area, not fighting tab bar */
-  body.is-product-page #catalogue-filter-nav,
-  body:has(#page-product.active) #catalogue-filter-nav,
-  body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
-  body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock {
+  body.is-product-page .printit-filter-swipe-wrap,
+  body:has(#page-product.active) .printit-filter-swipe-wrap {
     position: sticky;
     top: 0;
     z-index: 70;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+  }
+
+  body.is-product-page #catalogue-filter-nav,
+  body:has(#page-product.active) #catalogue-filter-nav,
+  body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
+  body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
+  body.is-product-page .printit-filter-swipe-wrap > #catalogue-filter-nav,
+  body:has(#page-product.active) .printit-filter-swipe-wrap > #catalogue-filter-nav {
+    position: relative;
+    top: auto;
+    z-index: 1;
     left: auto;
     right: auto;
     width: 100%;
@@ -165,11 +290,12 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 8px;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 10px;
+    padding: 8px 12px 10px;
+    padding-right: 40px;
     border-radius: 0;
     border: none;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    border-bottom: none;
+    background: transparent;
     box-shadow: none;
   }
 

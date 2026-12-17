@@ -502,6 +502,10 @@
         setTimeout(ensureProductMobileHero, 50);
         setTimeout(ensureProductMobileHero, 500);
       }
+      if (pageName === 'catalogue' || pageName === 'product') {
+        setTimeout(ensureFilterSwipeHint, 60);
+        setTimeout(ensureFilterSwipeHint, 400);
+      }
       return result;
     };
     window.showPage.__printitMobilePatched = true;
@@ -513,6 +517,7 @@
     setPhoneClass();
     updateTabBarVisibility();
     syncAccordionOpenState();
+    ensureFilterSwipeHint();
     if (!isPhone()) closeZoom();
   }
 
@@ -586,6 +591,94 @@
     }
   }
 
+  /* ---------- Filter strip: equal pills + swipe cue ---------- */
+
+  var SWIPE_HINT_KEY = 'printit-filter-swipe-hint-seen';
+  var SWIPE_HINT_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M8 12h10"/><path d="M14 8l4 4-4 4"/>' +
+    '<path d="M4 9.5V8a2 2 0 0 1 2-2h1"/><path d="M4 14.5V16a2 2 0 0 0 2 2h1"/>' +
+    '</svg>';
+
+  function hideFilterSwipeHint(hint) {
+    if (!hint || hint.classList.contains('is-hidden')) return;
+    hint.classList.add('is-hidden');
+    try {
+      sessionStorage.setItem(SWIPE_HINT_KEY, '1');
+    } catch (e) { /* ignore */ }
+    window.setTimeout(function () {
+      if (hint && hint.parentElement) hint.remove();
+    }, 400);
+  }
+
+  function ensureFilterSwipeHint() {
+    var nav = document.getElementById('catalogue-filter-nav');
+    if (!nav) return;
+
+    /* Drop empty wraps left behind when app.js repositions the nav */
+    document.querySelectorAll('.printit-filter-swipe-wrap').forEach(function (w) {
+      if (!w.contains(nav)) w.remove();
+    });
+
+    if (!isPhone()) {
+      var wrapOff = nav.closest('.printit-filter-swipe-wrap');
+      if (wrapOff) {
+        wrapOff.replaceWith(nav);
+      }
+      return;
+    }
+
+    var wrap = nav.closest('.printit-filter-swipe-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'printit-filter-swipe-wrap';
+      if (nav.parentElement) {
+        nav.parentElement.insertBefore(wrap, nav);
+        wrap.appendChild(nav);
+      }
+      nav.dataset.swipeHintBound = '';
+    }
+
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem(SWIPE_HINT_KEY) === '1';
+    } catch (e) { /* ignore */ }
+
+    var canScroll = nav.scrollWidth > nav.clientWidth + 8;
+    var hint = wrap.querySelector('.printit-filter-swipe-hint');
+
+    if (!canScroll || seen) {
+      if (hint) hint.remove();
+      return;
+    }
+
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.className = 'printit-filter-swipe-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML =
+        '<span class="printit-filter-swipe-hint-chip">' +
+        SWIPE_HINT_ICON +
+        '<span>Desliza</span></span>';
+      wrap.appendChild(hint);
+    }
+
+    if (nav.dataset.swipeHintBound === '1') return;
+    nav.dataset.swipeHintBound = '1';
+
+    var onScroll = function () {
+      if (nav.scrollLeft > 12) hideFilterSwipeHint(hint);
+    };
+    nav.addEventListener('scroll', onScroll, { passive: true });
+    nav.addEventListener(
+      'touchmove',
+      function () {
+        if (nav.scrollLeft > 4) hideFilterSwipeHint(hint);
+      },
+      { passive: true }
+    );
+  }
+
   function init() {
     setPhoneClass();
     ensureTabBar();
@@ -597,6 +690,9 @@
     ensureZoomModal();
     patchShowPage();
     syncTabActive();
+    ensureFilterSwipeHint();
+    setTimeout(ensureFilterSwipeHint, 300);
+    setTimeout(ensureFilterSwipeHint, 900);
     ensureProductMobileHero();
     setTimeout(ensureProductMobileHero, 400);
     setTimeout(ensureProductMobileHero, 1200);
