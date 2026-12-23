@@ -24,7 +24,7 @@
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
     <link rel="stylesheet" href="styles.css?v=20261214welcomeFull">
-    <link rel="stylesheet" href="components/mobile/mobile.css?v=20260317mediaFix">
+    <link rel="stylesheet" href="components/mobile/mobile.css?v=20260317luxpanelTec1">
     <link rel="icon" type="image/png" href="media/brand/printit-brand-logo-oficial.png">
 
     <script>
@@ -94,6 +94,13 @@
 
         #page-product .lux-led-color-bar--6500 {
             background: linear-gradient(90deg, #5b9dff, #2f6fed);
+        }
+
+        /* P30 lineart: un 10% más pequeña dentro del marco */
+        #page-product .product-profile-finish-col--profile .sheet-profile-peek-frame img.profile-lineart--on-black {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
         }
 
         /* Galería Luxpanel: 2 vídeos a ancho completo, cajas iguales 9:16 */
@@ -401,12 +408,12 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="media/web/aplicaciones/luminarias/printit-luminarias-dimmer-showcase.mp4" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-dali-casambi.html">Dimmer</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="__printit_empty__" data-label="Luminarias" onclick="selectCatalogueItem(this)">
@@ -803,9 +810,9 @@
                     <div class="product-gallery">
                         <div class="gallery-item">
                             <video class="gallery-video" muted loop playsinline controls preload="none"
-                                src="media/web/aplicaciones/lightbox/printit-lightbox-luxpanel-tecnico.mp4"
+                                src="media/web/aplicaciones/lightbox/printit-lightbox-luxpanel-tecnico.mp4?v=20261223luxpanelTec27"
                                 aria-label="Luxpanel — vídeo técnico">
-                                <source src="media/web/aplicaciones/lightbox/printit-lightbox-luxpanel-tecnico.mp4" type="video/mp4">
+                                <source src="media/web/aplicaciones/lightbox/printit-lightbox-luxpanel-tecnico.mp4?v=20261223luxpanelTec27" type="video/mp4">
                                 Tu navegador no soporta vídeo HTML5.
                             </video>
                         </div>
@@ -1289,8 +1296,8 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20260317mediaFix" defer></script>
-    <script src="components/mobile/mobile.js?v=20260317mediaFix" defer></script>
+    <script src="app.js?v=20260317luxpanelTec1" defer></script>
+    <script src="components/mobile/mobile.js?v=20260317luxpanelTec1" defer></script>
 </body>
 
 </html>

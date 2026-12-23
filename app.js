@@ -106,11 +106,15 @@ function withPrintitMediaCache(url) {
   let file = PRINTIT_DELIVERY_VIDEO[path] || base;
   const webp = printitPreferWebpPath(file);
   if (webp !== file) file = webp;
-  if (/TUNABLE WHITE TECHNICAL VIDEO\.mov$/i.test(path)) {
-    return `${file}?v=20261202tunable`;
+  if (/TUNABLE WHITE TECHNICAL VIDEO( 2)?\.mov$/i.test(path)) {
+    return `${file}?v=20261223twTec2`;
   }
-  if (/printit-luminarias-on-off-tecnico-s12\.mp4$/i.test(file) || /printit-luminarias-on-off-tecnico-s12\.mp4$/i.test(path)) {
-    return `${file}?v=20261210onoffXfade`;
+  if (
+    /printit-luminarias-on-off-tecnico-s12\.mp4$/i.test(file) ||
+    /printit-luminarias-on-off-tecnico-s12\.mp4$/i.test(path) ||
+    /LUMINARIA ON OFF s12 [Tt]ecnico( def)?\s*\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261218onoffXfade3`;
   }
   if (/printit-luminarias-on-off-suspendida\.mp4$/i.test(file) || /LUMINARIA SUSPENDIDA ON OFF s12\.mov$/i.test(path)) {
     return `${file}?v=20261210suspendida`;
@@ -118,17 +122,33 @@ function withPrintitMediaCache(url) {
   if (/printit-luminarias-dimmer-placements\.mp4$/i.test(file) || /Dimmer placements DEF \.mov$/i.test(path)) {
     return `${file}?v=20261210dimmerPl`;
   }
-  if (/printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) || /Luminaria tunable white S TW18\.mov$/i.test(path) || /luminaria Tecnico Tunable white \.mov$/i.test(path)) {
-    return `${file}?v=20261210tw18`;
+  if (
+    /printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) ||
+    /Luminaria tunable white S TW18\.mov$/i.test(path) ||
+    /luminaria Tecnico Tunable white \.mov$/i.test(path) ||
+    /TUNABLE WHITE TECHNICAL VIDEO 2\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261223twTec2`;
   }
-  if (/printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) || /Tecnico Dynamic RGB\.mov$/i.test(path) || /TECH DYNAMIC RGB\.mov$/i.test(path)) {
-    return `${file}?v=20261210rgbTec`;
+  if (
+    /printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) ||
+    /Tecnico Dynamic RGB\.mov$/i.test(path) ||
+    /TECH DYNAMIC RGB\.mov$/i.test(path) ||
+    /T[eé]cnico DYNAMIC RGBw Tira led( 27)?\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261223rgbTec27b`;
   }
   if (/printit-luminarias-custom-pixel\.mp4$/i.test(file) || /custOM PIXEL \.mov$/i.test(path)) {
     return `${file}?v=20261210customPx`;
   }
   if (/printit-luminarias-custom-pastilla\.mp4$/i.test(file) || /CUSTOM PASTILLA GRANDE \.mov$/i.test(path)) {
     return `${file}?v=20261210pastilla`;
+  }
+  if (
+    /printit-luminarias-indice(-sm)?\.(jpe?g|webp|png)$/i.test(file) ||
+    /printit-luminarias-indice(-sm)?\.(jpe?g|webp|png)$/i.test(path)
+  ) {
+    return `${file}?v=20261223lumIndice`;
   }
   if (
     /printit-aplicaciones-indice\.(jpe?g|webp|png)$/i.test(file) ||
@@ -138,17 +158,28 @@ function withPrintitMediaCache(url) {
   ) {
     return `${file}?v=20261214indiceRgbMax`;
   }
-  if (/printit-luminarias-on-off-tecnico\.mp4$/i.test(file) || /Luminaria Tecnico On off- s12 \.mov$/i.test(path)) {
-    return `${file}?v=20261210onoffTec`;
+  if (
+    /printit-luminarias-on-off-tecnico\.mp4$/i.test(file) ||
+    /Luminaria Tecnico On off- s12 \.mov$/i.test(path) ||
+    /LUMINARIA ON OFF s12 [Tt]ecnico( def)?\s*\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261218onoffTec3`;
+  }
+  if (
+    /printit-luminarias-on-off-placements\.mp4$/i.test(file) ||
+    /printit-luminarias-on-off-placements\.mov$/i.test(path) ||
+    /On off placements 27\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261222onoffPl27`;
   }
   if (/printit-luminarias-dynamic-rgbw-accion\.mp4$/i.test(file) || /action-dynamic-rgbw\.mov$/i.test(path)) {
     return `${file}?v=20261214rgbAccion`;
   }
   if (
     /printit-luminarias-dynamic-rgbw-placements(-alt)?\.mp4$/i.test(file) ||
-    /Luminaria placements Dynamic RGBW\.mov$/i.test(path)
+    /Luminaria placements Dynamic RGBW( 27)?\.mov$/i.test(path)
   ) {
-    return `${file}?v=20261214rgbPl`;
+    return `${file}?v=20261223rgbPl27`;
   }
   if (/printit-aereos-cubo-tecnico\.mp4$/i.test(file) || /AEREO Cubo tecnico def\.mov$/i.test(path)) {
     return `${file}?v=20261210cuboTec`;
@@ -161,6 +192,43 @@ function withPrintitMediaCache(url) {
   }
   if (/printit-viste-aplicacion-v2\.mp4$/i.test(file) || /Viste tu espacio 2\.0\.mov$/i.test(path)) {
     return `${file}?v=20261210viste20`;
+  }
+  if (
+    /printit-lightbox-luxpanel-tecnico\.mp4$/i.test(file) ||
+    /Luxpanel\s+t[eé]cnico\s+fixed\s*\.mov$/i.test(path) ||
+    /luxpanel tecnico 27\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261223luxpanelTec27`;
+  }
+  if (
+    /printit-lightbox-p120-pared-tecnico\.mp4$/i.test(file) ||
+    /lightbox a pared 120 tecnico\s*\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261218p120Tec`;
+  }
+  if (
+    /printit-totems-dynamic-white-tecnico\.mp4$/i.test(file) ||
+    /dynamic white p120 tech def\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261218totemDwTec`;
+  }
+  if (
+    /printit-lightbox-pixel-led-tecnico\.mp4$/i.test(file) ||
+    /Pixel led T[eé]cnico sin nike\s*\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261218pixelTec`;
+  }
+  if (
+    /printit-luminarias-luxpanel-placements\.mp4$/i.test(file) ||
+    /LUXPANEL\s+DEF\s+PLACEMENTS(\s+updated)?\s*\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261217luxpanelPl2`;
+  }
+  if (
+    /printit-totems-sin-luz-placements\.mp4$/i.test(file) ||
+    /TOTEM\s+SIN\s+LUZ\s+PLACEMENTS\s*\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261217totemSinLuzPl`;
   }
   if (/printit-brand-welcome-poster\.webp$/i.test(file)) {
     return `${file}?v=20261211welcomeToPrintIt`;
@@ -175,7 +243,7 @@ function bustPrintitImgSrc(img) {
   const src = img.getAttribute('src');
   if (!src) return;
   const next = withPrintitMediaCache(src);
-  if (src.split('?')[0] === String(next).split('?')[0]) return;
+  if (src === String(next)) return;
   img.src = next;
 }
 
@@ -183,7 +251,7 @@ function bustPrintitVideoSrc(video) {
   const poster = video.getAttribute('poster');
   if (poster) {
     const nextPoster = withPrintitMediaCache(poster);
-    if (poster.split('?')[0] !== String(nextPoster).split('?')[0]) {
+    if (poster !== String(nextPoster)) {
       video.setAttribute('poster', nextPoster);
     }
   }
@@ -191,7 +259,7 @@ function bustPrintitVideoSrc(video) {
   const idle = video.preload === 'none' || isShowcaseDrivenGalleryVideo(video);
   if (src) {
     const next = withPrintitMediaCache(src);
-    if (src.split('?')[0] !== String(next).split('?')[0]) {
+    if (src !== String(next)) {
       if (idle) video.setAttribute('src', next);
       else video.src = next;
     }
@@ -200,7 +268,7 @@ function bustPrintitVideoSrc(video) {
     const sourceSrc = source.getAttribute('src');
     if (!sourceSrc) return;
     const next = withPrintitMediaCache(sourceSrc);
-    if (sourceSrc.split('?')[0] === String(next).split('?')[0]) return;
+    if (sourceSrc === String(next)) return;
     if (idle) source.setAttribute('src', next);
     else source.src = next;
   });
@@ -349,7 +417,9 @@ function updateShowcaseImage(src, label) {
     /luxpanel-placements-new/i.test(cleanSrc) ||
     /luxpanel-def-placements/i.test(cleanSrc) ||
     /LUXPANEL DEF PLACEMENTS/i.test(cleanSrc) ||
-    /luxpanel-placements-soft/i.test(cleanSrc);
+    /luxpanel-placements-soft/i.test(cleanSrc) ||
+    /pixel-led-tecnico/i.test(cleanSrc) ||
+    /Pixel led T[eé]cnico sin nike/i.test(cleanSrc);
   const isShowcaseContainFit =
     /dinamico prueba 1\.mov$/i.test(cleanSrc) ||
     /dinamico tecnico completo def \.mov$/i.test(cleanSrc) ||

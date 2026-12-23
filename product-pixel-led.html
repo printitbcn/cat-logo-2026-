@@ -24,7 +24,7 @@
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
     <link rel="stylesheet" href="styles.css?v=20261214welcomeFull">
-    <link rel="stylesheet" href="components/mobile/mobile.css?v=20260317mediaFix">
+    <link rel="stylesheet" href="components/mobile/mobile.css?v=20260317luxpanelTec1">
     <link rel="icon" type="image/png" href="media/brand/printit-brand-logo-oficial.png">
 
     <script>
@@ -81,6 +81,35 @@
             object-position: center center;
             transform: none !important;
             background: #0a0a0a;
+        }
+
+        /* Técnico landscape 16:9: contain + 10% más pequeño (sin overflow) */
+        #page-product .sheet-media-gallery--two-equal .gallery-item > .gallery-video[src*="pixel-led-tecnico"] {
+            object-fit: contain;
+            object-position: center center;
+            width: 90%;
+            height: 90%;
+            inset: auto;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) !important;
+        }
+
+        @media (min-width: 768px) {
+            body:has(#page-product.active) .panel-left .image-showcase video#showcase-img[src*="pixel-led-tecnico"],
+            body.is-product-page .panel-left .image-showcase video#showcase-img[src*="pixel-led-tecnico"],
+            body:has(#page-product.active) .panel-left .image-showcase video.gallery-video[src*="pixel-led-tecnico"],
+            body.is-product-page .panel-left .image-showcase video.gallery-video[src*="pixel-led-tecnico"] {
+                object-fit: contain !important;
+                object-position: center center;
+                background: #0a0a0a;
+                width: 90% !important;
+                height: 90% !important;
+                inset: auto !important;
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%);
+            }
         }
 
         /* Solo Pixel Led: justificar textos de la ficha técnica */
@@ -309,12 +338,12 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="media/web/aplicaciones/luminarias/printit-luminarias-dimmer-showcase.mp4" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-dali-casambi.html">Dimmer</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="__printit_empty__" data-label="Luminarias" onclick="selectCatalogueItem(this)">
@@ -1128,8 +1157,8 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20260317mediaFix" defer></script>
-    <script src="components/mobile/mobile.js?v=20260317mediaFix" defer></script>
+    <script src="app.js?v=20260317luxpanelTec1" defer></script>
+    <script src="components/mobile/mobile.js?v=20260317luxpanelTec1" defer></script>
 </body>
 
 </html>

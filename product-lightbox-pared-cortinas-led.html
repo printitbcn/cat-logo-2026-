@@ -24,7 +24,7 @@
     <meta name="description"
         content="Aplicaciones comercial Print It. Soluciones premium de impresión visual: Lightbox, Luminarias, Tótems, Aeris y más.">
     <link rel="stylesheet" href="styles.css?v=20261214welcomeFull">
-    <link rel="stylesheet" href="components/mobile/mobile.css?v=20260317mediaFix">
+    <link rel="stylesheet" href="components/mobile/mobile.css?v=20260317luxpanelTec1">
     <link rel="icon" type="image/png" href="media/brand/printit-brand-logo-oficial.png">
 
     <style>
@@ -216,17 +216,21 @@
             margin-top: 18px;
         }
 
-        /* Comparador: las dos fotos son 1:2 y comparten encuadre; se ven enteras */
+        /* Comparador: par alineado 1:2 — misma caja para la cortina */
         #page-product .product-embed-section .ba-compare.ba-compare--square {
-            max-width: 100%;
+            aspect-ratio: 1 / 2;
+            max-width: min(100%, 360px);
             width: 100%;
-            max-height: min(72vh, 640px);
+            max-height: min(78vh, 720px);
             margin-inline: auto;
             background: #000;
         }
         #page-product .product-embed-section .ba-compare.ba-compare--square .ba-layer {
-            object-fit: contain;
+            object-fit: cover;
             object-position: center center;
+            width: 100%;
+            height: 100%;
+            inset: 0;
         }
 
         #page-product .product-spec-sheet .product-illumination-col-badge {
@@ -508,12 +512,12 @@
                         <span class="catalogue-item-name"><a href="product-on-off.html">On - Off</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
-                        data-img="media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
-                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
-                    </div>
-                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="media/web/aplicaciones/luminarias/printit-luminarias-dimmer-showcase.mp4" data-label="Luminarias" onclick="selectCatalogueItem(this)">
                         <span class="catalogue-item-name"><a href="product-dali-casambi.html">Dimmer</a></span>
+                    </div>
+                    <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
+                        data-img="media/aplicaciones/luminarias/printit-luminarias-on-off-exterior.webp" data-label="Luminarias" onclick="selectCatalogueItem(this)">
+                        <span class="catalogue-item-name"><a href="product-tunable-white.html">Tunable white</a></span>
                     </div>
                     <div class="catalogue-item catalogue-item-simple" data-category="lluminaries"
                         data-img="__printit_empty__" data-label="Luminarias" onclick="selectCatalogueItem(this)">
@@ -992,15 +996,15 @@
                     <div class="sheet-table product-illumination-full">
                         <div class="sheet-row">
                             <div class="sheet-label">Referencia LED</div>
-                            <div class="sheet-value">Led Flex</div>
+                            <div class="sheet-value">Cortina Led Flex</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Voltaje</div>
-                            <div class="sheet-value">24&nbsp;V.</div>
+                            <div class="sheet-value">24&nbsp;V</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Consumo</div>
-                            <div class="sheet-value">40&nbsp;W.</div>
+                            <div class="sheet-value">40&nbsp;W</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Temperatura de color</div>
@@ -1031,19 +1035,19 @@
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Lumen</div>
-                            <div class="sheet-value">≈ 967&nbsp;lm – ≈ 2.356&nbsp;lm.</div>
+                            <div class="sheet-value">≈ 967&nbsp;lm – ≈ 2.356&nbsp;lm</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Eficiencia</div>
-                            <div class="sheet-value">≈ 121&nbsp;lm/W – ≈ 112&nbsp;lm/W.</div>
+                            <div class="sheet-value">≈ 121&nbsp;lm/W – ≈ 112&nbsp;lm/W</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">CRI</div>
-                            <div class="sheet-value">&gt; 80&nbsp;%.</div>
+                            <div class="sheet-value">&gt; 80&nbsp;%</div>
                         </div>
                         <div class="sheet-row">
                             <div class="sheet-label">Haz de luz</div>
-                            <div class="sheet-value">10º–42º.</div>
+                            <div class="sheet-value">10º–42º</div>
                         </div>
                         <div class="sheet-row sheet-row--lighting-badges">
                             <div class="sheet-label" aria-hidden="true"></div>
@@ -1139,9 +1143,9 @@
                     </div>
                     <div class="ba-compare ba-compare--square" role="group" aria-label="Comparador de vistas exterior e interior"
                         data-ba-initial="50">
-                        <img class="ba-layer ba-after" src="media/aplicaciones/lightbox/printit-lightbox-p120-interior.jpg"
+                        <img class="ba-layer ba-after" src="media/aplicaciones/lightbox/printit-lightbox-p120-pared-interior-aligned.jpg?v=20261217baAlign"
                             alt="Vista interior — lightbox a pared 120" decoding="async" width="512" height="1024" loading="lazy">
-                        <img class="ba-layer ba-before" src="media/aplicaciones/lightbox/printit-lightbox-p120-pared-exterior.jpg"
+                        <img class="ba-layer ba-before" src="media/aplicaciones/lightbox/printit-lightbox-p120-pared-exterior-aligned.jpg?v=20261217baAlign"
                             alt="Vista exterior — lightbox a pared 120" decoding="async" width="512" height="1024" loading="lazy">
                         <div class="ba-divider" aria-hidden="true">
                             <span class="ba-knob">
@@ -1344,8 +1348,8 @@
         </div>
     </aside>
 
-    <script src="app.js?v=20260317mediaFix" defer></script>
-    <script src="components/mobile/mobile.js?v=20260317mediaFix" defer></script>
+    <script src="app.js?v=20260317luxpanelTec1" defer></script>
+    <script src="components/mobile/mobile.js?v=20260317luxpanelTec1" defer></script>
 </body>
 
 </html>
